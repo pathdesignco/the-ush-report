@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The USH Report: Usher Syndrome News, Research and Trials</title>
-<meta name="claude:search" content="The USH Report: a news tracker about Usher syndrome (combined hearing and vision loss). It has a plain-language summary and a searchable, filterable timeline of news, clinical trials, publications and funding or regulatory updates, each linked to its source. Looks like a clean editorial news site with light and dark themes.">
+<meta name="claude:search" content="The USH Report: a news tracker about Usher syndrome (combined hearing and vision loss). It is a live feed, refreshed twice daily, of news, clinical trials, publications and funding or regulatory updates, each linked to its source with a short AI summary, plus a resources page for research, donating and learning more. Looks like a clean editorial news site with light and dark themes.">
 <style>
 :root{--bg:#faf8f4;--card:#fff;--ink:#1c1b1a;--mute:#6b6760;--line:#e6e1d8;--accent:#1f5f8b;--accent-soft:#e3eef6;
 --c-news:#b4532a;--c-trial:#1f5f8b;--c-pub:#5b4b9a;--c-fund:#2f7d5b}
@@ -26,10 +26,10 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,6vw,44px);li
 .stamp{font-size:13px;color:var(--mute);margin-top:12px}
 </style>
 <header><div class="wrap">
-<div class="kicker">Research &amp; news tracker</div>
+<div class="kicker">Live research &amp; news feed</div>
 <h1>The USH Report</h1>
-<p class="sub">Usher Syndrome News, Research and Trials. Updates, studies and publications in one timeline.</p>
-<div class="stamp">Compiled December 12, 2026 from web sources &middot; not a live feed</div>
+<p class="sub">Usher Syndrome News, Research and Trials. One live feed of studies, trials and news, plus where to learn more, take part and give.</p>
+<div class="stamp" id="stamp">Live feed &middot; refreshed every day at 12 am and 12 pm Eastern</div>
 </div></header>
 
 <style>
@@ -52,10 +52,10 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,6vw,44px);li
 [hidden]{display:none!important}
 </style>
 <nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
-<button class="tab" role="tab" id="t-timeline" aria-controls="p-timeline" data-tab="timeline">Timeline</button>
+<button class="tab" role="tab" id="t-feed" aria-controls="p-feed" data-tab="feed">Live feed</button>
+<button class="tab" role="tab" id="t-resources" aria-controls="p-resources" data-tab="resources">Resources</button>
 <button class="tab" role="tab" id="t-summary" aria-controls="p-summary" data-tab="summary">Summary</button>
 <button class="tab" role="tab" id="t-people" aria-controls="p-people" data-tab="people">Notable people</button>
-<button class="tab" role="tab" id="t-latest" aria-controls="p-latest" data-tab="latest">Latest (auto)</button>
 </div></nav>
 <div id="p-summary" role="tabpanel" aria-labelledby="t-summary" hidden><main class="wrap">
 <section class="summary" aria-labelledby="sumh">
@@ -74,13 +74,24 @@ input[type=search]{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line)
 .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .chip:focus-visible,.sortbtn:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
-<div id="p-timeline" role="tabpanel" aria-labelledby="t-timeline" hidden>
+<div id="p-feed" role="tabpanel" aria-labelledby="t-feed" hidden>
 <div class="tools"><div class="wrap">
-<div class="row"><input id="q" type="search" placeholder="Search (e.g. USH2A, gene therapy, Phase 3)" aria-label="Search timeline">
+<div class="row"><input id="q" type="search" placeholder="Search the feed (e.g. USH2A, gene therapy, Phase 3)" aria-label="Search the feed">
 <button class="sortbtn" id="sort" type="button">Newest first</button><span class="note" id="count"></span></div>
 <div class="row" id="chips" style="margin-top:10px" role="group" aria-label="Filter by type"></div>
 </div></div>
 
+<style>
+.ai{position:relative;display:inline-block;margin-left:auto}
+.aibtn{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);font:inherit;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;cursor:pointer}
+.aibtn:hover,.aibtn[aria-expanded=true]{border-color:var(--accent)}
+.aibtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.aipop{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:4;width:min(340px,78vw);background:var(--card);border:1px solid var(--accent);border-radius:10px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:14px;line-height:1.5;color:var(--ink);text-align:left}
+.ai.open .aipop{display:block}
+.aipop b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.aipop small{display:block;margin-top:8px;color:var(--mute);font-size:12px}
+.upd{font-style:normal}
+</style>
 <style>
 .timeline{padding:12px 0 60px}
 .year{font-family:Georgia,serif;font-size:26px;margin:28px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
@@ -109,13 +120,41 @@ input[type=search]{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line)
 .facts li{margin:0 0 5px}
 .links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
 </style>
-<div id="p-latest" role="tabpanel" aria-labelledby="t-latest" hidden><div class="wrap">
-<section class="summary"><h2>Latest papers and trials</h2>
-<p>This tab refreshes itself about every 12 hours from two public databases, PubMed and ClinicalTrials.gov. Entries are not reviewed or summarized, so the list can include studies that only mention Usher syndrome. The Timeline tab is the curated view.</p>
-<p class="note" id="feedstamp">Loading latest data&hellip;</p></section>
-<h2 class="year">Newest papers (PubMed)</h2><div id="feedpubs"></div>
-<h2 class="year">Recently updated trials (ClinicalTrials.gov)</h2><div id="feedtrials"></div>
+<style>
+.res{padding:12px 0 60px}
+.res .intro{color:var(--mute);margin:20px 0 0;font-size:15px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column}
+.rcard h3{font-family:Georgia,serif;font-size:19px;margin:0 0 6px}
+.rcard p{margin:0 0 12px;font-size:15px;flex:1}
+.btn{display:inline-block;align-self:flex-start;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:8px}
+.btn:hover{filter:brightness(1.1)}
+.btn.alt{background:none;color:var(--accent);border:1px solid var(--accent)}
+</style>
+<div id="p-resources" role="tabpanel" aria-labelledby="t-resources" hidden><div class="wrap res">
+<p class="intro">Starting points for people who want to research Usher syndrome, take part in studies, give to research, or learn the basics. Links go to the organizations' own sites. This page is not medical advice; a clinician or genetic counselor can speak to your situation.</p>
+<h2 class="grp">Research and take part</h2>
+<div class="rgrid">
+<div class="rcard"><h3>Find clinical trials</h3><p>Search ClinicalTrials.gov, the US registry of studies, for Usher syndrome trials and natural-history studies. Check each listing's status and eligibility.</p><a class="btn" href="https://clinicaltrials.gov/search?cond=Usher%20syndrome" target="_blank" rel="noopener">Search trials</a></div>
+<div class="rcard"><h3>Search the scientific papers</h3><p>PubMed lists published Usher syndrome studies, newest first, with free abstracts.</p><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/?term=%22Usher+syndrome%22%5BTitle%2FAbstract%5D&amp;sort=date" target="_blank" rel="noopener">Search PubMed</a></div>
+<div class="rcard"><h3>Join the Usher syndrome registry</h3><p>The Usher Syndrome Coalition runs a confidential registry, the USH Trust, so researchers and trial teams can reach people with Usher syndrome. NIDCD describes it as the largest international contact database for the condition.</p><a class="btn" href="https://www.usher-registry.org/" target="_blank" rel="noopener">Visit the registry</a></div>
+<div class="rcard"><h3>My Retina Tracker registry</h3><p>The Foundation Fighting Blindness runs a patient-initiated registry for inherited retinal diseases, where people record their history and genetic results and can say they are open to research studies.</p><a class="btn" href="https://www.myretinatracker.org" target="_blank" rel="noopener">Visit My Retina Tracker</a></div>
+<div class="rcard"><h3>Clinician genetics guide</h3><p>GeneReviews, from the US National Library of Medicine, is a detailed expert overview of Usher syndrome type I, including how diagnosis and genetic testing work.</p><a class="btn alt" href="https://www.ncbi.nlm.nih.gov/books/NBK1265/" target="_blank" rel="noopener">Read GeneReviews</a></div>
+</div>
+<h2 class="grp">Donate</h2>
+<p class="note" style="margin:0 0 10px">Check any charity's financial reports and how it uses gifts before you give.</p>
+<div class="rgrid">
+<div class="rcard"><h3>Usher Syndrome Society</h3><p>A registered 501(c)(3) nonprofit that describes itself as the only research charity raising funds to find treatments for all types of Usher syndrome. Its page covers giving online, by check, by donor-advised fund and by stock.</p><a class="btn" href="https://www.ushersyndromesociety.org/?p=4786" target="_blank" rel="noopener">Ways to give</a></div>
+<div class="rcard"><h3>Foundation Fighting Blindness</h3><p>Funds research into Usher syndrome and other inherited retinal diseases. Gifts made on its Usher syndrome page are unrestricted, so they support all of the Foundation's research, not Usher syndrome alone.</p><a class="btn" href="https://give.fightingblindness.org/campaign/825528/donate" target="_blank" rel="noopener">Donate</a></div>
+<div class="rcard"><h3>Usher Syndrome Coalition</h3><p>A nonprofit that says its mission is to raise awareness of Usher syndrome and speed up research. It also runs the registry listed above.</p><a class="btn alt" href="https://www.usher-syndrome.org/" target="_blank" rel="noopener">Visit the Coalition</a></div>
+</div>
+<h2 class="grp">Learn more</h2>
+<div class="rgrid">
+<div class="rcard"><h3>NIDCD: Usher syndrome</h3><p>A plain-language fact sheet from the US National Institute on Deafness and Other Communication Disorders on types, symptoms, diagnosis and genetic testing.</p><a class="btn alt" href="https://www.nidcd.nih.gov/health/usher-syndrome" target="_blank" rel="noopener">Read the fact sheet</a></div>
+<div class="rcard"><h3>MedlinePlus Genetics</h3><p>An overview of the condition, how common it is, and how it is inherited, with links to genetic testing information.</p><a class="btn alt" href="https://medlineplus.gov/genetics/condition/usher-syndrome" target="_blank" rel="noopener">Read the overview</a></div>
+</div>
 </div></div>
+
 <div id="p-people" role="tabpanel" aria-labelledby="t-people" hidden><div class="wrap people">
 <p class="intro">Scientists, clinicians, company leaders and advocates who show up repeatedly in Usher syndrome research news. This is a selection drawn from public sources, not a complete directory. Roles and affiliations are as reported at the time of each source; links go to institutional pages, company sites or articles.</p>
 <div class="row" style="margin-top:14px"><input id="pq" type="search" placeholder="Search people (e.g. Harvard, gene therapy, advocate)" aria-label="Search people"><span class="note" id="pcount"></span></div>
@@ -125,43 +164,55 @@ input[type=search]{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line)
 <style>
 footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--mute)}
 </style>
-<footer><div class="wrap">Items are paraphrased from the linked sources; open the source for full details. Dates shown as month or year only are approximate where the source gave no exact day. Usher syndrome research moves quickly, so check the linked organizations (Foundation Fighting Blindness, Usher Syndrome Coalition, Usher Syndrome Society) for the latest.</div></footer>
+<footer><div class="wrap">The feed checks PubMed and ClinicalTrials.gov every day at 12 am and 12 pm Eastern; news, funding and people entries are added by hand. Summaries marked AI are machine-written from the source text and can contain errors. Items are paraphrased from the linked sources; open the source for full details. Dates shown as month or year only are approximate where the source gave no exact day. Usher syndrome research moves quickly, so check the linked organizations (Foundation Fighting Blindness, Usher Syndrome Coalition, Usher Syndrome Society) for the latest.</div></footer>
 
 <script>
 var TYPES={news:"News",trial:"Clinical trial",pub:"Publication",fund:"Funding / regulatory"};
 var D=[
-["2016-04-26","d","pub","Small molecule BF844 mitigates hearing loss in a type 3 mouse model","Nature Chemical Biology study from Case Western Reserve University reported the first small-molecule targeted therapy for progressive hearing loss in a mouse model of Usher syndrome type 3 (CLRN1 N48K). BF844 later became the basis for human trials.","Case Western Reserve University","https://case.edu/news/first-small-molecule-targeted-therapy-mitigate-hearing-loss-usher-syndrome-type-3"],
-["2021-10-08","d","news","Workshop summary on Usher 1B challenges","Foundation Fighting Blindness summarized a workshop on USH1B, the form behind roughly 40 percent of Usher cases, with profound hearing loss at birth plus progressive vision loss and balance problems.","Foundation Fighting Blindness","https://www.fightingblindness.org/news/ush1b-workshop-summary-584"],
-["2021-11-09","d","pub","Retinoid therapy may improve vision in a type 1F mouse study","NIH and University of Maryland researchers traced the mechanism of vision loss in Usher 1F mice and suggested retinoid-based therapy as a candidate worth testing in people.","National Eye Institute","https://www.nei.nih.gov/research-and-training/research-news/retinoid-therapy-may-improve-vision-people-rare-genetic-disorder-according-study-mice"],
-["2023-02-11","d","pub","First nonhuman primate model of Usher syndrome confirmed","OHSU researchers confirmed a primate model of Usher syndrome, a step toward testing therapies in an animal closer to humans.","Medical Xpress","https://medicalxpress.com/news/2023-02-nonhuman-primate-usher-syndrome.pdf"],
-["2023-04-26","d","pub","Harvard team designs a \"mini gene\" for Usher 1F","Published in Nature Communications (mouse work): a shortened PCDH15 gene designed to fit in a single viral vector, an early step toward gene therapy for Usher 1F.","Harvard Medical School","https://hms.harvard.edu/news/toward-therapy-rare-genetic-disease"],
-["2024-05-03","d","trial","AAVantgarde announces design of its Usher 1B clinical study","The company presented the design of its first-in-human phase 1/2 LUCE-1 study of AAVB-081, a dual-vector gene therapy for MYO7A-related disease.","Yahoo Finance / GlobeNewswire","https://uk.finance.yahoo.com/news/aavantgarde-announces-innovative-clinical-study-070000799.html"],
-["2024-09-16","d","trial","First patient dosed in LUCE-1 (AAVB-081, Usher 1B)","AAVantgarde announced the first participant dosed in its phase 1/2 trial for retinitis pigmentosa related to Usher syndrome type 1B.","GlobeNewswire (via listing)","https://rss.globenewswire.com/search/tag/natalia%2520misciattelli"],
-["2024-10-11","d","trial","Safety trial launched for Usher 3 drug BF844","A phase I trial began in Perth, Australia, testing the oral drug BF844 for Usher syndrome type 3. It was the first trial for a USH3 treatment, sponsored by the Usher III Initiative.","Foundation Fighting Blindness","https://www.fightingblindness.org/news/safety-clinical-trial-launched-for-usher-syndrome-3-drug-1267"],
-["2024-10-23","d","pub","PCDH15 dual-AAV gene therapy for Usher 1F models (J Clin Invest)","Ivanchenko, Corey and colleagues showed a dual-AAV approach restored hearing and balance in mouse models, with potential for vision shown in retinal organoids and primates. It is a second option alongside the earlier mini-gene approach.","PubMed / Harvard Medical School","https://pubmed.ncbi.nlm.nih.gov/39441757/"],
-["2024-12-02","d","fund","FDA grants Orphan Drug Designation to AAVB-081","The US FDA gave orphan status to AAVantgarde's therapy for Usher 1B retinitis pigmentosa, which brings incentives such as tax credits and potential market exclusivity.","Patsnap Synapse","https://synapse.patsnap.com/article/fda-grants-orphan-drug-status-to-aavb-081-for-usher-syndrome-type-1b-retinitis-pigmentosa"],
-["2024-12-09","d","trial","First safety data from LUCE-1 presented at FLORetina 2024","Safety data from the first two participants dosed with AAVB-081 were presented.","GlobeNewswire (via listing)","https://rss.globenewswire.com/search/tag/natalia%2520misciattelli"],
-["2024-12-13","d","trial","Sepul Bio doses first patient in phase 2b LUNA trial of ultevursen","The two-year trial tests an RNA therapy for retinitis pigmentosa or Usher syndrome from exon 13 USH2A mutations, planning 81 people aged 8 and older, randomized 2:1 to treatment or sham.","Foundation Fighting Blindness","https://www.fightingblindness.org/news/sepul-bio-launches-phase-2b-clinical-trial-for-ush2a-rna-therapy-1564"],
-["2025-06-20","d","pub","Review: Usher syndrome disease models and developing therapies","Frontiers in Cell and Developmental Biology review covering new iPSC and organoid models and the therapies they are enabling.","Frontiers","https://www.frontiersin.org/articles/10.3389/fcell.2025.1547523/full"],
-["2025-06-26","d","news","USH2025 International Research Symposium, Nijmegen","The Usher Syndrome Society reported on attending the international symposium in the Netherlands in June 2025.","Usher Syndrome Society","https://www.ushersyndromesociety.org/news/aav-mediated-exon-skipping-therapy-for-usher-syndrome-type-2a/page/2/"],
-["2025-09-12","d","trial","Nacuity's NACA shows encouraging phase 1/2 results","The oral antioxidant (NPI-001) was safe and well tolerated in a randomized, placebo-controlled study of 49 people with Usher syndrome followed for two years, with a confirmatory trial planned for 2026.","Foundation Fighting Blindness","https://www.fightingblindness.org/news/nacuity-s-antioxidative-therapy-naca-performs-encouragingly-in-phase-1-2-clinical-trial-2785"],
-["2025-09-23","d","pub","AAV-delivered exon skipping therapy for Usher type 2A (Molecular Therapy)","Researchers screened new designs to deliver exon-skipping therapy for USH2A with AAV, aiming to avoid the repeat injections that antisense drugs need. Online September 2025; print issue Jan 7, 2026.","PubMed","https://pubmed.ncbi.nlm.nih.gov/40994011/"],
-["2025-12-08","d","pub","Genetics of prelingual deafness and Usher syndrome in the Maghreb and Jordan (PNAS)","Study using homozygosity to find genetic causes of early-onset deafness and Usher syndrome in these regions.","MediFind listing","https://www.medifind.com/conditions/usher-syndrome/4625/treatment-advances"],
-["2026-01-27","d","trial","Netherlands treats first deafblindness patient with experimental gene therapy","Radboudumc, the Dutch expert center for Usher syndrome, announced a patient treated in a new experimental gene therapy trial.","Radboudumc","https://www.radboudumc.nl/en/news-items/2026/first-patient-with-hereditary-deafblindness-treated-with-new-experimental-gene-therapy"],
-["2026-02-28","d","news","Foundation Fighting Blindness Usher research roundup","Summarizes progress including Nacuity's reported 50 percent reduction in photoreceptor loss in its Australian trial, completed dosing in AAVantgarde's phase 1/2, and a completed phase I for BF844 in type 3.","Foundation Fighting Blindness","https://www.fightingblindness.org/news/usher-syndrome-research-advances-690"],
-["2026-04","m","news","Usher 1F Collaborative Spring 2026 newsletter","Family-and-research update from the Usher 1F Collaborative, including scientist profiles and the family perspective on progress.","Usher 1F Collaborative","https://www.usher1f.org/file_download/inline/9d4f6b37-59c8-427a-887a-9ca12834bdbb"],
-["2026-05-20","d","fund","C-Path awards $249,719 to Odylia for Usher 1C gene therapy","A BRIDGe grant to Odylia Therapeutics, partnered with the Usher 2020 Foundation, to advance gene therapy for USH1C-associated vision loss.","EurekAlert","https://www.eurekalert.org/news-releases/1129104"],
-["2026-06-08","d","pub","Mouse knockout screen finds new Usher candidate genes (Am J Ophthalmol)","Researchers examined phenotyping data from 9,139 knockout mouse lines to nominate candidate Usher genes (paper accepted June 8, 2026).","Helmholtz Munich repository","https://push-zb.helmholtz-munich.de/deliver.php?id=45976"],
-["2026-07-21","d","trial","Sepul Bio completes enrollment in LUNA phase 2b","The final participant was enrolled in the trial of ultevursen for USH2A-associated retinitis pigmentosa. Enrollment exceeded the 81-person target, with two years of follow-up planned.","Retina International / FFB","https://retina-international.org/sepul-bio-completes-enrollment-in-phase-2b-luna-clinical-trial-of-ultevursen-for-ush2a-associated-retinitis-pigmentosa/"],
-["2026-07-27","d","pub","Review: Comorbid auditory and visual dysfunction, from genes to gene therapy","Preprint posted July 2026, later published in Genes 2026;17(9):1149, surveying genes and gene therapies for combined hearing and vision loss including Usher syndrome.","Preprints.org","https://www.preprints.org/manuscript/202607.2104/v1"],
-["2026-08-13","d","trial","Healio: Usher 1B gene therapy \"encouraging\" in phase 1/2","Coverage of AAVB-081 data in participants given low, medium or high dose, reporting visual function improvements in some patients and 87 treatment-emergent adverse events.","Healio","https://www.healio.com/news/ophthalmology/20260813/gene-therapy-for-usher-syndrome-encouraging-in-phase-12-trial"],
-["2026-09-15","d","news","Foundation Fighting Blindness Usher research update","Notes that Nacuity began US enrollment in its global phase 3 trial in August 2026, and that FFB is investing up to $7.5 million in the drug's development.","Foundation Fighting Blindness","https://www.fightingblindness.org/research/usher-syndrome-research-advances-7"],
-["2026-10-28","d","trial","First patient dosed in phase 3 SLO-RP Preserve (NPI-001)","Phase 3 trial of oral NPI-001 in adults with retinitis pigmentosa associated with Usher syndrome. The article notes limits, including a restriction to people with relatively preserved central retinal structure.","Ophthalmology Times","https://www.ophthalmologytimes.com/view/first-patient-dosed-in-phase-3-npi-001-trial-for-usher-syndrome-rp"],
-["2026-11","m","trial","AAVB-081 gains persist up to 2 years in LUCE-1","At FLORetina-ICOOR 2026, investigators reported some participants kept visual acuity gains up to two years (data through Nov 3, 2026). A separate AAO scorecard noted 15 treated participants with no serious adverse events or dose-limiting toxicities.","Retinal Physician","https://retinalphysician.com/news/2026/visual-acuity-gains-persist-in-usher-syndrome-trial/"]
+["2016-04-26", "d", "pub", "Small molecule BF844 mitigates hearing loss in a type 3 mouse model", "Nature Chemical Biology study from Case Western Reserve University reported the first small-molecule targeted therapy for progressive hearing loss in a mouse model of Usher syndrome type 3 (CLRN1 N48K). BF844 later became the basis for human trials.", "Case Western Reserve University", "https://case.edu/news/first-small-molecule-targeted-therapy-mitigate-hearing-loss-usher-syndrome-type-3", "In mice with a form of Usher type 3, a small-molecule drug called BF844 reduced hearing loss. It was the first such targeted drug result and later led to human trials."],
+["2021-10-08", "d", "news", "Workshop summary on Usher 1B challenges", "Foundation Fighting Blindness summarized a workshop on USH1B, the form behind roughly 40 percent of Usher cases, with profound hearing loss at birth plus progressive vision loss and balance problems.", "Foundation Fighting Blindness", "https://www.fightingblindness.org/news/ush1b-workshop-summary-584", "A foundation workshop summary on Usher 1B, which accounts for roughly 40 percent of Usher cases. It is marked by profound deafness at birth, then progressive vision loss and balance problems."],
+["2021-11-09", "d", "pub", "Retinoid therapy may improve vision in a type 1F mouse study", "NIH and University of Maryland researchers traced the mechanism of vision loss in Usher 1F mice and suggested retinoid-based therapy as a candidate worth testing in people.", "National Eye Institute", "https://www.nei.nih.gov/research-and-training/research-news/retinoid-therapy-may-improve-vision-people-rare-genetic-disorder-according-study-mice", "In a mouse study of Usher 1F, researchers worked out why vision is lost and suggested that retinoid-based treatment may be worth testing in people."],
+["2023-02-11", "d", "pub", "First nonhuman primate model of Usher syndrome confirmed", "OHSU researchers confirmed a primate model of Usher syndrome, a step toward testing therapies in an animal closer to humans.", "Medical Xpress", "https://medicalxpress.com/news/2023-02-nonhuman-primate-usher-syndrome.pdf", "Researchers confirmed a monkey model of Usher syndrome. It is closer to humans than mice, so it should make therapy testing more realistic."],
+["2023-04-26", "d", "pub", "Harvard team designs a \"mini gene\" for Usher 1F", "Published in Nature Communications (mouse work): a shortened PCDH15 gene designed to fit in a single viral vector, an early step toward gene therapy for Usher 1F.", "Harvard Medical School", "https://hms.harvard.edu/news/toward-therapy-rare-genetic-disease", "Scientists built a shortened version of the PCDH15 gene that fits in one viral delivery vehicle. It is an early step toward gene therapy for Usher 1F, shown so far in mice."],
+["2024-05-03", "d", "trial", "AAVantgarde announces design of its Usher 1B clinical study", "The company presented the design of its first-in-human phase 1/2 LUCE-1 study of AAVB-081, a dual-vector gene therapy for MYO7A-related disease.", "Yahoo Finance / GlobeNewswire", "https://uk.finance.yahoo.com/news/aavantgarde-announces-innovative-clinical-study-070000799.html", "AAVantgarde described the design of its first human trial of AAVB-081, a two-part gene therapy for Usher 1B vision loss caused by MYO7A."],
+["2024-09-16", "d", "trial", "First patient dosed in LUCE-1 (AAVB-081, Usher 1B)", "AAVantgarde announced the first participant dosed in its phase 1/2 trial for retinitis pigmentosa related to Usher syndrome type 1B.", "GlobeNewswire (via listing)", "https://rss.globenewswire.com/search/tag/natalia%2520misciattelli", "The first participant received the gene therapy AAVB-081 in the Phase 1/2 trial for Usher type 1B retinitis pigmentosa."],
+["2024-10-11", "d", "trial", "Safety trial launched for Usher 3 drug BF844", "A phase I trial began in Perth, Australia, testing the oral drug BF844 for Usher syndrome type 3. It was the first trial for a USH3 treatment, sponsored by the Usher III Initiative.", "Foundation Fighting Blindness", "https://www.fightingblindness.org/news/safety-clinical-trial-launched-for-usher-syndrome-3-drug-1267", "A first safety trial started in Australia of an oral drug, BF844, for Usher type 3. It is the first trial of an Usher 3 treatment."],
+["2024-10-23", "d", "pub", "PCDH15 dual-AAV gene therapy for Usher 1F models (J Clin Invest)", "Ivanchenko, Corey and colleagues showed a dual-AAV approach restored hearing and balance in mouse models, with potential for vision shown in retinal organoids and primates. It is a second option alongside the earlier mini-gene approach.", "PubMed / Harvard Medical School", "https://pubmed.ncbi.nlm.nih.gov/39441757/", "A two-vector gene therapy restored hearing and balance in mouse models of Usher 1F, with promising early signs for the retina in lab-grown tissue and primates. It is a second option beside the earlier mini-gene approach."],
+["2024-12-02", "d", "fund", "FDA grants Orphan Drug Designation to AAVB-081", "The US FDA gave orphan status to AAVantgarde's therapy for Usher 1B retinitis pigmentosa, which brings incentives such as tax credits and potential market exclusivity.", "Patsnap Synapse", "https://synapse.patsnap.com/article/fda-grants-orphan-drug-status-to-aavb-081-for-usher-syndrome-type-1b-retinitis-pigmentosa", "The US FDA gave orphan drug status to AAVB-081 for Usher 1B vision loss. That status brings incentives for developing treatments for rare diseases but does not mean the therapy is approved."],
+["2024-12-09", "d", "trial", "First safety data from LUCE-1 presented at FLORetina 2024", "Safety data from the first two participants dosed with AAVB-081 were presented.", "GlobeNewswire (via listing)", "https://rss.globenewswire.com/search/tag/natalia%2520misciattelli", "The first safety results from the first two people given AAVB-081 in the LUCE-1 trial were presented at a major retina meeting."],
+["2024-12-13", "d", "trial", "Sepul Bio doses first patient in phase 2b LUNA trial of ultevursen", "The two-year trial tests an RNA therapy for retinitis pigmentosa or Usher syndrome from exon 13 USH2A mutations, planning 81 people aged 8 and older, randomized 2:1 to treatment or sham.", "Foundation Fighting Blindness", "https://www.fightingblindness.org/news/sepul-bio-launches-phase-2b-clinical-trial-for-ush2a-rna-therapy-1564", "The first patient was dosed in the Phase 2b LUNA trial of ultevursen, an RNA therapy injected into the eye for vision loss from USH2A exon 13 mutations. About 81 people aged 8 and up will be randomly assigned to treatment or sham."],
+["2025-06-20", "d", "pub", "Review: Usher syndrome disease models and developing therapies", "Frontiers in Cell and Developmental Biology review covering new iPSC and organoid models and the therapies they are enabling.", "Frontiers", "https://www.frontiersin.org/articles/10.3389/fcell.2025.1547523/full", "A review of new lab models, including stem-cell-derived tissues, and how they are helping researchers develop Usher syndrome therapies."],
+["2025-06-26", "d", "news", "USH2025 International Research Symposium, Nijmegen", "The Usher Syndrome Society reported on attending the international symposium in the Netherlands in June 2025.", "Usher Syndrome Society", "https://www.ushersyndromesociety.org/news/aav-mediated-exon-skipping-therapy-for-usher-syndrome-type-2a/page/2/", "The Usher Syndrome Society reported on attending the June 2025 international Usher research symposium in the Netherlands."],
+["2025-09-12", "d", "trial", "Nacuity's NACA shows encouraging phase 1/2 results", "The oral antioxidant (NPI-001) was safe and well tolerated in a randomized, placebo-controlled study of 49 people with Usher syndrome followed for two years, with a confirmatory trial planned for 2026.", "Foundation Fighting Blindness", "https://www.fightingblindness.org/news/nacuity-s-antioxidative-therapy-naca-performs-encouragingly-in-phase-1-2-clinical-trial-2785", "An oral antioxidant, NPI-001 (NACA), was safe and well tolerated over two years in a placebo-controlled study of 49 people with Usher syndrome. A larger confirmatory trial was planned for 2026."],
+["2025-09-23", "d", "pub", "AAV-delivered exon skipping therapy for Usher type 2A (Molecular Therapy)", "Researchers screened new designs to deliver exon-skipping therapy for USH2A with AAV, aiming to avoid the repeat injections that antisense drugs need. Online September 2025; print issue Jan 7, 2026.", "PubMed", "https://pubmed.ncbi.nlm.nih.gov/40994011/", "Researchers tested ways to deliver exon-skipping therapy for USH2A using a virus, hoping to avoid the repeat injections that drug-based versions need. This is lab-stage research."],
+["2025-12-08", "d", "pub", "Genetics of prelingual deafness and Usher syndrome in the Maghreb and Jordan (PNAS)", "Study using homozygosity to find genetic causes of early-onset deafness and Usher syndrome in these regions.", "MediFind listing", "https://www.medifind.com/conditions/usher-syndrome/4625/treatment-advances", "A genetic study in North African and Jordanian families used shared ancestry to find causes of early-onset deafness and Usher syndrome."],
+["2026-01-27", "d", "trial", "Netherlands treats first deafblindness patient with experimental gene therapy", "Radboudumc, the Dutch expert center for Usher syndrome, announced a patient treated in a new experimental gene therapy trial.", "Radboudumc", "https://www.radboudumc.nl/en/news-items/2026/first-patient-with-hereditary-deafblindness-treated-with-new-experimental-gene-therapy", "A hospital in the Netherlands announced that a first patient was treated in a new experimental gene therapy trial for deafblindness."],
+["2026-02-28", "d", "news", "Foundation Fighting Blindness Usher research roundup", "Summarizes progress including Nacuity's reported 50 percent reduction in photoreceptor loss in its Australian trial, completed dosing in AAVantgarde's phase 1/2, and a completed phase I for BF844 in type 3.", "Foundation Fighting Blindness", "https://www.fightingblindness.org/news/usher-syndrome-research-advances-690", "A research roundup from the Foundation Fighting Blindness notes progress on several Usher treatments, including the NPI-001 pill, the AAVB-081 gene therapy and the BF844 drug for type 3."],
+["2026-04", "m", "news", "Usher 1F Collaborative Spring 2026 newsletter", "Family-and-research update from the Usher 1F Collaborative, including scientist profiles and the family perspective on progress.", "Usher 1F Collaborative", "https://www.usher1f.org/file_download/inline/9d4f6b37-59c8-427a-887a-9ca12834bdbb", "A newsletter from the Usher 1F Collaborative with research updates, scientist profiles and the family perspective on progress toward treatments."],
+["2026-05-20", "d", "fund", "C-Path awards $249,719 to Odylia for Usher 1C gene therapy", "A BRIDGe grant to Odylia Therapeutics, partnered with the Usher 2020 Foundation, to advance gene therapy for USH1C-associated vision loss.", "EurekAlert", "https://www.eurekalert.org/news-releases/1129104", "A grant of $249,719 went to Odylia Therapeutics to move gene therapy for USH1C-related vision loss forward."],
+["2026-06-08", "d", "pub", "Mouse knockout screen finds new Usher candidate genes (Am J Ophthalmol)", "Researchers examined phenotyping data from 9,139 knockout mouse lines to nominate candidate Usher genes (paper accepted June 8, 2026).", "Helmholtz Munich repository", "https://push-zb.helmholtz-munich.de/deliver.php?id=45976", "Researchers screened data from over 9,000 knockout mouse lines and nominated new candidate genes for Usher syndrome. This is early research and the genes need confirming."],
+["2026-07-21", "d", "trial", "Sepul Bio completes enrollment in LUNA phase 2b", "The final participant was enrolled in the trial of ultevursen for USH2A-associated retinitis pigmentosa. Enrollment exceeded the 81-person target, with two years of follow-up planned.", "Retina International / FFB", "https://retina-international.org/sepul-bio-completes-enrollment-in-phase-2b-luna-clinical-trial-of-ultevursen-for-ush2a-associated-retinitis-pigmentosa/", "Enrollment is finished in the LUNA trial of ultevursen for USH2A-related retinitis pigmentosa, with more people than the 81 planned. Participants will be followed for two years."],
+["2026-07-27", "d", "pub", "Review: Comorbid auditory and visual dysfunction, from genes to gene therapy", "Preprint posted July 2026, later published in Genes 2026;17(9):1149, surveying genes and gene therapies for combined hearing and vision loss including Usher syndrome.", "Preprints.org", "https://www.preprints.org/manuscript/202607.2104/v1", "A review of the genes and gene therapies for people who have both hearing and vision loss, including Usher syndrome."],
+["2026-08-13", "d", "trial", "Healio: Usher 1B gene therapy \"encouraging\" in phase 1/2", "Coverage of AAVB-081 data in participants given low, medium or high dose, reporting visual function improvements in some patients and 87 treatment-emergent adverse events.", "Healio", "https://www.healio.com/news/ophthalmology/20260813/gene-therapy-for-usher-syndrome-encouraging-in-phase-12-trial", "News coverage of early results for the AAVB-081 gene therapy at three dose levels. Some patients had better visual function, and the trial recorded 87 treatment-emergent adverse events."],
+["2026-09-15", "d", "news", "Foundation Fighting Blindness Usher research update", "Notes that Nacuity began US enrollment in its global phase 3 trial in August 2026, and that FFB is investing up to $7.5 million in the drug's development.", "Foundation Fighting Blindness", "https://www.fightingblindness.org/research/usher-syndrome-research-advances-7", "An update that the Phase 3 trial of NPI-001 began enrolling in the US, and that the Foundation Fighting Blindness is investing up to $7.5 million in the drug's development."],
+["2026-10-28", "d", "trial", "First patient dosed in phase 3 SLO-RP Preserve (NPI-001)", "Phase 3 trial of oral NPI-001 in adults with retinitis pigmentosa associated with Usher syndrome. The article notes limits, including a restriction to people with relatively preserved central retinal structure.", "Ophthalmology Times", "https://www.ophthalmologytimes.com/view/first-patient-dosed-in-phase-3-npi-001-trial-for-usher-syndrome-rp", "The first patient was dosed in the Phase 3 trial of oral NPI-001 for Usher syndrome retinitis pigmentosa. The report notes limits, including that it is for people whose central retina is relatively preserved."],
+["2026-11", "m", "trial", "AAVB-081 gains persist up to 2 years in LUCE-1", "At FLORetina-ICOOR 2026, investigators reported some participants kept visual acuity gains up to two years (data through Nov 3, 2026). A separate AAO scorecard noted 15 treated participants with no serious adverse events or dose-limiting toxicities.", "Retinal Physician", "https://retinalphysician.com/news/2026/visual-acuity-gains-persist-in-usher-syndrome-trial/", "Some people given AAVB-081 kept visual acuity gains for up to two years, and a separate report listed no serious adverse events among 15 treated participants. It is still an early-stage trial."]
 ];
 var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-var items=D.map(function(r){var p=r[0].split("-");return{key:r[0]+(r[0].length<8?"-15":""),y:+p[0],m:p[1]?+p[1]:0,d:p[2]?+p[2]:0,type:r[2],title:r[3],body:r[4],src:r[5],url:r[6],prec:r[1]}});
-function fmt(i){return i.d?MON[i.m-1]+" "+i.d+", "+i.y:(i.m?MON[i.m-1]+" "+i.y+" (approx.)":""+i.y)}
+var items=D.map(function(r){var p=r[0].split("-");return{key:r[0]+(r[0].length<8?"-15":""),y:+p[0],m:p[1]?+p[1]:0,d:p[2]?+p[2]:0,type:r[2],title:r[3],body:r[4],src:r[5],url:r[6],prec:r[1],sum:r[7]||""}});
+function fmt(i){var t=i.d?MON[i.m-1]+" "+i.d+", "+i.y:(i.m?MON[i.m-1]+" "+i.y+" (approx.)":""+i.y);return i.upd?"Updated "+t:t}
+function normUrl(u){return String(u||"").replace(/^https?:\/\/(www\.)?/,"").replace(/\/+$/,"").toLowerCase()}
+function feedItem(f,type){
+ var raw=type==="pub"?(f.sortdate||""):(f.updated||"");var p=raw.split("-");
+ if(!p[0])return null;
+ return{key:raw+(p.length<3?"-15":""),y:+p[0],m:p[1]?+p[1]:0,d:p[2]?+p[2]:0,type:type,title:f.title,
+  body:type==="pub"?[f.authors,f.journal].filter(Boolean).join(" \u00b7 "):[f.status,f.phase,f.sponsor].filter(Boolean).join(" \u00b7 "),
+  src:type==="pub"?"PubMed":"ClinicalTrials.gov "+f.id,url:f.url,prec:"d",sum:f.summary||"",upd:type==="trial"}}
+function mergeFeed(d){
+ var seen={};items.forEach(function(i){seen[normUrl(i.url)]=1});
+ (d.pubs||[]).forEach(function(f){var i=feedItem(f,"pub");if(i&&!seen[normUrl(i.url)]){items.push(i);seen[normUrl(i.url)]=1}});
+ (d.trials||[]).forEach(function(f){var i=feedItem(f,"trial");if(i&&!seen[normUrl(i.url)]){items.push(i);seen[normUrl(i.url)]=1}});
+}
 var st={q:"",type:"all",desc:true};
 var chips=document.getElementById("chips");
 function mkChip(k,l){var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=l;b.setAttribute("aria-pressed",k===st.type);b.onclick=function(){st.type=k;[].forEach.call(chips.children,function(c){c.setAttribute("aria-pressed",c===b)});render()};chips.appendChild(b)}
@@ -169,19 +220,38 @@ mkChip("all","All");Object.keys(TYPES).forEach(function(k){mkChip(k,TYPES[k])});
 document.getElementById("q").oninput=function(e){st.q=e.target.value.toLowerCase();render()};
 var sb=document.getElementById("sort");sb.onclick=function(){st.desc=!st.desc;sb.textContent=st.desc?"Newest first":"Oldest first";render()};
 function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function aiBtn(i){if(!i.sum)return"";
+ return'<span class="ai"><button class="aibtn" type="button" aria-expanded="false" aria-label="AI summary of: '+esc(i.title).replace(/"/g,"&quot;")+'">\u2726 AI summary</button><span class="aipop" role="region"><b>AI summary</b>'+esc(i.sum)+'<small>AI-generated from the source text and may contain errors. Check the source before relying on it.</small></span></span>'}
 function render(){
- var list=items.filter(function(i){return(st.type==="all"||i.type===st.type)&&(!st.q||(i.title+" "+i.body+" "+i.src).toLowerCase().indexOf(st.q)>-1)});
+ var list=items.filter(function(i){return(st.type==="all"||i.type===st.type)&&(!st.q||(i.title+" "+i.body+" "+i.src+" "+i.sum).toLowerCase().indexOf(st.q)>-1)});
  list.sort(function(a,b){return st.desc?(a.key<b.key?1:-1):(a.key<b.key?-1:1)});
  var out="",cy=null;
  list.forEach(function(i){if(i.y!==cy){cy=i.y;out+='<h2 class="year">'+cy+'</h2>'}
-  out+='<article class="item"><div class="meta"><span class="tag t-'+i.type+'">'+TYPES[i.type]+'</span><time>'+fmt(i)+'</time></div><h3>'+esc(i.title)+'</h3><p>'+esc(i.body)+'</p><div class="src">Source: <a href="'+i.url+'" target="_blank" rel="noopener">'+esc(i.src)+'</a></div></article>'});
+  out+='<article class="item"><div class="meta"><span class="tag t-'+i.type+'">'+TYPES[i.type]+'</span><time>'+fmt(i)+'</time>'+aiBtn(i)+'</div><h3>'+esc(i.title)+'</h3><p>'+esc(i.body)+'</p><div class="src">Source: <a href="'+i.url+'" target="_blank" rel="noopener">'+esc(i.src)+'</a></div></article>'});
  document.getElementById("tl").innerHTML=out||'<div class="empty">No items match your search.</div>';
  document.getElementById("count").textContent=list.length+" of "+items.length+" items shown";
 }
-(function(){var c={};items.forEach(function(i){c[i.type]=(c[i.type]||0)+1});
+function stats(){var c={};items.forEach(function(i){c[i.type]=(c[i.type]||0)+1});
  var h="";Object.keys(TYPES).forEach(function(k){h+='<div class="stat"><b>'+(c[k]||0)+'</b><span>'+TYPES[k]+'</span></div>'});
- document.getElementById("stats").innerHTML=h})();
-render();
+ document.getElementById("stats").innerHTML=h}
+stats();render();
+(function(){var tl=document.getElementById("tl");
+ function setOpen(w,on){w.classList.toggle("open",on);w.querySelector(".aibtn").setAttribute("aria-expanded",on)}
+ function closeAll(except){[].forEach.call(tl.querySelectorAll(".ai.open"),function(w){if(w!==except)setOpen(w,false)})}
+ tl.addEventListener("mouseover",function(e){var w=e.target.closest&&e.target.closest(".ai");if(w&&!w.dataset.pin){closeAll(w);setOpen(w,true)}});
+ tl.addEventListener("mouseout",function(e){var w=e.target.closest&&e.target.closest(".ai");if(w&&!w.dataset.pin&&!w.contains(e.relatedTarget))setOpen(w,false)});
+ tl.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".aibtn");if(!b)return;var w=b.parentNode;
+  if(w.dataset.pin){delete w.dataset.pin;setOpen(w,false)}else{closeAll(w);w.dataset.pin=1;setOpen(w,true)}});
+ tl.addEventListener("focusin",function(e){var w=e.target.closest&&e.target.closest(".ai");if(w)closeAll(w)});
+ document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest(".ai")){[].forEach.call(tl.querySelectorAll(".ai"),function(w){delete w.dataset.pin;setOpen(w,false)})}});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"){[].forEach.call(tl.querySelectorAll(".ai"),function(w){delete w.dataset.pin;setOpen(w,false)})}});
+})();
+function etTime(iso){try{return new Date(iso).toLocaleString("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})+" ET"}catch(e){return iso}}
+fetch("feed.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+ mergeFeed(d);stats();render();
+ var t=d.checked||d.updated;
+ if(t)document.getElementById("stamp").textContent="Live feed \u00b7 last checked "+etTime(t)+" \u00b7 refreshed every day at 12 am and 12 pm Eastern";
+}).catch(function(){document.getElementById("stamp").textContent="Live feed \u00b7 the latest papers and trials could not be loaded right now, showing the curated items only"});
 
 var PEOPLE=[
 ["Researchers and scientists",[
@@ -354,20 +424,10 @@ function renderPeople(){
 renderPeople();
 document.getElementById("pq").oninput=renderPeople;
 
-function loadFeed(){
- var st=document.getElementById("feedstamp");
- fetch("feed.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-  var pubs=(d.pubs||[]).map(function(p){return '<article class="item"><div class="meta"><span class="tag t-pub">Paper</span><time>'+esc(p.date)+'</time></div><h3>'+esc(p.title)+'</h3><p>'+esc(p.authors)+(p.journal?' &middot; '+esc(p.journal):'')+'</p><div class="src">Source: <a href="'+p.url+'" target="_blank" rel="noopener">PubMed</a></div></article>'}).join("");
-  var trials=(d.trials||[]).map(function(t){var bits=[t.status,t.phase,t.sponsor].filter(Boolean).map(esc).join(" &middot; ");return '<article class="item"><div class="meta"><span class="tag t-trial">Trial</span><time>Updated '+esc(t.updated)+'</time></div><h3>'+esc(t.title)+'</h3><p>'+bits+'</p><div class="src">Source: <a href="'+t.url+'" target="_blank" rel="noopener">ClinicalTrials.gov</a> &middot; '+esc(t.id)+'</div></article>'}).join("");
-  document.getElementById("feedpubs").innerHTML=pubs||'<div class="empty">No papers loaded.</div>';
-  document.getElementById("feedtrials").innerHTML=trials||'<div class="empty">No trials loaded.</div>';
-  st.textContent="Data last changed "+(d.updated||"unknown")+" (UTC). Checked about every 12 hours.";
- }).catch(function(){st.textContent="The latest feed could not be loaded. It works when the site is opened from its web address."});
-}
-loadFeed();
-var TABS=["timeline","summary","people","latest"];
+var TABS=["feed","resources","summary","people"];
 function showTab(t,push){
- if(TABS.indexOf(t)<0)t="timeline";
+ if(t==="timeline"||t==="latest")t="feed";
+ if(TABS.indexOf(t)<0)t="feed";
  TABS.forEach(function(k){
   var on=k===t;
   document.getElementById("p-"+k).hidden=!on;

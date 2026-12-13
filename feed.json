@@ -7,7 +7,8 @@
    "date": "2026 Dec 6",
    "sortdate": "2026-12-06",
    "authors": "Serhan HA, Bin Mahmoud A, ELshabrawi MN et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43144738/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43144738/",
+   "summary": "A review of 23 case reports covering 85 eyes with retinal detachment in retinitis pigmentosa. About 91% of eyes were reattached, but vision improved only a little. In the Usher syndrome cases, detachments were more often of the rhegmatogenous or tractional types."
   },
   {
    "id": "43019019",
@@ -16,7 +17,8 @@
    "date": "2026 Dec",
    "sortdate": "2026-12-01",
    "authors": "Durrani S, Tariq N, Ishaq R et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43019019/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43019019/",
+   "summary": "Researchers studied two families in Pakistan with hearing loss and vision problems. Genetic testing found changes in the MYO7A gene, which is known to cause Usher syndrome type 1."
   },
   {
    "id": "42692131",
@@ -25,7 +27,8 @@
    "date": "2026 Dec",
    "sortdate": "2026-12-01",
    "authors": "Hwang S, Jeon S, Yoon JM et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42692131/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42692131/",
+   "summary": "A study of 182 Korean patients with USH2A-related retinitis pigmentosa, including 56 with Usher syndrome. It describes which gene changes are most common in this group and how vision measures change with age. The usual European hotspot variants were not found."
   },
   {
    "id": "43115519",
@@ -34,7 +37,8 @@
    "date": "2026",
    "sortdate": "2026-11-29",
    "authors": "Palao Andrés A, García-García G, Ellederova Z et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43115519/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43115519/",
+   "summary": "A review of how USH2A-related disease is being modeled and treated. USH2A is a very large gene, which makes standard gene therapy hard, so researchers are exploring other approaches such as splice correction, exon skipping and gene editing."
   },
   {
    "id": "43054537",
@@ -43,7 +47,8 @@
    "date": "2026",
    "sortdate": "2026-11-04",
    "authors": "Ripolles-Garcia A, Raposo A, Le SM et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43054537/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43054537/",
+   "summary": "A formal correction notice for an earlier paper on a WHRN gene change in rhesus macaques. It contains no new findings."
   },
   {
    "id": "42663305",
@@ -52,7 +57,8 @@
    "date": "2026 Nov",
    "sortdate": "2026-11-01",
    "authors": "Balogoun R, Serey-Gaut M, Jonard L et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42663305/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42663305/",
+   "summary": "The authors argue that very few published variants in Usher and related deafness genes have clear enough clinical evidence to be called causative. They call for stricter, uniform criteria when reporting such variants."
   },
   {
    "id": "43027993",
@@ -61,7 +67,8 @@
    "date": "2026 Oct 30",
    "sortdate": "2026-10-30",
    "authors": "Pietras-Baczewska A, Gajda-Deryło B, Ognik K et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43027993/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43027993/",
+   "summary": "A Polish study of 103 patients with inherited retinal disease, including Usher syndrome, comparing eye-scan (autofluorescence) patterns by gene. In the largest group, USH2A, most patients showed a bright ring around the macula with mottled changes in the periphery."
   },
   {
    "id": "43030448",
@@ -70,25 +77,8 @@
    "date": "2026 Oct 25",
    "sortdate": "2026-10-25",
    "authors": "Musallam IM",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43030448/"
-  },
-  {
-   "id": "43089324",
-   "title": "Molecular Spectrum of Syndromic Retinitis Pigmentosa in a Bulgarian Cohort",
-   "journal": "Genes",
-   "date": "2026 Oct 23",
-   "sortdate": "2026-10-23",
-   "authors": "Kaneva Y, Kamenarova K, Oscar A et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43089324/"
-  },
-  {
-   "id": "42995877",
-   "title": "Artificial selection diversifies birdsong through polygenic changes across sensory and motor systems",
-   "journal": "bioRxiv : the preprint server for biology",
-   "date": "2026 Oct 19",
-   "sortdate": "2026-10-19",
-   "authors": "Gazda MA, Tucker WC, Pereira P et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42995877/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43030448/",
+   "summary": "A small open-label study of 9 people with Usher syndrome type 2 who had two weeks of ophthalmic nerve stimulation plus intravenous vitamin C. Most reported better low-light vision on a questionnaire at 6 months. With no control group and so few people, it is an early signal, not proof of benefit."
   },
   {
    "id": "42392489",
@@ -97,7 +87,8 @@
    "date": "2026 Oct",
    "sortdate": "2026-10-01",
    "authors": "Nyshchuk R, Klein J, Seitz IP et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42392489/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42392489/",
+   "summary": "A gene therapy test for Usher 1C in pigs. The surgery itself caused retinal damage that made it hard to judge whether the therapy worked, and the treated retinas made only slightly more of the target protein."
   },
   {
    "id": "42309414",
@@ -106,7 +97,8 @@
    "date": "2026 Oct",
    "sortdate": "2026-10-01",
    "authors": "Moshiri A, Kasiri N, Shea M et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42309414/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42309414/",
+   "summary": "Researchers searched data from 9,139 knockout mouse lines for ones with both hearing and retinal problems. They found 18 candidate genes that may be linked to Usher-like disease and need further study."
   },
   {
    "id": "42157369",
@@ -115,7 +107,8 @@
    "date": "2026 Oct",
    "sortdate": "2026-10-01",
    "authors": "Siu VM, Kenana R, Chakrabarti R et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42157369/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42157369/",
+   "summary": "A study of 14 children with a rare HARS1-related disorder originally described as Usher syndrome type 3B. With oral histidine supplements, their hearing and vision stayed stable and growth improved over a 3-year trial and 4 or more years of follow-up."
   },
   {
    "id": "42923505",
@@ -124,16 +117,8 @@
    "date": "2026 Sep 30",
    "sortdate": "2026-09-30",
    "authors": "Gazeteci Tekin H, Kuşgöz F, Cinleti T et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42923505/"
-  },
-  {
-   "id": "42667617",
-   "title": "Mesenchymal drift in ciliopathy iPSC-derived RPE reveals a convergent pathogenic cell state",
-   "journal": "Cell reports",
-   "date": "2026 Sep 22",
-   "sortdate": "2026-09-22",
-   "authors": "Reichert D, Gul S, Ortolan D et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42667617/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42923505/",
+   "summary": "A case report of an 11-year-old boy with USH2A-related Usher syndrome who also had a serious childhood epilepsy disorder. The authors discuss whether the two conditions are coincidental, since epilepsy is not a known feature of USH2A disease."
   },
   {
    "id": "42792986",
@@ -142,7 +127,8 @@
    "date": "2026 Sep 10",
    "sortdate": "2026-09-10",
    "authors": "Ibarra-Ramírez M, Mohamed-Noriega J, Arenas-Estala J et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42792986/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42792986/",
+   "summary": "A study of 101 patients in northeastern Mexico with suspected genetic eye disease. It supports offering genetic testing early, especially where advanced eye imaging is hard to access, because it can speed diagnosis and counseling."
   },
   {
    "id": "43087070",
@@ -151,34 +137,8 @@
    "date": "2026 Sep 3",
    "sortdate": "2026-09-03",
    "authors": "Fu H, Xiao F, Li W et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43087070/"
-  },
-  {
-   "id": "42803640",
-   "title": "Clinical and Population-Specific Insights Into Inherited Retinal Dystrophies From Whole-Exome Sequencing of the Polish Cohort",
-   "journal": "Investigative ophthalmology & visual science",
-   "date": "2026 Sep 1",
-   "sortdate": "2026-09-01",
-   "authors": "Ognik K, Cholewinska E, Witkowska E et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42803640/"
-  },
-  {
-   "id": "42640550",
-   "title": "Whole exome sequencing of paediatric patients with Cogan's syndrome to identify monogenic mimics",
-   "journal": "Rheumatology (Oxford, England)",
-   "date": "2026 Sep 1",
-   "sortdate": "2026-09-01",
-   "authors": "McLellan K, Price-Kuehne F, Burleigh A et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42640550/"
-  },
-  {
-   "id": "42593351",
-   "title": "Neuropathy With Demyelinating Features in a Patient With Biallelic HARS1 Variants",
-   "journal": "Journal of the peripheral nervous system : JPNS",
-   "date": "2026 Sep",
-   "sortdate": "2026-09-01",
-   "authors": "Del Greco C, Cale AR, Haeberlein K et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42593351/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43087070/",
+   "summary": "A case report of an 11-year-old with hearing loss and retinal changes. Testing found two new MYO7A variants and confirmed Usher syndrome, adding a previously undescribed feature to the known picture. The authors say more study is needed."
   },
   {
    "id": "42472967",
@@ -187,16 +147,8 @@
    "date": "2026 Sep",
    "sortdate": "2026-09-01",
    "authors": "Sobhy A, Khurayzi T, Nazmy A et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42472967/"
-  },
-  {
-   "id": "42349043",
-   "title": "Clarin-1 mRNA expression in the central auditory system of Fischer Brown Norway rats",
-   "journal": "Hearing research",
-   "date": "2026 Sep",
-   "sortdate": "2026-09-01",
-   "authors": "Almassri LS, Singh G, Barach GL et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42349043/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42472967/",
+   "summary": "A review pooling studies of cochlear implants in people who are both deaf and blind. It looks at speech clarity and communication outcomes, since these patients were once seldom offered implants."
   },
   {
    "id": "42020935",
@@ -205,7 +157,8 @@
    "date": "2026 Sep-Oct 01",
    "sortdate": "2026-09-01",
    "authors": "Krumpoeck PE, Gadenstaetter AJ, Uehara N et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42020935/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42020935/",
+   "summary": "A multicenter study of 33 people with genetically confirmed Usher syndrome and hundreds of hearing tests, tracking hearing over time and cochlear implant results by Usher subtype. It fills a gap, since earlier studies were short and rarely split results by subtype."
   },
   {
    "id": "40796707",
@@ -214,25 +167,8 @@
    "date": "2026 Sep",
    "sortdate": "2026-09-01",
    "authors": "Niepokój K, Rygiel AM, Wertheim-Tysarowska K et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/40796707/"
-  },
-  {
-   "id": "42663068",
-   "title": "SANS ankyrin repeats mediate non-classical nuclear import and dictate distinct pathogenic mechanisms",
-   "journal": "The FEBS journal",
-   "date": "2026 Aug 28",
-   "sortdate": "2026-08-28",
-   "authors": "Yan W, Chen G, Wang L et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42663068/"
-  },
-  {
-   "id": "42627399",
-   "title": "Gene therapy clinical trials for inherited eye diseases: The pediatric perspective",
-   "journal": "European journal of ophthalmology",
-   "date": "2026 Aug 21",
-   "sortdate": "2026-08-21",
-   "authors": "Sandali A, Nikolaidou A, Gianni T et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42627399/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40796707/",
+   "summary": "Targeted gene sequencing in 48 Polish patients with isolated hearing loss found a cause in about 40%. Variants in Usher syndrome genes were among the most frequent findings."
   },
   {
    "id": "42972392",
@@ -241,7 +177,8 @@
    "date": "2026 Aug 12",
    "sortdate": "2026-08-12",
    "authors": "Liu Q, Tian J, Xin L et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42972392/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42972392/",
+   "summary": "A review of ADGRV1, a large cell-surface receptor linked to Usher syndrome type 2, epilepsy and other conditions. It covers the protein's structure and how it signals inside cells."
   },
   {
    "id": "42545893",
@@ -250,16 +187,8 @@
    "date": "2026 Aug",
    "sortdate": "2026-08-01",
    "authors": "Zhang R, Ji X, Yu H et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42545893/"
-  },
-  {
-   "id": "42233699",
-   "title": "Genetic Landscape of Hearing Loss in Brazilian Patients Reveals Population-Specific Variants and Clinical Correlations",
-   "journal": "Clinical genetics",
-   "date": "2026 Aug",
-   "sortdate": "2026-08-01",
-   "authors": "Diogo-Cavassana S, Alencar-Coutinho D, Abreu-Oberhuber R et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42233699/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42545893/",
+   "summary": "Lab-grown retinal tissue from a patient with Usher 3A showed that CLRN1 changes harm support cells called Müller cells, leading to mitochondrial damage and photoreceptor loss. The authors also tested the drug idebenone as a possible treatment in this model."
   },
   {
    "id": "41804064",
@@ -268,7 +197,58 @@
    "date": "2026 Aug",
    "sortdate": "2026-08-01",
    "authors": "Zheng CY, Jiang YY, Chen H et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/41804064/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41804064/",
+   "summary": "A case report of a 60-year-old man with Usher syndrome type 2 and a new USH2A variant. The study explores whether somatic mosaicism, meaning a change present in only some cells, played a role, which matters for genetic counseling."
+  },
+  {
+   "id": "42569614",
+   "title": "Compound heterozygous splicing and missense variants in MYO7A in a Chinese patient with Usher syndrome",
+   "journal": "Frontiers in medicine",
+   "date": "2026",
+   "sortdate": "2026-07-24",
+   "authors": "Li J, Mao H, Li L et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42569614/",
+   "summary": "A case report of a Chinese patient with Usher syndrome, where genetic testing found two MYO7A variants. Lab tests showed one variant disrupts how the gene is spliced."
+  },
+  {
+   "id": "42528884",
+   "title": "A WHRN mutation impacts ocular morphology in rhesus macaques",
+   "journal": "Frontiers in cell and developmental biology",
+   "date": "2026",
+   "sortdate": "2026-07-15",
+   "authors": "Ripolles-Garcia A, Raposo A, Le SM et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42528884/",
+   "summary": "Researchers studied rhesus macaques that carry a WHRN variant, a gene tied to Usher syndrome type 2D. The animals showed changes in eye dimensions such as a thinner lens, which helps define how this primate model could be used."
+  },
+  {
+   "id": "42426189",
+   "title": "Single-cell analysis reveals impaired Müller glia-mediated intercellular communication and photoreceptor pathology in USH1C retinal organoids",
+   "journal": "Cellular and molecular life sciences : CMLS",
+   "date": "2026 Jul 9",
+   "sortdate": "2026-07-09",
+   "authors": "Wenck N, Zorin M, Wang Q et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42426189/",
+   "summary": "Retinal tissue grown from two patients with Usher 1C showed disrupted signaling and cell-adhesion changes in Müller cells and effects on photoreceptors. The work helps explain how the retina degenerates in this form."
+  },
+  {
+   "id": "42394218",
+   "title": "Usher syndrome-related visual impairment in Finland: A 35-year nationwide register-based study (1985-2019)",
+   "journal": "Acta ophthalmologica",
+   "date": "2026 Jul 2",
+   "sortdate": "2026-07-02",
+   "authors": "Moustafa RS, Mosallaei P, Purola P et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42394218/",
+   "summary": "A 35-year Finnish register study of vision loss linked to Usher syndrome. New cases stayed about steady, while the number of people living with it rose, and fewer registrations were for near-total or total blindness over time."
+  },
+  {
+   "id": "42565060",
+   "title": "Rare Case of Esophageal Squamous Cell Carcinoma in an Adolescent with Multiple Congenital Anomalies and Homozygous USH2A Mutation",
+   "journal": "Journal of Indian Association of Pediatric Surgeons",
+   "date": "2026 Jul-Aug",
+   "sortdate": "2026-07-01",
+   "authors": "Krishnamurthy A, Vighneshwar N, Balakrishnan G et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42565060/",
+   "summary": "A case report of a 16-year-old with a USH2A mutation and several other birth anomalies who developed esophageal cancer. The authors describe it as likely the first such case reported and stress genetic testing and team-based care."
   }
  ],
  "trials": [
@@ -280,7 +260,8 @@
    "sponsor": "BlueRock Therapeutics",
    "updated": "2026-11-20",
    "start": "2025-03-10",
-   "url": "https://clinicaltrials.gov/study/NCT06789445"
+   "url": "https://clinicaltrials.gov/study/NCT06789445",
+   "summary": "A first-in-human Phase 1/2a study of OpCT-001, a cell-based treatment, in about 54 adults with primary photoreceptor disease. It first tests safety at rising doses, then looks at effects on vision. It is listed as recruiting."
   },
   {
    "id": "NCT06591793",
@@ -290,7 +271,8 @@
    "sponsor": "AAVantgarde Bio Srl",
    "updated": "2026-11-18",
    "start": "2024-07-02",
-   "url": "https://clinicaltrials.gov/study/NCT06591793"
+   "url": "https://clinicaltrials.gov/study/NCT06591793",
+   "summary": "The LUCE-1 study of AAVB-081, a gene therapy given as a single injection under the retina in people with Usher type 1B retinitis pigmentosa caused by MYO7A. It tests safety and early signs of benefit. Enrollment is closed and follow-up continues."
   },
   {
    "id": "NCT07710196",
@@ -300,7 +282,8 @@
    "sponsor": "Nacuity Pharmaceuticals, Inc.",
    "updated": "2026-11-10",
    "start": "2026-10-23",
-   "url": "https://clinicaltrials.gov/study/NCT07710196"
+   "url": "https://clinicaltrials.gov/study/NCT07710196",
+   "summary": "A Phase 3 trial of NPI-001, a pill taken twice a day for 24 months, in adults with Usher syndrome retinitis pigmentosa. It compares the drug with a placebo to see if it slows photoreceptor loss. It is listed as recruiting."
   },
   {
    "id": "NCT03146078",
@@ -310,7 +293,8 @@
    "sponsor": "Jaeb Center for Health Research",
    "updated": "2026-10-29",
    "start": "2017-08-11",
-   "url": "https://clinicaltrials.gov/study/NCT03146078"
+   "url": "https://clinicaltrials.gov/study/NCT03146078",
+   "summary": "RUSH2A, a natural-history study following people with USH2A-related retinal degeneration, with or without hearing loss. It is being extended to 7- and 9-year visits to help define measures for future trials. It is not recruiting."
   },
   {
    "id": "NCT00341874",
@@ -320,7 +304,8 @@
    "sponsor": "National Institute on Deafness and Other Communication Disorders (NIDCD)",
    "updated": "2026-10-26",
    "start": "2000-03-16",
-   "url": "https://clinicaltrials.gov/study/NCT00341874"
+   "url": "https://clinicaltrials.gov/study/NCT00341874",
+   "summary": "A completed NIDCD research study using genetic mapping in families in Pakistan to find genes behind inherited deafness, including forms with other symptoms, and to study those genes in mouse models."
   },
   {
    "id": "NCT07796646",
@@ -330,7 +315,8 @@
    "sponsor": "Laboratoires Thea",
    "updated": "2026-09-01",
    "start": "2026-10-05",
-   "url": "https://clinicaltrials.gov/study/NCT07796646"
+   "url": "https://clinicaltrials.gov/study/NCT07796646",
+   "summary": "A planned Phase 2 extension to check the long-term safety of ultevursen, an eye injection for retinitis pigmentosa caused by exon 13 USH2A mutations. It is for people finishing the 24-month LUNA trial and is not yet recruiting."
   },
   {
    "id": "NCT06627179",
@@ -340,7 +326,8 @@
    "sponsor": "Laboratoires Thea",
    "updated": "2026-07-09",
    "start": "2024-12-11",
-   "url": "https://clinicaltrials.gov/study/NCT06627179"
+   "url": "https://clinicaltrials.gov/study/NCT06627179",
+   "summary": "The LUNA Phase 2b trial of ultevursen, given by injection into the eye, for retinitis pigmentosa due to USH2A exon 13 mutations. It is double-masked and sham-controlled with 81 participants, and is no longer recruiting."
   },
   {
    "id": "NCT03655223",
@@ -350,7 +337,8 @@
    "sponsor": "RTI International",
    "updated": "2026-07-01",
    "start": "2018-10-15",
-   "url": "https://clinicaltrials.gov/study/NCT03655223"
+   "url": "https://clinicaltrials.gov/study/NCT03655223",
+   "summary": "Early Check is a voluntary newborn screening program in North Carolina for a panel of rare conditions. It aims to find affected babies earlier and to evaluate the program. It appears in the registry's Usher syndrome search results."
   },
   {
    "id": "NCT04355689",
@@ -360,7 +348,8 @@
    "sponsor": "Nacuity Pharmaceuticals, Inc.",
    "updated": "2026-07-01",
    "start": "2020-09-03",
-   "url": "https://clinicaltrials.gov/study/NCT04355689"
+   "url": "https://clinicaltrials.gov/study/NCT04355689",
+   "summary": "A completed Phase 1/2 trial comparing NPI-001 tablets with a placebo for 24 months in people with vision loss from Usher syndrome retinitis pigmentosa."
   },
   {
    "id": "NCT07290530",
@@ -370,7 +359,8 @@
    "sponsor": "Nacuity Pharmaceuticals, Inc.",
    "updated": "2026-07-01",
    "start": "2026-12",
-   "url": "https://clinicaltrials.gov/study/NCT07290530"
+   "url": "https://clinicaltrials.gov/study/NCT07290530",
+   "summary": "A planned Phase 3 trial of NPI-001, a twice-daily pill, against a placebo for 24 months in adults with Usher syndrome retinitis pigmentosa. It aims to see whether the drug slows photoreceptor loss. It is not yet recruiting."
   },
   {
    "id": "NCT03011541",
@@ -380,7 +370,8 @@
    "sponsor": "MD Stem Cells",
    "updated": "2026-06-29",
    "start": "2016-01",
-   "url": "https://clinicaltrials.gov/study/NCT03011541"
+   "url": "https://clinicaltrials.gov/study/NCT03011541",
+   "summary": "A study of using a person's own bone marrow stem cells to treat retinal and optic nerve damage or disease. It is listed as recruiting."
   },
   {
    "id": "NCT05537220",
@@ -390,7 +381,8 @@
    "sponsor": "Johns Hopkins University",
    "updated": "2026-06-15",
    "start": "2023-10-11",
-   "url": "https://clinicaltrials.gov/study/NCT05537220"
+   "url": "https://clinicaltrials.gov/study/NCT05537220",
+   "summary": "A Phase 3 trial of oral N-acetylcysteine, an antioxidant, for retinitis pigmentosa. The idea is that reducing oxidative stress may slow cone cell loss. It is no longer recruiting."
   },
   {
    "id": "NCT02435940",
@@ -400,7 +392,8 @@
    "sponsor": "Foundation Fighting Blindness",
    "updated": "2026-05-19",
    "start": "2014-06",
-   "url": "https://clinicaltrials.gov/study/NCT02435940"
+   "url": "https://clinicaltrials.gov/study/NCT02435940",
+   "summary": "The My Retina Tracker Registry, run by the Foundation Fighting Blindness, lets people with inherited retinal diseases record their history and genetic results and say they would like to hear about research studies. It is open to join."
   },
   {
    "id": "NCT05355415",
@@ -410,7 +403,8 @@
    "sponsor": "Food and Drug Administration (FDA)",
    "updated": "2026-05-08",
    "start": "2021-08-27",
-   "url": "https://clinicaltrials.gov/study/NCT05355415"
+   "url": "https://clinicaltrials.gov/study/NCT05355415",
+   "summary": "An FDA study collecting very detailed retinal images from people with outer retinal diseases to develop new diagnostic methods and measures for trials. It is listed as recruiting."
   },
   {
    "id": "NCT07548944",
@@ -420,7 +414,8 @@
    "sponsor": "Okuvision GmbH",
    "updated": "2026-05-01",
    "start": "2026-04-20",
-   "url": "https://clinicaltrials.gov/study/NCT07548944"
+   "url": "https://clinicaltrials.gov/study/NCT07548944",
+   "summary": "An observational study of transcorneal electrical stimulation (the OkuStim system, approved in the EU) in retinitis pigmentosa and similar diseases. It tests whether short-term vision improvements patients report can be measured objectively."
   },
   {
    "id": "NCT07278843",
@@ -430,7 +425,8 @@
    "sponsor": "Centre Hospitalier National d'Ophtalmologie des Quinze-Vingts",
    "updated": "2026-02-10",
    "start": "2025-10-13",
-   "url": "https://clinicaltrials.gov/study/NCT07278843"
+   "url": "https://clinicaltrials.gov/study/NCT07278843",
+   "summary": "A French natural-history study of vision loss in Usher type 1B, caused by MYO7A changes, including validating functional vision tests. It aims to prepare for future treatment trials and is recruiting."
   },
   {
    "id": "NCT04765345",
@@ -440,7 +436,8 @@
    "sponsor": "Jaeb Center for Health Research",
    "updated": "2026-02-04",
    "start": "2021-06-08",
-   "url": "https://clinicaltrials.gov/study/NCT04765345"
+   "url": "https://clinicaltrials.gov/study/NCT04765345",
+   "summary": "A natural-history study of PCDH15-related retinal degeneration in Usher 1F, co-funded by the Foundation Fighting Blindness and the Usher 1F Collaborative. It aims to build measures for future trials. It is not recruiting."
   },
   {
    "id": "NCT02065011",
@@ -450,7 +447,8 @@
    "sponsor": "Sanofi",
    "updated": "2026-01-13",
    "start": "2013-09-12",
-   "url": "https://clinicaltrials.gov/study/NCT02065011"
+   "url": "https://clinicaltrials.gov/study/NCT02065011",
+   "summary": "A long-term follow-up study of SAR421869, a gene therapy for Usher type 1B, checking safety and biological activity in people who received it earlier. It is not recruiting."
   },
   {
    "id": "NCT04906135",
@@ -460,7 +458,8 @@
    "sponsor": "Ohio State University",
    "updated": "2025-07-29",
    "start": "2021-10-01",
-   "url": "https://clinicaltrials.gov/study/NCT04906135"
+   "url": "https://clinicaltrials.gov/study/NCT04906135",
+   "summary": "A completed Ohio State study of hearing-nerve health and sound processing in cochlear implant users with Usher syndrome. It aims to build evidence for managing implants in this group."
   },
   {
    "id": "NCT03814499",
@@ -470,7 +469,8 @@
    "sponsor": "Fondazione Telethon",
    "updated": "2024-12-09",
    "start": "2018-06-01",
-   "url": "https://clinicaltrials.gov/study/NCT03814499"
+   "url": "https://clinicaltrials.gov/study/NCT03814499",
+   "summary": "A completed Telethon study following people with Usher type 1B over time with vision tests to understand how the disease progresses."
   },
   {
    "id": "NCT06592131",
@@ -480,7 +480,8 @@
    "sponsor": "EyeXCel Pty. Ltd.",
    "updated": "2024-09-19",
    "start": "2024-09-09",
-   "url": "https://clinicaltrials.gov/study/NCT06592131"
+   "url": "https://clinicaltrials.gov/study/NCT06592131",
+   "summary": "A first-in-human Phase 1 trial of BF844, an oral drug being developed for Usher type 3, in healthy volunteers. It checks safety, how the body handles the drug and food effects. Its status is listed as unknown."
   },
   {
    "id": "NCT05085964",
@@ -490,7 +491,8 @@
    "sponsor": "Laboratoires Thea",
    "updated": "2024-08-07",
    "start": "2021-09-16",
-   "url": "https://clinicaltrials.gov/study/NCT05085964"
+   "url": "https://clinicaltrials.gov/study/NCT05085964",
+   "summary": "An extension study that let people who had received ultevursen, an eye injection for USH2A exon 13 retinitis pigmentosa, continue treatment for up to 24 months. It was terminated."
   },
   {
    "id": "NCT05176717",
@@ -500,7 +502,8 @@
    "sponsor": "Laboratoires Thea",
    "updated": "2024-08-07",
    "start": "2021-12-15",
-   "url": "https://clinicaltrials.gov/study/NCT05176717"
+   "url": "https://clinicaltrials.gov/study/NCT05176717",
+   "summary": "A Phase 2/3 trial of QR-421a (ultevursen) for retinitis pigmentosa due to USH2A exon 13 mutations, in people with early to moderate vision loss. It was terminated."
   },
   {
    "id": "NCT05158296",
@@ -510,7 +513,8 @@
    "sponsor": "Laboratoires Thea",
    "updated": "2024-07-12",
    "start": "2021-12-08",
-   "url": "https://clinicaltrials.gov/study/NCT05158296"
+   "url": "https://clinicaltrials.gov/study/NCT05158296",
+   "summary": "A Phase 2/3 trial of ultevursen for retinitis pigmentosa caused by USH2A exon 13 mutations. It was terminated."
   },
   {
    "id": "NCT01530659",
@@ -520,7 +524,8 @@
    "sponsor": "Neurotech Pharmaceuticals",
    "updated": "2023-02-14",
    "start": "2012-01",
-   "url": "https://clinicaltrials.gov/study/NCT01530659"
+   "url": "https://clinicaltrials.gov/study/NCT01530659",
+   "summary": "A completed Phase 2 study of 30 people with early retinitis pigmentosa or Usher type 2 or 3, looking at retinal imaging in those treated with a CNTF-releasing implant."
   },
   {
    "id": "NCT03901391",
@@ -530,7 +535,8 @@
    "sponsor": "Sensor Technology for Deafblind",
    "updated": "2022-05-20",
    "start": "2019-03-26",
-   "url": "https://clinicaltrials.gov/study/NCT03901391"
+   "url": "https://clinicaltrials.gov/study/NCT03901391",
+   "summary": "A completed study that characterized retinitis pigmentosa in Russian patients, with clinical and genetic testing."
   },
   {
    "id": "NCT04820244",
@@ -540,7 +546,8 @@
    "sponsor": "Radboud University Medical Center",
    "updated": "2022-04-29",
    "start": "2019-02-11",
-   "url": "https://clinicaltrials.gov/study/NCT04820244"
+   "url": "https://clinicaltrials.gov/study/NCT04820244",
+   "summary": "The CRUSH study at Radboud University Medical Center tracking how USH2A-related disease progresses, to prepare for future treatment trials. Its status is listed as unknown."
   },
   {
    "id": "NCT01505062",
@@ -550,7 +557,8 @@
    "sponsor": "Sanofi",
    "updated": "2022-04-28",
    "start": "2012-03-26",
-   "url": "https://clinicaltrials.gov/study/NCT01505062"
+   "url": "https://clinicaltrials.gov/study/NCT01505062",
+   "summary": "A Phase 1/2 trial of SAR421869, a subretinal gene therapy, in people with Usher type 1B. It tested safety and signs of biological activity and was terminated."
   },
   {
    "id": "NCT03780257",
@@ -560,7 +568,8 @@
    "sponsor": "ProQR Therapeutics",
    "updated": "2022-04-20",
    "start": "2019-03-06",
-   "url": "https://clinicaltrials.gov/study/NCT03780257"
+   "url": "https://clinicaltrials.gov/study/NCT03780257",
+   "summary": "A completed Phase 1/2 trial of QR-421a (ultevursen), injected into the eye, for retinitis pigmentosa due to USH2A exon 13 mutations, focused on safety and tolerability."
   },
   {
    "id": "NCT04665726",
@@ -570,8 +579,10 @@
    "sponsor": "Centre Hospitalier National d'Ophtalmologie des Quinze-Vingts",
    "updated": "2020-12-14",
    "start": "2017-06-08",
-   "url": "https://clinicaltrials.gov/study/NCT04665726"
+   "url": "https://clinicaltrials.gov/study/NCT04665726",
+   "summary": "Light4Deaf, a natural-history study that closely tracks retinal, hearing and balance changes in people with a molecular diagnosis of any Usher syndrome type. It aims to prepare for future trials and is recruiting."
   }
  ],
- "updated": "2026-12-13T05:53Z"
+ "updated": "2026-12-13T06:07Z",
+ "checked": "2026-12-13T06:07Z"
 }
