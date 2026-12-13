@@ -1,0 +1,577 @@
+{
+ "pubs": [
+  {
+   "id": "43144738",
+   "title": "Retinal detachment in retinitis pigmentosa: A systematic review",
+   "journal": "Survey of ophthalmology",
+   "date": "2026 Dec 6",
+   "sortdate": "2026-12-06",
+   "authors": "Serhan HA, Bin Mahmoud A, ELshabrawi MN et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43144738/"
+  },
+  {
+   "id": "43019019",
+   "title": "Identification of MYO7A Variants in Consanguineous Pakistani Families with Syndromic Hearing Loss",
+   "journal": "Genetic testing and molecular biomarkers",
+   "date": "2026 Dec",
+   "sortdate": "2026-12-01",
+   "authors": "Durrani S, Tariq N, Ishaq R et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43019019/"
+  },
+  {
+   "id": "42692131",
+   "title": "USH2A-Associated Retinitis Pigmentosa in Koreans: Molecular Genetics and Clinical Characteristics",
+   "journal": "American journal of ophthalmology",
+   "date": "2026 Dec",
+   "sortdate": "2026-12-01",
+   "authors": "Hwang S, Jeon S, Yoon JM et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42692131/"
+  },
+  {
+   "id": "43115519",
+   "title": "Modeling and Therapeutic Strategies for USH2A: Lessons for Large-Gene Retinopathies",
+   "journal": "Human mutation",
+   "date": "2026",
+   "sortdate": "2026-11-29",
+   "authors": "Palao Andrés A, García-García G, Ellederova Z et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43115519/"
+  },
+  {
+   "id": "43054537",
+   "title": "Correction: A WHRN mutation impacts ocular morphology in rhesus macaques",
+   "journal": "Frontiers in cell and developmental biology",
+   "date": "2026",
+   "sortdate": "2026-11-04",
+   "authors": "Ripolles-Garcia A, Raposo A, Le SM et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43054537/"
+  },
+  {
+   "id": "42663305",
+   "title": "Establishing a Prognosis When Identifying Pathogenic Variants in Usher Syndrome/DFNB-Related Genes: An Impossible Challenge?",
+   "journal": "Clinical genetics",
+   "date": "2026 Nov",
+   "sortdate": "2026-11-01",
+   "authors": "Balogoun R, Serey-Gaut M, Jonard L et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42663305/"
+  },
+  {
+   "id": "43027993",
+   "title": "Wide-Field Fundus Autofluorescence Patterns in a Polish Cohort of Genotyped Patients with Phenotype of Retinitis Pigmentosa, Usher Syndrome and Cone-Rod Dystrophy",
+   "journal": "International journal of molecular sciences",
+   "date": "2026 Oct 30",
+   "sortdate": "2026-10-30",
+   "authors": "Pietras-Baczewska A, Gajda-Deryło B, Ognik K et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43027993/"
+  },
+  {
+   "id": "43030448",
+   "title": "Co-Targeting the Dysregulated Ocular and Cochlear Blood Flow via Ophthalmic Nerve Stimulation for the Treatment of Type 2 Usher Syndrome: Prospective Case Series",
+   "journal": "Journal of clinical medicine",
+   "date": "2026 Oct 25",
+   "sortdate": "2026-10-25",
+   "authors": "Musallam IM",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43030448/"
+  },
+  {
+   "id": "43089324",
+   "title": "Molecular Spectrum of Syndromic Retinitis Pigmentosa in a Bulgarian Cohort",
+   "journal": "Genes",
+   "date": "2026 Oct 23",
+   "sortdate": "2026-10-23",
+   "authors": "Kaneva Y, Kamenarova K, Oscar A et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43089324/"
+  },
+  {
+   "id": "42995877",
+   "title": "Artificial selection diversifies birdsong through polygenic changes across sensory and motor systems",
+   "journal": "bioRxiv : the preprint server for biology",
+   "date": "2026 Oct 19",
+   "sortdate": "2026-10-19",
+   "authors": "Gazda MA, Tucker WC, Pereira P et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42995877/"
+  },
+  {
+   "id": "42392489",
+   "title": "Subretinal injection in the USH1CR31∗ pig model leads to chorioretinal atrophy that limits evaluation of efficacy of an AAV-mediated gene therapy",
+   "journal": "Experimental eye research",
+   "date": "2026 Oct",
+   "sortdate": "2026-10-01",
+   "authors": "Nyshchuk R, Klein J, Seitz IP et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42392489/"
+  },
+  {
+   "id": "42309414",
+   "title": "Searching for New Genes That Cause Usher Syndrome",
+   "journal": "American journal of ophthalmology",
+   "date": "2026 Oct",
+   "sortdate": "2026-10-01",
+   "authors": "Moshiri A, Kasiri N, Shea M et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42309414/"
+  },
+  {
+   "id": "42157369",
+   "title": "Histidine Supplementation Stabilizes Hearing and Vision and Improves Growth in HARS1-Related Autosomal Recessive Disorder Associated With Usher-Like Symptoms",
+   "journal": "American journal of medical genetics. Part A",
+   "date": "2026 Oct",
+   "sortdate": "2026-10-01",
+   "authors": "Siu VM, Kenana R, Chakrabarti R et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42157369/"
+  },
+  {
+   "id": "42923505",
+   "title": "Usher Syndrome Type 2A and Epileptic Encephalopathy with Spike-Wave Activation in Sleep: A Coincidental Dual Diagnosis? Case Report",
+   "journal": "Molecular syndromology",
+   "date": "2026 Sep 30",
+   "sortdate": "2026-09-30",
+   "authors": "Gazeteci Tekin H, Kuşgöz F, Cinleti T et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42923505/"
+  },
+  {
+   "id": "42667617",
+   "title": "Mesenchymal drift in ciliopathy iPSC-derived RPE reveals a convergent pathogenic cell state",
+   "journal": "Cell reports",
+   "date": "2026 Sep 22",
+   "sortdate": "2026-09-22",
+   "authors": "Reichert D, Gul S, Ortolan D et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42667617/"
+  },
+  {
+   "id": "42792986",
+   "title": "Early Molecular Testing for Presumptive Genetic Eye Diseases",
+   "journal": "Genes",
+   "date": "2026 Sep 10",
+   "sortdate": "2026-09-10",
+   "authors": "Ibarra-Ramírez M, Mohamed-Noriega J, Arenas-Estala J et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42792986/"
+  },
+  {
+   "id": "43087070",
+   "title": "Two novel mutations of MYO7A complicated with peripheral retinal dysplasia in a patient with Usher syndrome: a case report",
+   "journal": "Journal of medical case reports",
+   "date": "2026 Sep 3",
+   "sortdate": "2026-09-03",
+   "authors": "Fu H, Xiao F, Li W et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43087070/"
+  },
+  {
+   "id": "42803640",
+   "title": "Clinical and Population-Specific Insights Into Inherited Retinal Dystrophies From Whole-Exome Sequencing of the Polish Cohort",
+   "journal": "Investigative ophthalmology & visual science",
+   "date": "2026 Sep 1",
+   "sortdate": "2026-09-01",
+   "authors": "Ognik K, Cholewinska E, Witkowska E et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42803640/"
+  },
+  {
+   "id": "42640550",
+   "title": "Whole exome sequencing of paediatric patients with Cogan's syndrome to identify monogenic mimics",
+   "journal": "Rheumatology (Oxford, England)",
+   "date": "2026 Sep 1",
+   "sortdate": "2026-09-01",
+   "authors": "McLellan K, Price-Kuehne F, Burleigh A et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42640550/"
+  },
+  {
+   "id": "42593351",
+   "title": "Neuropathy With Demyelinating Features in a Patient With Biallelic HARS1 Variants",
+   "journal": "Journal of the peripheral nervous system : JPNS",
+   "date": "2026 Sep",
+   "sortdate": "2026-09-01",
+   "authors": "Del Greco C, Cale AR, Haeberlein K et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42593351/"
+  },
+  {
+   "id": "42472967",
+   "title": "Cochlear implantation in deafblind patients: a systematic review and meta-analysis",
+   "journal": "European archives of oto-rhino-laryngology : official journal of the European Federation of Oto-Rhino-Laryngological Societies (EUFOS) : affiliated with the German Society for Oto-Rhino-Laryngology - Head and Neck Surgery",
+   "date": "2026 Sep",
+   "sortdate": "2026-09-01",
+   "authors": "Sobhy A, Khurayzi T, Nazmy A et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42472967/"
+  },
+  {
+   "id": "42349043",
+   "title": "Clarin-1 mRNA expression in the central auditory system of Fischer Brown Norway rats",
+   "journal": "Hearing research",
+   "date": "2026 Sep",
+   "sortdate": "2026-09-01",
+   "authors": "Almassri LS, Singh G, Barach GL et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42349043/"
+  },
+  {
+   "id": "42020935",
+   "title": "Multicenter Natural History Study and Long-Term Cochlear Implant Outcomes in Usher Syndrome Subtypes",
+   "journal": "Ear and hearing",
+   "date": "2026 Sep-Oct 01",
+   "sortdate": "2026-09-01",
+   "authors": "Krumpoeck PE, Gadenstaetter AJ, Uehara N et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42020935/"
+  },
+  {
+   "id": "40796707",
+   "title": "NGS sequencing reveals the cause of hearing loss in a group of Polish patients with an isolated, non-DFNB1 hearing loss",
+   "journal": "Journal of applied genetics",
+   "date": "2026 Sep",
+   "sortdate": "2026-09-01",
+   "authors": "Niepokój K, Rygiel AM, Wertheim-Tysarowska K et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40796707/"
+  },
+  {
+   "id": "42663068",
+   "title": "SANS ankyrin repeats mediate non-classical nuclear import and dictate distinct pathogenic mechanisms",
+   "journal": "The FEBS journal",
+   "date": "2026 Aug 28",
+   "sortdate": "2026-08-28",
+   "authors": "Yan W, Chen G, Wang L et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42663068/"
+  },
+  {
+   "id": "42627399",
+   "title": "Gene therapy clinical trials for inherited eye diseases: The pediatric perspective",
+   "journal": "European journal of ophthalmology",
+   "date": "2026 Aug 21",
+   "sortdate": "2026-08-21",
+   "authors": "Sandali A, Nikolaidou A, Gianni T et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42627399/"
+  },
+  {
+   "id": "42972392",
+   "title": "Structural features and disease-associated functions of ADGRV1: insights from signaling mechanisms",
+   "journal": "Cell communication and signaling : CCS",
+   "date": "2026 Aug 12",
+   "sortdate": "2026-08-12",
+   "authors": "Liu Q, Tian J, Xin L et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42972392/"
+  },
+  {
+   "id": "42545893",
+   "title": "CLRN1 Variants in Müller Cells Cause Mitochondrial Dysfunction in USH3A Retinal Organoids",
+   "journal": "CNS neuroscience & therapeutics",
+   "date": "2026 Aug",
+   "sortdate": "2026-08-01",
+   "authors": "Zhang R, Ji X, Yu H et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42545893/"
+  },
+  {
+   "id": "42233699",
+   "title": "Genetic Landscape of Hearing Loss in Brazilian Patients Reveals Population-Specific Variants and Clinical Correlations",
+   "journal": "Clinical genetics",
+   "date": "2026 Aug",
+   "sortdate": "2026-08-01",
+   "authors": "Diogo-Cavassana S, Alencar-Coutinho D, Abreu-Oberhuber R et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42233699/"
+  },
+  {
+   "id": "41804064",
+   "title": "Somatic mosaicism of a novel USH2A variant in Usher syndrome",
+   "journal": "Ophthalmic genetics",
+   "date": "2026 Aug",
+   "sortdate": "2026-08-01",
+   "authors": "Zheng CY, Jiang YY, Chen H et al.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41804064/"
+  }
+ ],
+ "trials": [
+  {
+   "id": "NCT06789445",
+   "title": "A Study to Investigate the Safety of OpCT-001 in Adults Who Have Primary Photoreceptor Disease (CLARICO)",
+   "status": "Recruiting",
+   "phase": "Phase 1, Phase 2",
+   "sponsor": "BlueRock Therapeutics",
+   "updated": "2026-11-20",
+   "start": "2025-03-10",
+   "url": "https://clinicaltrials.gov/study/NCT06789445"
+  },
+  {
+   "id": "NCT06591793",
+   "title": "Study of Subretinally Injected AAVB-081 in Patients With Usher Syndrome Type IB (USH1B) Retinitis Pigmentosa",
+   "status": "Active Not Recruiting",
+   "phase": "Phase 1, Phase 2",
+   "sponsor": "AAVantgarde Bio Srl",
+   "updated": "2026-11-18",
+   "start": "2024-07-02",
+   "url": "https://clinicaltrials.gov/study/NCT06591793"
+  },
+  {
+   "id": "NCT07710196",
+   "title": "A 24-Month Trial of NPI-001 for the Preservation of Photoreceptors in Retinitis Pigmentosa Associated With Usher Syndrome",
+   "status": "Recruiting",
+   "phase": "Phase 3",
+   "sponsor": "Nacuity Pharmaceuticals, Inc.",
+   "updated": "2026-11-10",
+   "start": "2026-10-23",
+   "url": "https://clinicaltrials.gov/study/NCT07710196"
+  },
+  {
+   "id": "NCT03146078",
+   "title": "Rate of Progression in USH2A-related Retinal Degeneration",
+   "status": "Active Not Recruiting",
+   "phase": "",
+   "sponsor": "Jaeb Center for Health Research",
+   "updated": "2026-10-29",
+   "start": "2017-08-11",
+   "url": "https://clinicaltrials.gov/study/NCT03146078"
+  },
+  {
+   "id": "NCT00341874",
+   "title": "Genetic Analyses of Nonsyndromic and Syndromic Deafness in Pakistan",
+   "status": "Completed",
+   "phase": "",
+   "sponsor": "National Institute on Deafness and Other Communication Disorders (NIDCD)",
+   "updated": "2026-10-26",
+   "start": "2000-03-16",
+   "url": "https://clinicaltrials.gov/study/NCT00341874"
+  },
+  {
+   "id": "NCT07796646",
+   "title": "Study to Evaluate the Long-Term Safety of Ultevursen in Participants With Retinitis Pigmentosa (RP) Due to Mutations in Exon 13 of the USH2A Gene",
+   "status": "Not Yet Recruiting",
+   "phase": "Phase 2",
+   "sponsor": "Laboratoires Thea",
+   "updated": "2026-09-01",
+   "start": "2026-10-05",
+   "url": "https://clinicaltrials.gov/study/NCT07796646"
+  },
+  {
+   "id": "NCT06627179",
+   "title": "Study to Evaluate Ultevursen in Subjects With Retinitis Pigmentosa (RP) Due to Mutations in Exon 13 of the USH2A Gene",
+   "status": "Active Not Recruiting",
+   "phase": "Phase 2",
+   "sponsor": "Laboratoires Thea",
+   "updated": "2026-07-09",
+   "start": "2024-12-11",
+   "url": "https://clinicaltrials.gov/study/NCT06627179"
+  },
+  {
+   "id": "NCT03655223",
+   "title": "Early Check: Expanded Screening in Newborns",
+   "status": "Active Not Recruiting",
+   "phase": "",
+   "sponsor": "RTI International",
+   "updated": "2026-07-01",
+   "start": "2018-10-15",
+   "url": "https://clinicaltrials.gov/study/NCT03655223"
+  },
+  {
+   "id": "NCT04355689",
+   "title": "Safety and Efficacy of NPI-001 Tablets for RP Associated With Usher Syndrome",
+   "status": "Completed",
+   "phase": "Phase 1, Phase 2",
+   "sponsor": "Nacuity Pharmaceuticals, Inc.",
+   "updated": "2026-07-01",
+   "start": "2020-09-03",
+   "url": "https://clinicaltrials.gov/study/NCT04355689"
+  },
+  {
+   "id": "NCT07290530",
+   "title": "24-Month Trial of NPI-001 for the Preservation of Photoreceptors in Retinitis Pigmentosa Associated With Usher Syndrome",
+   "status": "Not Yet Recruiting",
+   "phase": "Phase 3",
+   "sponsor": "Nacuity Pharmaceuticals, Inc.",
+   "updated": "2026-07-01",
+   "start": "2026-12",
+   "url": "https://clinicaltrials.gov/study/NCT07290530"
+  },
+  {
+   "id": "NCT03011541",
+   "title": "Stem Cell Ophthalmology Treatment Study II",
+   "status": "Recruiting",
+   "phase": "NA",
+   "sponsor": "MD Stem Cells",
+   "updated": "2026-06-29",
+   "start": "2016-01",
+   "url": "https://clinicaltrials.gov/study/NCT03011541"
+  },
+  {
+   "id": "NCT05537220",
+   "title": "Oral N-acetylcysteine for Retinitis Pigmentosa",
+   "status": "Active Not Recruiting",
+   "phase": "Phase 3",
+   "sponsor": "Johns Hopkins University",
+   "updated": "2026-06-15",
+   "start": "2023-10-11",
+   "url": "https://clinicaltrials.gov/study/NCT05537220"
+  },
+  {
+   "id": "NCT02435940",
+   "title": "Inherited Retinal Degenerative Disease Registry",
+   "status": "Recruiting",
+   "phase": "",
+   "sponsor": "Foundation Fighting Blindness",
+   "updated": "2026-05-19",
+   "start": "2014-06",
+   "url": "https://clinicaltrials.gov/study/NCT02435940"
+  },
+  {
+   "id": "NCT05355415",
+   "title": "Adaptive Optics Imaging of Outer Retinal Diseases",
+   "status": "Recruiting",
+   "phase": "",
+   "sponsor": "Food and Drug Administration (FDA)",
+   "updated": "2026-05-08",
+   "start": "2021-08-27",
+   "url": "https://clinicaltrials.gov/study/NCT05355415"
+  },
+  {
+   "id": "NCT07548944",
+   "title": "Observational Study to Investigate the Short-term Effects of Transcorneal Electrical Stimulation on Visual Performance",
+   "status": "Recruiting",
+   "phase": "",
+   "sponsor": "Okuvision GmbH",
+   "updated": "2026-05-01",
+   "start": "2026-04-20",
+   "url": "https://clinicaltrials.gov/study/NCT07548944"
+  },
+  {
+   "id": "NCT07278843",
+   "title": "Natural History of Photoreceptor Degeneration in USH1B: Clinical Parameters and Validation of Functional Vision Tests in MYO7A",
+   "status": "Recruiting",
+   "phase": "",
+   "sponsor": "Centre Hospitalier National d'Ophtalmologie des Quinze-Vingts",
+   "updated": "2026-02-10",
+   "start": "2025-10-13",
+   "url": "https://clinicaltrials.gov/study/NCT07278843"
+  },
+  {
+   "id": "NCT04765345",
+   "title": "Rate of Progression of PCDH15-Related Retinal Degeneration in Usher Syndrome 1F",
+   "status": "Active Not Recruiting",
+   "phase": "",
+   "sponsor": "Jaeb Center for Health Research",
+   "updated": "2026-02-04",
+   "start": "2021-06-08",
+   "url": "https://clinicaltrials.gov/study/NCT04765345"
+  },
+  {
+   "id": "NCT02065011",
+   "title": "A Study to Determine the Long-Term Safety, Tolerability and Biological Activity of SAR421869 in Patients With Usher Syndrome Type 1B",
+   "status": "Active Not Recruiting",
+   "phase": "Phase 2",
+   "sponsor": "Sanofi",
+   "updated": "2026-01-13",
+   "start": "2013-09-12",
+   "url": "https://clinicaltrials.gov/study/NCT02065011"
+  },
+  {
+   "id": "NCT04906135",
+   "title": "Auditory Neural Function in Implanted Patients With Usher Syndrome",
+   "status": "Completed",
+   "phase": "NA",
+   "sponsor": "Ohio State University",
+   "updated": "2025-07-29",
+   "start": "2021-10-01",
+   "url": "https://clinicaltrials.gov/study/NCT04906135"
+  },
+  {
+   "id": "NCT03814499",
+   "title": "Natural History Study in Subjects With Usher Syndrome",
+   "status": "Completed",
+   "phase": "",
+   "sponsor": "Fondazione Telethon",
+   "updated": "2024-12-09",
+   "start": "2018-06-01",
+   "url": "https://clinicaltrials.gov/study/NCT03814499"
+  },
+  {
+   "id": "NCT06592131",
+   "title": "BF844 Safety and Pharmacokinetic Study in Healthy Volunteers",
+   "status": "Unknown",
+   "phase": "Phase 1",
+   "sponsor": "EyeXCel Pty. Ltd.",
+   "updated": "2024-09-19",
+   "start": "2024-09-09",
+   "url": "https://clinicaltrials.gov/study/NCT06592131"
+  },
+  {
+   "id": "NCT05085964",
+   "title": "An Open-Label Extension Study to Evaluate Safety & Tolerability of QR-421a in Subjects With Retinitis Pigmentosa",
+   "status": "Terminated",
+   "phase": "Phase 2",
+   "sponsor": "Laboratoires Thea",
+   "updated": "2024-08-07",
+   "start": "2021-09-16",
+   "url": "https://clinicaltrials.gov/study/NCT05085964"
+  },
+  {
+   "id": "NCT05176717",
+   "title": "Study to Evaluate the Efficacy Safety and Tolerability of QR-421a in Subjects With RP Due to Mutations in Exon 13 of the USH2A Gene With Early to Moderate Vision Loss (Celeste)",
+   "status": "Terminated",
+   "phase": "Phase 2, Phase 3",
+   "sponsor": "Laboratoires Thea",
+   "updated": "2024-08-07",
+   "start": "2021-12-15",
+   "url": "https://clinicaltrials.gov/study/NCT05176717"
+  },
+  {
+   "id": "NCT05158296",
+   "title": "Study to Evaluate the Efficacy Safety and Tolerability of Ultevursen in Subjects With RP Due to Mutations in Exon 13 of the USH2A Gene (Sirius)",
+   "status": "Terminated",
+   "phase": "Phase 2, Phase 3",
+   "sponsor": "Laboratoires Thea",
+   "updated": "2024-07-12",
+   "start": "2021-12-08",
+   "url": "https://clinicaltrials.gov/study/NCT05158296"
+  },
+  {
+   "id": "NCT01530659",
+   "title": "Retinal Imaging in CNTF -Releasing Encapsulated Cell Implant Treated Patients for Early-stage Retinitis Pigmentosa",
+   "status": "Completed",
+   "phase": "Phase 2",
+   "sponsor": "Neurotech Pharmaceuticals",
+   "updated": "2023-02-14",
+   "start": "2012-01",
+   "url": "https://clinicaltrials.gov/study/NCT01530659"
+  },
+  {
+   "id": "NCT03901391",
+   "title": "Prospective Open Clinical and Genetic Study of Patients With Retinitis Pigmentosa",
+   "status": "Completed",
+   "phase": "",
+   "sponsor": "Sensor Technology for Deafblind",
+   "updated": "2022-05-20",
+   "start": "2019-03-26",
+   "url": "https://clinicaltrials.gov/study/NCT03901391"
+  },
+  {
+   "id": "NCT04820244",
+   "title": "Characterizing Rate of Progression in USHer Syndrome (CRUSH) Study",
+   "status": "Unknown",
+   "phase": "",
+   "sponsor": "Radboud University Medical Center",
+   "updated": "2022-04-29",
+   "start": "2019-02-11",
+   "url": "https://clinicaltrials.gov/study/NCT04820244"
+  },
+  {
+   "id": "NCT01505062",
+   "title": "Study of SAR421869 in Participants With Retinitis Pigmentosa Associated With Usher Syndrome Type 1B",
+   "status": "Terminated",
+   "phase": "Phase 1, Phase 2",
+   "sponsor": "Sanofi",
+   "updated": "2022-04-28",
+   "start": "2012-03-26",
+   "url": "https://clinicaltrials.gov/study/NCT01505062"
+  },
+  {
+   "id": "NCT03780257",
+   "title": "Study to Evaluate Safety and Tolerability of QR-421a in Subjects With RP Due to Mutations in Exon 13 of the USH2A Gene",
+   "status": "Completed",
+   "phase": "Phase 1, Phase 2",
+   "sponsor": "ProQR Therapeutics",
+   "updated": "2022-04-20",
+   "start": "2019-03-06",
+   "url": "https://clinicaltrials.gov/study/NCT03780257"
+  },
+  {
+   "id": "NCT04665726",
+   "title": "Natural History Study of Usher Syndrome ( Light4Deaf )",
+   "status": "Recruiting",
+   "phase": "",
+   "sponsor": "Centre Hospitalier National d'Ophtalmologie des Quinze-Vingts",
+   "updated": "2020-12-14",
+   "start": "2017-06-08",
+   "url": "https://clinicaltrials.gov/study/NCT04665726"
+  }
+ ],
+ "updated": "2026-12-13T05:53Z"
+}

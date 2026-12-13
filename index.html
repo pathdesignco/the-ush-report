@@ -55,6 +55,7 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,6vw,44px);li
 <button class="tab" role="tab" id="t-timeline" aria-controls="p-timeline" data-tab="timeline">Timeline</button>
 <button class="tab" role="tab" id="t-summary" aria-controls="p-summary" data-tab="summary">Summary</button>
 <button class="tab" role="tab" id="t-people" aria-controls="p-people" data-tab="people">Notable people</button>
+<button class="tab" role="tab" id="t-latest" aria-controls="p-latest" data-tab="latest">Latest (auto)</button>
 </div></nav>
 <div id="p-summary" role="tabpanel" aria-labelledby="t-summary" hidden><main class="wrap">
 <section class="summary" aria-labelledby="sumh">
@@ -108,6 +109,13 @@ input[type=search]{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line)
 .facts li{margin:0 0 5px}
 .links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
 </style>
+<div id="p-latest" role="tabpanel" aria-labelledby="t-latest" hidden><div class="wrap">
+<section class="summary"><h2>Latest papers and trials</h2>
+<p>This tab refreshes itself about every 12 hours from two public databases, PubMed and ClinicalTrials.gov. Entries are not reviewed or summarized, so the list can include studies that only mention Usher syndrome. The Timeline tab is the curated view.</p>
+<p class="note" id="feedstamp">Loading latest data&hellip;</p></section>
+<h2 class="year">Newest papers (PubMed)</h2><div id="feedpubs"></div>
+<h2 class="year">Recently updated trials (ClinicalTrials.gov)</h2><div id="feedtrials"></div>
+</div></div>
 <div id="p-people" role="tabpanel" aria-labelledby="t-people" hidden><div class="wrap people">
 <p class="intro">Scientists, clinicians, company leaders and advocates who show up repeatedly in Usher syndrome research news. This is a selection drawn from public sources, not a complete directory. Roles and affiliations are as reported at the time of each source; links go to institutional pages, company sites or articles.</p>
 <div class="row" style="margin-top:14px"><input id="pq" type="search" placeholder="Search people (e.g. Harvard, gene therapy, advocate)" aria-label="Search people"><span class="note" id="pcount"></span></div>
@@ -345,7 +353,19 @@ function renderPeople(){
  document.getElementById("pcount").textContent=n+" people"}
 renderPeople();
 document.getElementById("pq").oninput=renderPeople;
-var TABS=["timeline","summary","people"];
+
+function loadFeed(){
+ var st=document.getElementById("feedstamp");
+ fetch("feed.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  var pubs=(d.pubs||[]).map(function(p){return '<article class="item"><div class="meta"><span class="tag t-pub">Paper</span><time>'+esc(p.date)+'</time></div><h3>'+esc(p.title)+'</h3><p>'+esc(p.authors)+(p.journal?' &middot; '+esc(p.journal):'')+'</p><div class="src">Source: <a href="'+p.url+'" target="_blank" rel="noopener">PubMed</a></div></article>'}).join("");
+  var trials=(d.trials||[]).map(function(t){var bits=[t.status,t.phase,t.sponsor].filter(Boolean).map(esc).join(" &middot; ");return '<article class="item"><div class="meta"><span class="tag t-trial">Trial</span><time>Updated '+esc(t.updated)+'</time></div><h3>'+esc(t.title)+'</h3><p>'+bits+'</p><div class="src">Source: <a href="'+t.url+'" target="_blank" rel="noopener">ClinicalTrials.gov</a> &middot; '+esc(t.id)+'</div></article>'}).join("");
+  document.getElementById("feedpubs").innerHTML=pubs||'<div class="empty">No papers loaded.</div>';
+  document.getElementById("feedtrials").innerHTML=trials||'<div class="empty">No trials loaded.</div>';
+  st.textContent="Data last changed "+(d.updated||"unknown")+" (UTC). Checked about every 12 hours.";
+ }).catch(function(){st.textContent="The latest feed could not be loaded. It works when the site is opened from its web address."});
+}
+loadFeed();
+var TABS=["timeline","summary","people","latest"];
 function showTab(t,push){
  if(TABS.indexOf(t)<0)t="timeline";
  TABS.forEach(function(k){
