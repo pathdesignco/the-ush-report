@@ -214,6 +214,11 @@ input[type=search]::placeholder{color:var(--mute);opacity:1}
 .ai.open .aipop{display:block}
 .aipop b{display:block;font:700 .75rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:.25rem}
 .aipop small{display:block;margin-top:.5rem;color:var(--mute);font:.8125rem var(--mono)}
+.totop{position:fixed;right:1rem;bottom:1rem;z-index:50;width:3.25rem;height:3.25rem;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--on-accent);background:var(--accent);color:var(--on-accent);box-shadow:0 .25rem 1rem var(--shadow);padding:0}
+.totop:hover{filter:brightness(1.12)}
+.totop svg{width:1.5rem;height:1.5rem}
+@media (forced-colors:active){.totop{border:2px solid ButtonText;background:ButtonFace;color:ButtonText}}
+.more{text-align:center;margin:1.5rem 0}
 .empty{color:var(--mute);padding:2rem 0;text-align:center}
 @media (max-width:700px),(pointer:coarse){
  .ai{flex-basis:100%}.aipop{position:static;width:auto;margin-top:.5rem;box-shadow:none}
@@ -474,6 +479,7 @@ input[type=search]::placeholder{color:var(--mute);opacity:1}
  </details>
 </div></footer>
 
+<button type="button" class="totop" id="toTop" hidden aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>
 <div class="sr-only" id="announce" role="status" aria-live="polite"></div>
 
 <script>
@@ -722,7 +728,7 @@ $("don-cards").innerHTML=cards(RES.donate);
 
 /* ---------------- Feed ---------------- */
 var TYPES={news:"News",trial:"Clinical trial",pub:"Publication",fund:"Funding or regulatory"};
-var st={q:"",type:"all",desc:true};
+var PAGE=20,st={q:"",type:"all",desc:true,shown:PAGE};
 var feedLoaded=false,pending=null,cntTimer=null;
 function age(i){return(Date.now()-new Date(i.y,(i.m||1)-1,i.d||15).getTime())/864e5}
 function relTag(i){if(!i.d)return"";var a=age(i);if(a<0||a>60)return"";var n=Math.floor(a);
@@ -735,14 +741,15 @@ function visible(){
  list.sort(function(a,b){return st.desc?(a.key<b.key?1:-1):(a.key<b.key?-1:1)});return list}
 function syncKpis(){[].forEach.call(document.querySelectorAll("#kpis button[data-k]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-k")===st.type)})}
 function setCount(n,now){
- var t=n+" of "+items.length+" items shown, "+(st.desc?"newest first":"oldest first")+(st.type!=="all"?", type: "+TYPES[st.type]:"")+(st.q?', matching "'+st.q+'"':"")+".";
+ var t="Showing "+Math.min(n,st.shown)+" of "+n+(n===items.length?"":" matching")+" items, "+(st.desc?"newest first":"oldest first")+(st.type!=="all"?", type: "+TYPES[st.type]:"")+(st.q?', matching "'+st.q+'"':"")+".";
  clearTimeout(cntTimer);
  if(now)$("count").textContent=t;else cntTimer=setTimeout(function(){$("count").textContent=t},700)}
 function render(){
  syncKpis();var list=visible(),out="",cy=null;
- list.forEach(function(i){
+ list.slice(0,st.shown).forEach(function(i){
   if(i.y!==cy){cy=i.y;out+='<h3 class="year">'+cy+'</h3>'}
   out+='<article class="item it-'+i.type+'" id="i-'+i.id+'" tabindex="-1" aria-labelledby="h-'+i.id+'"><div class="meta"><span class="tag t-'+i.type+'">'+TYPES[i.type]+'</span><time datetime="'+dt(i)+'">'+esc(fmt(i))+'</time>'+relTag(i)+'</div><h4 id="h-'+i.id+'">'+esc(i.title)+'</h4><p>'+esc(i.body)+'</p><div class="itemfoot"><div class="src">Source: '+ext(i.url,i.src)+'</div>'+aiBlock(i)+'</div></article>'});
+ if(list.length>st.shown)out+='<div class="more"><button type="button" class="sortbtn" id="more">Load more ('+Math.min(PAGE,list.length-st.shown)+' more, '+(list.length-st.shown)+' not shown)</button></div>';
  $("tl").innerHTML=out||'<p class="empty">No items match your search. Clear the search box or choose another type.</p>';
  setCount(list.length,false);
 }
@@ -755,10 +762,13 @@ function stats(){
  Object.keys(TYPES).forEach(function(t){k+='<button class="kpi" type="button" data-k="'+t+'" aria-pressed="false"><span class="kl">'+TYPES[t]+'</span><span class="kn">'+(c[t]||0)+'</span></button>'});
  k+='<div class="kpi"><span class="kl">Last 30 days</span><span class="kn">'+recent+'</span></div>';
  $("kpis").innerHTML=k;syncKpis();renderRail();renderTicker()}
-$("kpis").addEventListener("click",function(e){var b=e.target.closest("button[data-k]");if(!b)return;
+$("tl").addEventListener("click",function(e){if(!e.target.closest("#more"))return;
+ var from=st.shown;st.shown+=PAGE;render();setCount(visible().length,true);
+ var l=visible();if(l[from]){var el=$("i-"+l[from].id);if(el)el.focus({preventScroll:false})}});
+$("kpis").addEventListener("click",function(e){var b=e.target.closest("button[data-k]");if(!b)return;st.shown=PAGE;
  var k=b.getAttribute("data-k");st.type=(st.type===k&&k!=="all")?"all":k;render();setCount(visible().length,true)});
-$("q").addEventListener("input",function(e){st.q=e.target.value.toLowerCase().trim();render()});
-$("sort").addEventListener("click",function(){st.desc=!st.desc;this.textContent="Sort: "+(st.desc?"newest first":"oldest first");render();setCount(visible().length,true)});
+$("q").addEventListener("input",function(e){st.shown=PAGE;st.q=e.target.value.toLowerCase().trim();render()});
+$("sort").addEventListener("click",function(){st.shown=PAGE;st.desc=!st.desc;this.textContent="Sort: "+(st.desc?"newest first":"oldest first");render();setCount(visible().length,true)});
 
 function renderRail(){
  var d=window.FEED,h="";
@@ -868,7 +878,7 @@ function openStatement(user){
  s.scrollIntoView({block:"start"});s.focus({preventScroll:true})}
 function goItem(id){
  var el=$("i-"+id);
- if(!el&&findItem(id)){st.type="all";st.q="";$("q").value="";render();setCount(visible().length,true);el=$("i-"+id)}
+ if(!el&&findItem(id)){st.type="all";st.q="";$("q").value="";var ix=visible().map(function(x){return x.id}).indexOf(id);st.shown=Math.max(st.shown,ix+1);render();setCount(visible().length,true);el=$("i-"+id)}
  if(!el){if(!feedLoaded&&/^[pt]/.test(id)){pending=id;return}announce("That item is no longer in the feed.");return}
  el.focus({preventScroll:true});el.scrollIntoView({block:"start"});
  el.classList.add("flash");setTimeout(function(){el.classList.remove("flash")},3500)}
@@ -881,6 +891,12 @@ function route(user){
 addEventListener("hashchange",function(){route(true)});
 $("statBtn").addEventListener("click",function(){if(location.hash==="#accessibility")route(true);else location.hash="accessibility"});
 $("skip").addEventListener("click",function(e){e.preventDefault();var m=$("main");m.focus({preventScroll:true});m.scrollIntoView()});
+
+/* ---------------- Back to top ---------------- */
+(function(){var b=$("toTop");
+ function chk(){b.hidden=scrollY<300}
+ addEventListener("scroll",chk,{passive:true});chk();
+ b.addEventListener("click",function(){scrollTo(0,0);var h=document.querySelector("h1");h.tabIndex=-1;h.focus({preventScroll:true});b.hidden=true})})();
 
 /* ---------------- Boot ---------------- */
 $("railbox").open=innerWidth>1000;
