@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The USH Report: Usher Syndrome News, Research and Trials</title>
+<meta name="claude:search" content="The USH Report: a news tracker about Usher syndrome (combined hearing and vision loss). It has a plain-language summary and a searchable, filterable timeline of news, clinical trials, publications and funding or regulatory updates, each linked to its source. Looks like a clean editorial news site with light and dark themes.">
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1c1b1a;--mute:#6b6760;--line:#e6e1d8;--accent:#1f5f8b;--accent-soft:#e3eef6;
+--c-news:#b4532a;--c-trial:#1f5f8b;--c-pub:#5b4b9a;--c-fund:#2f7d5b}
+@media (prefers-color-scheme:dark){:root{--bg:#141312;--card:#1d1c1a;--ink:#efece6;--mute:#a09a90;--line:#2f2d2a;--accent:#7fb5dc;--accent-soft:#1f2c36;
+--c-news:#e59a74;--c-trial:#7fb5dc;--c-pub:#b3a5ea;--c-fund:#7fcaa3}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{border-bottom:1px solid var(--line);padding:36px 0 24px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,6vw,44px);line-height:1.1;margin:8px 0 10px;font-weight:700}
+.sub{color:var(--mute);margin:0;max-width:60ch}
+.stamp{font-size:13px;color:var(--mute);margin-top:12px}
+</style>
+<header><div class="wrap">
+<div class="kicker">Research &amp; news tracker</div>
+<h1>The USH Report</h1>
+<p class="sub">Usher Syndrome News, Research and Trials. Updates, studies and publications in one timeline.</p>
+<div class="stamp">Compiled December 12, 2026 from web sources &middot; not a live feed</div>
+</div></header>
+
+<style>
+.summary{margin:28px 0 8px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:22px 24px}
+.summary h2{font-family:Georgia,serif;font-size:22px;margin:0 0 10px}
+.summary p{margin:0 0 10px}
+.summary p:last-child{margin:0}
+.note{font-size:13px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 4px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-size:20px;font-family:Georgia,serif}
+.stat span{font-size:13px;color:var(--mute)}
+</style>
+<style>
+.tabs{border-bottom:1px solid var(--line);background:var(--bg)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tab{background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font:inherit;font-weight:600;padding:14px 16px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+[hidden]{display:none!important}
+</style>
+<nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
+<button class="tab" role="tab" id="t-timeline" aria-controls="p-timeline" data-tab="timeline">Timeline</button>
+<button class="tab" role="tab" id="t-summary" aria-controls="p-summary" data-tab="summary">Summary</button>
+<button class="tab" role="tab" id="t-people" aria-controls="p-people" data-tab="people">Notable people</button>
+</div></nav>
+<div id="p-summary" role="tabpanel" aria-labelledby="t-summary" hidden><main class="wrap">
+<section class="summary" aria-labelledby="sumh">
+<h2 id="sumh">Where things stand</h2>
+<p>Usher syndrome is an inherited condition that combines hearing loss with a progressive eye disease, retinitis pigmentosa, and in some types balance problems. The National Eye Institute says there is still no cure, and care today means hearing devices such as cochlear implants, low-vision aids and rehabilitation. Research has nonetheless picked up speed, especially for vision. AAVantgarde Bio's dual-AAV gene therapy AAVB-081 for type 1B (MYO7A) has dosed 15 people in a phase 1/2 trial, with some participants holding visual gains for up to two years, though the study is small and open-label. Sepul Bio's RNA therapy ultevursen for USH2A-related disease finished enrolling its phase 2b LUNA trial in July 2026. Nacuity's oral antioxidant NPI-001 dosed its first patient in a phase 3 trial in October 2026 after a phase 1/2 study in 49 people. Earlier-stage work continues for type 1F (PCDH15 gene therapy in mice), type 1C (a new $249,719 grant to Odylia) and type 3 (the oral drug BF844, which has completed a phase I safety trial). Nothing here is approved, and most results are early, so these should be read as promising signals rather than proven treatments.</p>
+<p class="note">Summary written from the sources listed below. This is not medical advice; talk to a clinician or genetic counselor about options and trial eligibility.</p>
+</section>
+<div class="stats" id="stats"></div>
+</main></div>
+
+<style>
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 12px;border-bottom:1px solid var(--line);margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input[type=search]{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.chip,.sortbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.chip:focus-visible,.sortbtn:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<div id="p-timeline" role="tabpanel" aria-labelledby="t-timeline" hidden>
+<div class="tools"><div class="wrap">
+<div class="row"><input id="q" type="search" placeholder="Search (e.g. USH2A, gene therapy, Phase 3)" aria-label="Search timeline">
+<button class="sortbtn" id="sort" type="button">Newest first</button><span class="note" id="count"></span></div>
+<div class="row" id="chips" style="margin-top:10px" role="group" aria-label="Filter by type"></div>
+</div></div>
+
+<style>
+.timeline{padding:12px 0 60px}
+.year{font-family:Georgia,serif;font-size:26px;margin:28px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;color:var(--mute)}
+.tag{font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+.t-news{color:var(--c-news)}.t-trial{color:var(--c-trial)}.t-pub{color:var(--c-pub)}.t-fund{color:var(--c-fund)}
+.item h3{font-family:Georgia,serif;font-size:19px;line-height:1.3;margin:8px 0 6px}
+.item p{margin:0 0 8px}
+.src{font-size:14px}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+</style>
+<div class="wrap timeline" id="tl" aria-live="polite"></div>
+</div>
+
+<style>
+.people{padding:12px 0 60px}
+.people .intro{color:var(--mute);margin:20px 0 0;font-size:15px}
+.grp{font-family:Georgia,serif;font-size:22px;margin:28px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.person{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.person h3{font-family:Georgia,serif;font-size:19px;margin:0 0 2px}
+.person .role{font-size:13px;color:var(--accent);font-weight:600;margin:0 0 8px}
+.person p{margin:0 0 10px;font-size:15px}
+.facts{margin:0 0 12px;padding-left:18px;font-size:14px;color:var(--ink)}
+.facts li{margin:0 0 5px}
+.links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+</style>
+<div id="p-people" role="tabpanel" aria-labelledby="t-people" hidden><div class="wrap people">
+<p class="intro">Scientists, clinicians, company leaders and advocates who show up repeatedly in Usher syndrome research news. This is a selection drawn from public sources, not a complete directory. Roles and affiliations are as reported at the time of each source; links go to institutional pages, company sites or articles.</p>
+<div class="row" style="margin-top:14px"><input id="pq" type="search" placeholder="Search people (e.g. Harvard, gene therapy, advocate)" aria-label="Search people"><span class="note" id="pcount"></span></div>
+<div id="ppl"></div>
+</div></div>
+
+<style>
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--mute)}
+</style>
+<footer><div class="wrap">Items are paraphrased from the linked sources; open the source for full details. Dates shown as month or year only are approximate where the source gave no exact day. Usher syndrome research moves quickly, so check the linked organizations (Foundation Fighting Blindness, Usher Syndrome Coalition, Usher Syndrome Society) for the latest.</div></footer>
+
+<script>
+var TYPES={news:"News",trial:"Clinical trial",pub:"Publication",fund:"Funding / regulatory"};
+var D=[
+["2016-04-26","d","pub","Small molecule BF844 mitigates hearing loss in a type 3 mouse model","Nature Chemical Biology study from Case Western Reserve University reported the first small-molecule targeted therapy for progressive hearing loss in a mouse model of Usher syndrome type 3 (CLRN1 N48K). BF844 later became the basis for human trials.","Case Western Reserve University","https://case.edu/news/first-small-molecule-targeted-therapy-mitigate-hearing-loss-usher-syndrome-type-3"],
+["2021-10-08","d","news","Workshop summary on Usher 1B challenges","Foundation Fighting Blindness summarized a workshop on USH1B, the form behind roughly 40 percent of Usher cases, with profound hearing loss at birth plus progressive vision loss and balance problems.","Foundation Fighting Blindness","https://www.fightingblindness.org/news/ush1b-workshop-summary-584"],
+["2021-11-09","d","pub","Retinoid therapy may improve vision in a type 1F mouse study","NIH and University of Maryland researchers traced the mechanism of vision loss in Usher 1F mice and suggested retinoid-based therapy as a candidate worth testing in people.","National Eye Institute","https://www.nei.nih.gov/research-and-training/research-news/retinoid-therapy-may-improve-vision-people-rare-genetic-disorder-according-study-mice"],
+["2023-02-11","d","pub","First nonhuman primate model of Usher syndrome confirmed","OHSU researchers confirmed a primate model of Usher syndrome, a step toward testing therapies in an animal closer to humans.","Medical Xpress","https://medicalxpress.com/news/2023-02-nonhuman-primate-usher-syndrome.pdf"],
+["2023-04-26","d","pub","Harvard team designs a \"mini gene\" for Usher 1F","Published in Nature Communications (mouse work): a shortened PCDH15 gene designed to fit in a single viral vector, an early step toward gene therapy for Usher 1F.","Harvard Medical School","https://hms.harvard.edu/news/toward-therapy-rare-genetic-disease"],
+["2024-05-03","d","trial","AAVantgarde announces design of its Usher 1B clinical study","The company presented the design of its first-in-human phase 1/2 LUCE-1 study of AAVB-081, a dual-vector gene therapy for MYO7A-related disease.","Yahoo Finance / GlobeNewswire","https://uk.finance.yahoo.com/news/aavantgarde-announces-innovative-clinical-study-070000799.html"],
+["2024-09-16","d","trial","First patient dosed in LUCE-1 (AAVB-081, Usher 1B)","AAVantgarde announced the first participant dosed in its phase 1/2 trial for retinitis pigmentosa related to Usher syndrome type 1B.","GlobeNewswire (via listing)","https://rss.globenewswire.com/search/tag/natalia%2520misciattelli"],
+["2024-10-11","d","trial","Safety trial launched for Usher 3 drug BF844","A phase I trial began in Perth, Australia, testing the oral drug BF844 for Usher syndrome type 3. It was the first trial for a USH3 treatment, sponsored by the Usher III Initiative.","Foundation Fighting Blindness","https://www.fightingblindness.org/news/safety-clinical-trial-launched-for-usher-syndrome-3-drug-1267"],
+["2024-10-23","d","pub","PCDH15 dual-AAV gene therapy for Usher 1F models (J Clin Invest)","Ivanchenko, Corey and colleagues showed a dual-AAV approach restored hearing and balance in mouse models, with potential for vision shown in retinal organoids and primates. It is a second option alongside the earlier mini-gene approach.","PubMed / Harvard Medical School","https://pubmed.ncbi.nlm.nih.gov/39441757/"],
+["2024-12-02","d","fund","FDA grants Orphan Drug Designation to AAVB-081","The US FDA gave orphan status to AAVantgarde's therapy for Usher 1B retinitis pigmentosa, which brings incentives such as tax credits and potential market exclusivity.","Patsnap Synapse","https://synapse.patsnap.com/article/fda-grants-orphan-drug-status-to-aavb-081-for-usher-syndrome-type-1b-retinitis-pigmentosa"],
+["2024-12-09","d","trial","First safety data from LUCE-1 presented at FLORetina 2024","Safety data from the first two participants dosed with AAVB-081 were presented.","GlobeNewswire (via listing)","https://rss.globenewswire.com/search/tag/natalia%2520misciattelli"],
+["2024-12-13","d","trial","Sepul Bio doses first patient in phase 2b LUNA trial of ultevursen","The two-year trial tests an RNA therapy for retinitis pigmentosa or Usher syndrome from exon 13 USH2A mutations, planning 81 people aged 8 and older, randomized 2:1 to treatment or sham.","Foundation Fighting Blindness","https://www.fightingblindness.org/news/sepul-bio-launches-phase-2b-clinical-trial-for-ush2a-rna-therapy-1564"],
+["2025-06-20","d","pub","Review: Usher syndrome disease models and developing therapies","Frontiers in Cell and Developmental Biology review covering new iPSC and organoid models and the therapies they are enabling.","Frontiers","https://www.frontiersin.org/articles/10.3389/fcell.2025.1547523/full"],
+["2025-06-26","d","news","USH2025 International Research Symposium, Nijmegen","The Usher Syndrome Society reported on attending the international symposium in the Netherlands in June 2025.","Usher Syndrome Society","https://www.ushersyndromesociety.org/news/aav-mediated-exon-skipping-therapy-for-usher-syndrome-type-2a/page/2/"],
+["2025-09-12","d","trial","Nacuity's NACA shows encouraging phase 1/2 results","The oral antioxidant (NPI-001) was safe and well tolerated in a randomized, placebo-controlled study of 49 people with Usher syndrome followed for two years, with a confirmatory trial planned for 2026.","Foundation Fighting Blindness","https://www.fightingblindness.org/news/nacuity-s-antioxidative-therapy-naca-performs-encouragingly-in-phase-1-2-clinical-trial-2785"],
+["2025-09-23","d","pub","AAV-delivered exon skipping therapy for Usher type 2A (Molecular Therapy)","Researchers screened new designs to deliver exon-skipping therapy for USH2A with AAV, aiming to avoid the repeat injections that antisense drugs need. Online September 2025; print issue Jan 7, 2026.","PubMed","https://pubmed.ncbi.nlm.nih.gov/40994011/"],
+["2025-12-08","d","pub","Genetics of prelingual deafness and Usher syndrome in the Maghreb and Jordan (PNAS)","Study using homozygosity to find genetic causes of early-onset deafness and Usher syndrome in these regions.","MediFind listing","https://www.medifind.com/conditions/usher-syndrome/4625/treatment-advances"],
+["2026-01-27","d","trial","Netherlands treats first deafblindness patient with experimental gene therapy","Radboudumc, the Dutch expert center for Usher syndrome, announced a patient treated in a new experimental gene therapy trial.","Radboudumc","https://www.radboudumc.nl/en/news-items/2026/first-patient-with-hereditary-deafblindness-treated-with-new-experimental-gene-therapy"],
+["2026-02-28","d","news","Foundation Fighting Blindness Usher research roundup","Summarizes progress including Nacuity's reported 50 percent reduction in photoreceptor loss in its Australian trial, completed dosing in AAVantgarde's phase 1/2, and a completed phase I for BF844 in type 3.","Foundation Fighting Blindness","https://www.fightingblindness.org/news/usher-syndrome-research-advances-690"],
+["2026-04","m","news","Usher 1F Collaborative Spring 2026 newsletter","Family-and-research update from the Usher 1F Collaborative, including scientist profiles and the family perspective on progress.","Usher 1F Collaborative","https://www.usher1f.org/file_download/inline/9d4f6b37-59c8-427a-887a-9ca12834bdbb"],
+["2026-05-20","d","fund","C-Path awards $249,719 to Odylia for Usher 1C gene therapy","A BRIDGe grant to Odylia Therapeutics, partnered with the Usher 2020 Foundation, to advance gene therapy for USH1C-associated vision loss.","EurekAlert","https://www.eurekalert.org/news-releases/1129104"],
+["2026-06-08","d","pub","Mouse knockout screen finds new Usher candidate genes (Am J Ophthalmol)","Researchers examined phenotyping data from 9,139 knockout mouse lines to nominate candidate Usher genes (paper accepted June 8, 2026).","Helmholtz Munich repository","https://push-zb.helmholtz-munich.de/deliver.php?id=45976"],
+["2026-07-21","d","trial","Sepul Bio completes enrollment in LUNA phase 2b","The final participant was enrolled in the trial of ultevursen for USH2A-associated retinitis pigmentosa. Enrollment exceeded the 81-person target, with two years of follow-up planned.","Retina International / FFB","https://retina-international.org/sepul-bio-completes-enrollment-in-phase-2b-luna-clinical-trial-of-ultevursen-for-ush2a-associated-retinitis-pigmentosa/"],
+["2026-07-27","d","pub","Review: Comorbid auditory and visual dysfunction, from genes to gene therapy","Preprint posted July 2026, later published in Genes 2026;17(9):1149, surveying genes and gene therapies for combined hearing and vision loss including Usher syndrome.","Preprints.org","https://www.preprints.org/manuscript/202607.2104/v1"],
+["2026-08-13","d","trial","Healio: Usher 1B gene therapy \"encouraging\" in phase 1/2","Coverage of AAVB-081 data in participants given low, medium or high dose, reporting visual function improvements in some patients and 87 treatment-emergent adverse events.","Healio","https://www.healio.com/news/ophthalmology/20260813/gene-therapy-for-usher-syndrome-encouraging-in-phase-12-trial"],
+["2026-09-15","d","news","Foundation Fighting Blindness Usher research update","Notes that Nacuity began US enrollment in its global phase 3 trial in August 2026, and that FFB is investing up to $7.5 million in the drug's development.","Foundation Fighting Blindness","https://www.fightingblindness.org/research/usher-syndrome-research-advances-7"],
+["2026-10-28","d","trial","First patient dosed in phase 3 SLO-RP Preserve (NPI-001)","Phase 3 trial of oral NPI-001 in adults with retinitis pigmentosa associated with Usher syndrome. The article notes limits, including a restriction to people with relatively preserved central retinal structure.","Ophthalmology Times","https://www.ophthalmologytimes.com/view/first-patient-dosed-in-phase-3-npi-001-trial-for-usher-syndrome-rp"],
+["2026-11","m","trial","AAVB-081 gains persist up to 2 years in LUCE-1","At FLORetina-ICOOR 2026, investigators reported some participants kept visual acuity gains up to two years (data through Nov 3, 2026). A separate AAO scorecard noted 15 treated participants with no serious adverse events or dose-limiting toxicities.","Retinal Physician","https://retinalphysician.com/news/2026/visual-acuity-gains-persist-in-usher-syndrome-trial/"]
+];
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var items=D.map(function(r){var p=r[0].split("-");return{key:r[0]+(r[0].length<8?"-15":""),y:+p[0],m:p[1]?+p[1]:0,d:p[2]?+p[2]:0,type:r[2],title:r[3],body:r[4],src:r[5],url:r[6],prec:r[1]}});
+function fmt(i){return i.d?MON[i.m-1]+" "+i.d+", "+i.y:(i.m?MON[i.m-1]+" "+i.y+" (approx.)":""+i.y)}
+var st={q:"",type:"all",desc:true};
+var chips=document.getElementById("chips");
+function mkChip(k,l){var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=l;b.setAttribute("aria-pressed",k===st.type);b.onclick=function(){st.type=k;[].forEach.call(chips.children,function(c){c.setAttribute("aria-pressed",c===b)});render()};chips.appendChild(b)}
+mkChip("all","All");Object.keys(TYPES).forEach(function(k){mkChip(k,TYPES[k])});
+document.getElementById("q").oninput=function(e){st.q=e.target.value.toLowerCase();render()};
+var sb=document.getElementById("sort");sb.onclick=function(){st.desc=!st.desc;sb.textContent=st.desc?"Newest first":"Oldest first";render()};
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function render(){
+ var list=items.filter(function(i){return(st.type==="all"||i.type===st.type)&&(!st.q||(i.title+" "+i.body+" "+i.src).toLowerCase().indexOf(st.q)>-1)});
+ list.sort(function(a,b){return st.desc?(a.key<b.key?1:-1):(a.key<b.key?-1:1)});
+ var out="",cy=null;
+ list.forEach(function(i){if(i.y!==cy){cy=i.y;out+='<h2 class="year">'+cy+'</h2>'}
+  out+='<article class="item"><div class="meta"><span class="tag t-'+i.type+'">'+TYPES[i.type]+'</span><time>'+fmt(i)+'</time></div><h3>'+esc(i.title)+'</h3><p>'+esc(i.body)+'</p><div class="src">Source: <a href="'+i.url+'" target="_blank" rel="noopener">'+esc(i.src)+'</a></div></article>'});
+ document.getElementById("tl").innerHTML=out||'<div class="empty">No items match your search.</div>';
+ document.getElementById("count").textContent=list.length+" of "+items.length+" items shown";
+}
+(function(){var c={};items.forEach(function(i){c[i.type]=(c[i.type]||0)+1});
+ var h="";Object.keys(TYPES).forEach(function(k){h+='<div class="stat"><b>'+(c[k]||0)+'</b><span>'+TYPES[k]+'</span></div>'});
+ document.getElementById("stats").innerHTML=h})();
+render();
+
+var PEOPLE=[
+["Researchers and scientists",[
+["David P. Corey, PhD","Bertarelli Professor of Translational Medical Science, Harvard Medical School","Leads the Harvard lab that has developed several gene therapy candidates for Usher 1F, the form that causes deafness from birth and progressive blindness.",[
+"Began focusing on Usher 1F therapy after a 2017 conference organized by the Chaikof family, building on decades of work on the PCDH15 protein; his lab now has three candidate gene therapies aimed at the blindness.",
+"Senior author of the 2023 mini-PCDH15 paper in Nature Communications and the 2024 dual-AAV paper in the Journal of Clinical Investigation.",
+"Lab work is backed by HMS funding and nearly $1 million from the Usher 1F Collaborative, plus Foundation Fighting Blindness support.",
+"Broader focus: hereditary deafness and gene therapy for the inner ear."],
+[["Corey Lab profile","https://corey.med.harvard.edu/people/david-p-corey"],["HMS Neurobiology","https://neuro.hms.harvard.edu/people/faculty/david-corey"],["HMS: second gene therapy","https://hms.harvard.edu/news/second-gene-therapy-shows-promise-syndrome-involving-blindness-deafness"],["HMS: three gene therapies","https://hms.harvard.edu/news/pursuing-three-gene-therapies-rare-inherited-disease"]]],
+["Maryna Ivanchenko, MD, PhD","Instructor in Neurobiology, Harvard Medical School","Runs the Corey lab's Usher 1F program and is both a gene therapy researcher and a trained ophthalmologist and eye surgeon.",[
+"Joined the lab to learn about gene therapy for deafness, and turned out to be the ideal point person for the eye side of the project.",
+"First author of the 2024 JCI dual-AAV paper and an author of the 2023 mini-gene work.",
+"Her program's goal is a therapy that preserves vision in people with Usher 1F."],
+[["HMS feature","https://hms.harvard.edu/news/pursuing-three-gene-therapies-rare-inherited-disease"],["JCI paper (PubMed)","https://pubmed.ncbi.nlm.nih.gov/39441757/"],["HMS giving profile","https://hms.harvard.edu/departments/giving/our-donors/foundation-fighting-blindness"]]],
+["Kumar Alagramam, PhD","Case Western Reserve University and University Hospitals ENT Institute","Hair-cell and inner-ear geneticist who built the mouse models used to study Usher 3 hearing loss and has driven USH3 therapy ideas toward the clinic.",[
+"Director of Research for the University Hospitals Ear, Nose and Throat Institute and holder of the Anthony J. Maniglia Chair.",
+"Lab studies how Pcdh15 shapes hair bundles, and since 2007 has focused on a mouse model of Usher 3A caused by the clarin-1 gene.",
+"2017 Scientific Reports study: gene therapy produced a four-fold hearing improvement in a mouse model, and it was the first to mimic the progressive hearing loss of USH3 patients.",
+"A gene therapy from his lab was licensed to Akouos in 2019 for USH3A hearing loss."],
+[["CWRU faculty page","https://case.edu/medicine/genetics/people/secondary-faculty/kumar-alagramam"],["CWRU: 2017 study","https://case.edu/news/case-western-reserve-research-advance-may-prevent-form-hereditary-hearing-loss"],["UH Hospitals article","https://www.uhhospitals.org/for-clinicians/articles-and-news/articles/2019/11/treating-usher-syndrome-hearing-loss"]]],
+["Yoshikazu Imanishi","Case Western Reserve University School of Medicine","Co-led, with Alagramam, the team that developed the small molecule behind BF844, the first drug for Usher 3 to reach human testing.",[
+"2016 Nature Chemical Biology work showed BF844 stabilizes the mutant clarin-1 protein and preserved hearing in a mouse model.",
+"The project was supported by the Usher III Initiative, with chemists at BioFocus (UK) optimizing the compound.",
+"A phase I safety trial of BF844 launched in Perth, Australia, in 2024, and the Initiative hopes to run a phase 2."],
+[["CWRU: 2016 study","https://case.edu/news/researchers-design-targeted-therapy-genetic-disorder-damages-hearing-and-vision"],["FFB: phase I launch","https://www.fightingblindness.org/news/safety-clinical-trial-launched-for-usher-syndrome-3-drug-1267"]]],
+["Erwin van Wijk","Researcher, Hearing and Genes group, Radboudumc (Nijmegen)","Leading European researcher on RNA-based treatments for Usher, especially type 2A.",[
+"Has researched Usher syndrome since 2004.",
+"His group developed the exon-skipping approach from which ProQR's QR-421a (now ultevursen) originated.",
+"Also working on a minigene-based treatment for Usher 2C, with follow-up research there starting April 2025 under a Usher Syndrome Society grant.",
+"Collaborates closely with patients through the Dutch Ushersyndroom foundation; his group also reported sleep problems as a hallmark of USH2A."],
+[["Radboudumc: 2022 interview","https://www.radboudumc.nl/en/news-items/2022/promising-research-on-usher-syndrome"],["Radboudumc: exon-skipping news","https://www.radboudumc.nl/en/news-items/2021/genetic-patch-inhibits-blindness-in-patients-with-usher-syndrome"],["USS research page","https://www.ushersyndromesociety.org/research"]]],
+["Hannie Kremer","Professor, Radboudumc (Nijmegen)","Senior geneticist at Radboudumc whose group helped map the genetics of Usher syndrome and supervised much of the Dutch exon-skipping work.",[
+"Senior author of the 2004 study identifying 51 new exons of the USH2A gene.",
+"Doctoral promotor of the thesis on splice modulation for Usher 2A, co-supervised by van Wijk and Pennings."],
+[["USH2A exons paper","https://pmc.ncbi.nlm.nih.gov/articles/PMC1181950"],["Radboudumc Usher research","https://www.radboudumc.nl/en/news-items/2022/promising-research-on-usher-syndrome"]]],
+["Thomas B. Friedman, PhD","Chief, Laboratory of Molecular Genetics, NIDCD (NIH)","NIH geneticist who has studied hereditary deafness and Usher syndrome for decades and started an Usher natural history project.",[
+"Joined NIDCD in 1996 as chief of the Laboratory of Molecular Genetics.",
+"Served as acting scientific director of NIDCD from June 2020 to April 2021.",
+"His natural history project followed 13 people with Usher 1F for 20 or more years, which fed the 2021 eLife study of a retinoid therapy in mice."],
+[["NIDCD profile","https://www.nidcd.nih.gov/research/scientists/pages/friedmant.aspx"],["NIH IRP profile","https://irp.nih.gov/pi/thomas-friedman"],["UMSOM: 2021 study","https://www.medschool.umaryland.edu/news/2021/retinoid-therapy-may-improve-vision-in-people-with-rare-genetic-disorder-according-to-study-in-mice-from-university-of-maryland-school-of-medicine-and-nih.html"]]],
+["Zubair M. Ahmed, PhD","University of Maryland School of Medicine","Created a mouse model carrying a mutation found in Friedman's Usher 1F patients and co-led the 2021 retinoid therapy study.",[
+"Study combined patient natural history data with mouse work to trace the mechanism of vision loss in Usher 1F.",
+"Found that PCDH15 is also needed for recycling retinoids in the retina, pointing to retinoid therapy as a possible treatment."],
+[["UMSOM release","https://www.medschool.umaryland.edu/news/2021/retinoid-therapy-may-improve-vision-in-people-with-rare-genetic-disorder-according-to-study-in-mice-from-university-of-maryland-school-of-medicine-and-nih.html"],["EurekAlert summary","https://www.eurekalert.org/news-releases/934321"]]],
+["Zheng-Yi Chen, DPhil","Associate Professor of Otolaryngology, Harvard Medical School; Mass Eye and Ear","Principal investigator on a multi-year, $4 million grant to test gene-editing techniques across several types of Usher syndrome.",[
+"Plans to test editing methods in both animal models and human inner-ear organoids to find the best strategy for each Usher type.",
+"Collaborators include Karl Koehler, an HMS assistant professor and Boston Children's researcher."],
+[["HMS Otolaryngology announcement","https://oto.hms.harvard.edu/node/1650766"]]],
+["Gwenaëlle Géléoc, PhD","Associate Professor, Otolaryngology, Boston Children's Hospital","Inner-ear scientist in the Pipeline for Usher Syndrome Research (PUSH) project funded by the Usher Syndrome Society.",[
+"Based in Boston Children's Department of Otolaryngology and Kirby Neurobiology Center, studying hair-cell disease models including Usher.",
+"PhD in France, postdoctoral work at University College London and Mass General Hospital."],
+[["USS research page","https://ushersyndromesociety.org/?p=60"],["PUSH overview","https://ushersyndromesociety.org/research/push-research"]]],
+["Timothy Yu, MD, PhD","Associate Professor, Genetics and Genomics, Boston Children's Hospital","Genomics and informatics researcher on the PUSH team working on treatments for rare neurologic diseases, including Usher syndrome.",[
+"Harvard College graduate with MD-PhD training at UCSF.",
+"His research sits at the intersection of genomics, informatics and neurobiology."],
+[["USS research page","https://ushersyndromesociety.org/?p=60"]]],
+["Eliot Shearer, MD, PhD","Boston Children's Hospital","Principal investigator of Boston Children's gene therapy work for genetic hearing loss and a scientist on the Usher Syndrome Society's research page.",[
+"Lab is enrolling patients in clinical trials of gene therapy for a form of genetic hearing loss.",
+"Boston Children's also runs studies aimed at finding the genetic causes of undiagnosed childhood hearing loss."],
+[["Boston Children's research page","https://research.childrenshospital.org/research-units/otolaryngology-research/research-areas/ear/genetic-hearing-loss"],["USS research page","https://www.ushersyndromesociety.org/research/title/eliot-shearer-md-phd"]]],
+["Luk Vandenberghe, PhD and Eric Pierce, MD, PhD","Harvard Medical School and Mass Eye and Ear","Gene therapy scientists who, with Scott Dorfman, planted the seeds of Odylia Therapeutics.",[
+"Vandenberghe developed the Anc80 vector technology used in Odylia programs.",
+"Their Mass Eye and Ear labs generated proof-of-concept data behind Odylia programs.",
+"Odylia was launched in 2018 with $1.3 million in seed money from Mass Eye and Ear and the Usher 2020 Foundation."],
+[["Mass Eye and Ear press release","https://www.masseyeandear.org/news/press-releases/2018/02/scientists-and-advocates-team-up-to-launch-odylia-therapeutics"],["CheckRare interview with Dorfman","https://checkrare.com/?p=29604"]]],
+["Elaine Y. M. Wong","Ear Science Institute Australia; University of Western Australia","Corresponding author of the 2025 review on Usher disease models, iPSC and organoid approaches and developing therapies.",[
+"Review covers new preclinical models and the therapies they enable, including a note that cochlear implants and hearing devices are standard of care for people with residual hearing."],
+[["Frontiers review","https://www.frontiersin.org/articles/10.3389/fcell.2025.1547523/full"]]]
+]],
+["Clinicians and trial leaders",[
+["Francesca Simonelli","Professor of Ophthalmology, University of Campania Luigi Vanvitelli, Naples","Directs the university eye clinic and its advanced ocular therapies center, and is principal investigator of the LUCE-1 trial of AAVB-081 for Usher 1B.",[
+"Presented the LUCE-1 trial design in May 2024 and the longer-term results at FLORetina-ICOOR 2026.",
+"Her clinic reported a world-first treatment in Usher 1B, with surgery in July 2024; media later reported the 38-year-old patient could see near and far, including in low light, a year later.",
+"Seven further patients were treated between October 2024 and April 2025, according to AGI, with tolerability and safety confirmed.",
+"The study also involves Moorfields Eye Hospital and The Retina Clinic in London."],
+[["Fondazione Telethon story","https://www.fondazionetelethon.it/en/stories-and-news/news/from-research/naples-worlds-first-genere-therapy-for-a-rare-retinal-disease"],["Euronews report","https://www.euronews.com/health/2025/07/30/experimental-treatment-restores-sight-to-man-with-genetic-eye-disorder-in-italy"],["Retinal Physician: 2-year data","https://retinalphysician.com/news/2026/visual-acuity-gains-persist-in-usher-syndrome-trial/"]]],
+["Ronald Pennings","ENT specialist, Radboudumc (Nijmegen)","Clinical lead at the Dutch national center of expertise for Usher syndrome, where the Netherlands' first experimental gene therapy patient was treated in January 2026.",[
+"Called the first treatment a goosebumps moment after years of research.",
+"Co-supervisor of Usher 2A splice-modulation research alongside van Wijk."],
+[["Radboudumc: first patient","https://www.radboudumc.nl/en/news-items/2026/first-patient-with-hereditary-deafblindness-treated-with-new-experimental-gene-therapy"]]],
+["Margaret Kenna","Boston Children's Hospital","Principal investigator of a Boston Children's study of hearing loss in patients with Usher syndrome.",[
+"Her study focuses on hearing loss in people with Usher syndrome, the part of the condition that affects hearing."],
+[["Boston Children's research page","https://research.childrenshospital.org/research-units/otolaryngology-research/research-areas/ear/genetic-hearing-loss"]]],
+["Mark Pennesi, MD, PhD","Casey Eye Institute, Oregon Health and Science University","Foundation-funded clinical researcher who described the first human gene therapy study for Usher 1B in 2014.",[
+"Has written about the range of gene therapy approaches being supported for the different Usher subtypes.",
+"His 2014 blog counted 11 genes known to cause Usher subtypes at the time."],
+[["FFB blog, 2014","https://www.fightingblindness.org/blog/index.php/inspired-by-progress-in-usher-syndrome-research"]]],
+["Jayashree Sahni, MD, PhD","Ophthalmologist","Quoted in Healio's coverage of AAVB-081 phase 1/2 results, saying they support further research on the therapy.",[
+"Explained the disease course for readers: children are born profoundly deaf, then develop balance problems and slowly lose vision."],
+[["Healio article","https://www.healio.com/news/ophthalmology/20260813/gene-therapy-for-usher-syndrome-encouraging-in-phase-12-trial"]]]
+]],
+["Industry and nonprofit developers",[
+["Alberto Auricchio","Founder and CSO, AAVantgarde Bio; Professor of Medical Genetics, University of Naples Federico II","Gene therapy pioneer behind the dual-AAV platform that underlies AAVB-081 for Usher 1B.",[
+"Coordinates the Molecular Therapy Program at TIGEM in Pozzuoli; AAVantgarde is a TIGEM spin-off.",
+"Elected vice president of the European Society of Gene and Cell Therapy in December 2022 and president in October 2024.",
+"Co-author of over 140 peer-reviewed publications, winner of an American Society of Gene Therapy Outstanding New Investigator Award and the Arrigo Recordati prize."],
+[["AAVantgarde Bio","https://www.aavantgardebio.com/"],["ESGCT presidency news","https://forbion.com/news-insights/news/aavantgarde-founder-and-chief-scientific-officer-professor-alberto-auricchio-is-elected-as-president-of-the-european-society-of-gene-and-cell-therapy/"],["Il Sole 24 Ore interview","https://en.ilsole24ore.com/art/gene-therapies-so-italy-can-become-a-global-research-hub-AICybCF"]]],
+["Natalia Misciattelli","Chief Executive Officer, AAVantgarde Bio","Leads the company developing AAVB-081, which won FDA Orphan Drug Designation for Usher 1B in December 2024.",[
+"Said the designation underscored the urgent need for therapies for progressive vision loss in USH1B.",
+"AAVantgarde has presented safety data from LUCE-1 at FLORetina 2024 and updated results in 2026."],
+[["AAVantgarde Bio","https://www.aavantgardebio.com/"],["Orphan designation story","https://synapse.patsnap.com/article/fda-grants-orphan-drug-status-to-aavb-081-for-usher-syndrome-type-1b-retinitis-pigmentosa"]]],
+["Halden Conner","Chairman, CEO and co-founder, Nacuity Pharmaceuticals","Leads the company behind the oral antioxidant NPI-001 (N-acetylcysteine amide), now in phase 3 for retinitis pigmentosa associated with Usher syndrome.",[
+"Announced the SLO-RP phase 1/2 trial in Australia in 2020, reaching 48 patients in 2023; later reporting put the total at 49.",
+"The phase 3 SLO-RP Preserve trial plans up to 80 adults, with recruitment in Australia and the US.",
+"The Foundation Fighting Blindness has invested up to $7.5 million in the program."],
+[["FFB: 2020 trial launch","https://www.fightingblindness.org/research/nacuity-s-emerging-anti-oxidative-therapy-moves-into-clinical-trial-125"],["Clinical Trials Arena: phase 3","https://www.clinicaltrialsarena.com/news/first-patient-dosed-nacuitys-usher-syndrome-rp-trial/"],["Ophthalmology Times","https://www.ophthalmologytimes.com/view/first-patient-dosed-in-phase-3-npi-001-trial-for-usher-syndrome-rp"]]],
+["Scott Dorfman","CEO and co-founder, Odylia Therapeutics; runs the Usher 2020 Foundation","Nonprofit biotech leader working to move gene therapies for ultra-rare blinding diseases out of the lab and into trials.",[
+"Odylia launched in 2018 with $1.3 million from Mass Eye and Ear and the Usher 2020 Foundation.",
+"In May 2026, C-Path awarded Odylia $249,719 to advance a gene therapy for USH1C-associated vision loss.",
+"Usher 2020 says it also funded a retinal organoid from Usher patients, the first large animal model of Usher syndrome, and a multi-site trial of NAC."],
+[["Mass Eye and Ear: Odylia launch","https://www.masseyeandear.org/news/press-releases/2018/02/scientists-and-advocates-team-up-to-launch-odylia-therapeutics"],["Xconomy profile","https://legacy.xconomy.com/2018/03/07/can-nonprofit-odylia-blaze-a-new-path-forward-for-stalling-gene-therapies/2"],["C-Path grant","https://c-path.org/critical-path-institute-awards-249719-grant-to-odylia-therapeutics-to-advance-gene-therapy-for-ush1c-associated-vision-loss/"]]]
+]],
+["Advocates, founders and patient voices",[
+["Krista Vasi, MPA","Executive Director, Usher Syndrome Coalition","Leads the largest organization dedicated to Usher syndrome, which connects families with researchers and trial sponsors.",[
+"The Coalition runs the USH Trust, described as the largest international contact database of people with Usher syndrome, plus a data collection program.",
+"It has been advocating for years for more NIH and NEI funding for Usher vision loss research.",
+"Spoke about the LUNA trial enrollment and helped coordinate the 2025 advocacy day on Capitol Hill."],
+[["Usher Syndrome Coalition","https://www.usher-syndrome.org"],["NIDCD directory","https://www.nidcd.nih.gov/directory/usher-syndrome-coalition"],["LUNA enrollment news","https://retina-international.org/sepul-bio-completes-enrollment-in-phase-2b-luna-clinical-trial-of-ultevursen-for-ush2a-associated-retinitis-pigmentosa/"]]],
+["Nancy O'Donnell","Director of Outreach, Usher Syndrome Coalition","Public information contact for the Coalition and long-time specialist in deaf-blindness outreach.",[
+"With the Coalition since 2015; before that worked on deaf-blindness technical assistance, including at DB-LINK, and was part of the original technical assistance center staff in 1984.",
+"Has written about how to identify Usher syndrome in children and how families and teachers can connect to resources."],
+[["Usher Syndrome Coalition","https://www.usher-syndrome.org"],["NCDB article","https://www.nationaldb.org/national-initiatives/early/identification-usher-syndrome"]]],
+["Nancy Corderman","Founder, Usher Syndrome Society","Founded the Society after two of her four children were diagnosed with Usher syndrome in 2012.",[
+"The Society uses storytelling through arts, events and collaboration to raise awareness and research funds.",
+"It has committed over $3.8 million to research and launched the PUSH project at Boston Children's in January 2025."],
+[["Usher Syndrome Society","https://www.ushersyndromesociety.org"],["About the Society","https://www.ushersyndromesociety.org/who-we-are/staff.html/title/rebecca-alexander"]]],
+["Peggy Borst","Director of Research Advocacy, Usher Syndrome Society","Leads research advocacy for the Society, including its 2025 advocacy day on Capitol Hill with the Coalition.",[
+"Worked with Coalition director Krista Vasi and a former Texas congressman on the 2025 push for a cure.",
+"The Society also attended the USH2025 International Research Symposium in the Netherlands."],
+[["Usher Syndrome Society","https://www.ushersyndromesociety.org"],["2025 advocacy post","https://www.ushersyndromesociety.org/news/2025-ush-advocacy-on-the-hill/page/4/"]]],
+["Rebecca Alexander","Psychotherapist, author and speaker","One of the best-known faces of Usher syndrome and the lead voice of the Usher Syndrome Society's Every Second Counts campaign.",[
+"Began losing vision around age 12 and hearing around 13; diagnosed with Usher syndrome type 3 at 19.",
+"Wrote the 2014 memoir Not Fade Away and has summited Mount Kilimanjaro.",
+"Won the American Foundation for the Blind's 2016 Helen Keller Personal Achievement Award.",
+"Fronted the May 2024 Times Square campaign and appeared on the TODAY show with her brother, NBC's Peter Alexander.",
+"Serves as a Board Director of the Usher Syndrome Society and planned an October 17, 2026 Alcatraz swim to raise research funds, her second time doing it."],
+[["Her website","https://www.rebeccaalexander.org/"],["USS: A Luminary Story","https://www.ushersyndromesociety.org/film/a-luminary-story.html"],["TODAY interview","https://www.today.com/allday/peter-alexander-his-sister-who-losing-both-her-sight-hearing-1c9384898"]]],
+["Melissa Chaikof","Chair, Usher 1F Collaborative","With her family, drove research toward a treatment for Usher 1F and helped bring Corey into the field.",[
+"The Chaikofs founded the Collaborative in 2013 after finding little research or therapy for Usher 1F.",
+"The Collaborative has invested $6 million in research and says partners leveraged more than $9 million in outside grants.",
+"Organized the 2017 Boston conference where Corey met their daughters, and funds the RUSH1F natural history study with the Foundation Fighting Blindness."],
+[["Usher 1F Collaborative","https://usher1f.org"],["HMS profile","https://hms.harvard.edu/departments/giving/our-donors/usher-1f-collaborative"],["Research overview","https://usher1f.org/the-research"]]],
+["Cindy Elden","Co-founder, Usher III Initiative","Usher 3 patient who co-founded the Initiative with her late father, Richard Elden, to find a treatment.",[
+"The Initiative funded the collaborative research that led to BF844 and sponsors its phase I trial in Perth.",
+"Hopes to launch a phase 2 trial to test whether BF844 works."],
+[["NORD organization listing","https://rarediseases.org/organizations/usher-iii-initiative-inc/"],["FFB: phase I news","https://www.fightingblindness.org/news/safety-clinical-trial-launched-for-usher-syndrome-3-drug-1267"]]],
+["Ben Shaberman","Vice President, Science Communications, Foundation Fighting Blindness","Public voice of the Foundation, the largest funder of retinal disease research, on Usher research news.",[
+"Hosts the Eye on the Cure podcast, with Usher researchers and patients as guests.",
+"Contributed to the Foundation's USH1B landscape document and workshop.",
+"The Foundation plans a patient-focused drug development meeting on Usher syndrome on April 8, 2027."],
+[["FFB podcast page","https://www.fightingblindness.org/news/eyecurepodcast-305"],["USH1B workshop","https://www.fightingblindness.org/usher1b-workshop"],["Patient-focused meeting","https://www.fightingblindness.org/usher-pfdd?activity_id=5237560"]]],
+["Jeff Libby","Molecular biologist and parent advocate","Father of Allison, who was diagnosed with Usher 3 at age 13, who turned his biology training toward informing other families.",[
+"Allison's Usher 3 is caused by CLRN1 mutations.",
+"His story is part of the Foundation Fighting Blindness Beacon Stories series."],
+[["FFB Beacon story","https://www.fightingblindness.org/resources/biologist-and-father-dedicated-to-daughter-s-cure-186"]]]
+]]
+];
+function renderPeople(){
+ var q=(document.getElementById("pq")||{}).value||"";q=q.toLowerCase();
+ var h="",n=0;
+ PEOPLE.forEach(function(g){
+  var cards="";
+  g[1].forEach(function(p){
+   var hay=(p[0]+" "+p[1]+" "+p[2]+" "+p[3].join(" ")).toLowerCase();
+   if(q&&hay.indexOf(q)<0)return;n++;
+   cards+='<article class="person"><h3>'+esc(p[0])+'</h3><p class="role">'+esc(p[1])+'</p><p>'+esc(p[2])+'</p><ul class="facts">'+p[3].map(function(f){return '<li>'+esc(f)+'</li>'}).join("")+'</ul><div class="links">'+p[4].map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>'}).join("")+'</div></article>'});
+  if(cards)h+='<h2 class="grp">'+esc(g[0])+'</h2><div class="grid">'+cards+'</div>'});
+ document.getElementById("ppl").innerHTML=h||'<div class="empty">No one matches that search.</div>';
+ document.getElementById("pcount").textContent=n+" people"}
+renderPeople();
+document.getElementById("pq").oninput=renderPeople;
+var TABS=["timeline","summary","people"];
+function showTab(t,push){
+ if(TABS.indexOf(t)<0)t="timeline";
+ TABS.forEach(function(k){
+  var on=k===t;
+  document.getElementById("p-"+k).hidden=!on;
+  var b=document.getElementById("t-"+k);b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+ if(push){try{history.replaceState(null,"","#"+t)}catch(e){location.hash=t}}
+ window.scrollTo(0,0)}
+[].forEach.call(document.querySelectorAll(".tab"),function(b){
+ b.onclick=function(){showTab(b.dataset.tab,true)};
+ b.onkeydown=function(e){var i=TABS.indexOf(b.dataset.tab);
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=TABS[(i+(e.key==="ArrowRight"?1:TABS.length-1))%TABS.length];showTab(n,true);document.getElementById("t-"+n).focus()}}});
+window.addEventListener("hashchange",function(){showTab(location.hash.slice(1),false)});
+showTab(location.hash.slice(1),false);
+</script>
+</body>
+</html>
