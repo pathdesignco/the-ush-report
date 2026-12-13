@@ -1,255 +1,483 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-size="100">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The USH Report: Usher Syndrome News, Research and Trials</title>
-<meta name="claude:search" content="The USH Report: a news tracker about Usher syndrome (combined hearing and vision loss). It is a live feed, refreshed twice daily, of news, clinical trials, publications and funding or regulatory updates, each linked to its source with a short AI summary, plus a resources page for research, donating and learning more. Looks like a clean editorial news site with light and dark themes.">
+<title>Home | The USH Report: Usher Syndrome News, Research and Trials</title>
+<meta name="description" content="The USH Report: a live feed of Usher syndrome news, clinical trials and research papers, refreshed twice a day, with resources to learn more, take part and donate. Built to be accessible.">
+<meta name="color-scheme" content="dark light">
+<script>
+/* Apply saved display options before first paint so nothing flashes. */
+(function(){
+ var KEY="ush-prefs-v1",d=document.documentElement;
+ function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+ function apply(p){
+  var t=p.theme||"auto";
+  if(t==="auto"){t=matchMedia("(prefers-contrast: more)").matches?"contrast":(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}
+  d.setAttribute("data-theme",t);
+  var s=String(p.size||"100");d.setAttribute("data-size",s);d.style.fontSize=s+"%";
+  d.classList.toggle("spaced",!!p.spaced);d.classList.toggle("easyfont",!!p.easy);d.classList.toggle("still",!!p.still);
+ }
+ window.USH={KEY:KEY,load:load,apply:apply,save:function(p){try{localStorage.setItem(KEY,JSON.stringify(p))}catch(e){}}};
+ apply(load());
+})();
+</script>
 <style>
-:root{color-scheme:dark;--bg:#0a0d0d;--card:#0f1413;--card2:#131918;--ink:#e0e5e2;--mute:#a0a5a2;--line:#272c29;--accent:#4ade80;--accent-soft:rgba(74,222,128,.1);
---c-news:#fb923c;--c-trial:#38bdf8;--c-pub:#a78bfa;--c-fund:#facc15;
---sans:Inter,-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
-a{color:var(--accent)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ---------- Design tokens (three themes, all checked for WCAG contrast) ---------- */
+:root{--sans:Inter,-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+:root,:root[data-theme="dark"]{color-scheme:dark;--bg:#0a0d0d;--card:#0f1413;--card2:#131918;--ink:#e0e5e2;--mute:#a0a5a2;--line:#272c29;--edge:#7b847f;--accent:#4ade80;--accent-soft:rgba(74,222,128,.12);--on-accent:#04120a;--focus:#ffffff;--bar:#070a0a;--shadow:rgba(0,0,0,.5);
+--c-news:#fb923c;--c-trial:#38bdf8;--c-pub:#b9a9ff;--c-fund:#facc15}
+:root[data-theme="light"]{color-scheme:light;--bg:#f6f8f6;--card:#ffffff;--card2:#eef2ef;--ink:#101312;--mute:#3f4642;--line:#c3cac5;--edge:#6b736e;--accent:#0b6b34;--accent-soft:rgba(11,107,52,.1);--on-accent:#ffffff;--focus:#0b3d91;--bar:#e6ebe7;--shadow:rgba(0,0,0,.2);
+--c-news:#9a3a00;--c-trial:#00598a;--c-pub:#5a3bc4;--c-fund:#7a5800}
+:root[data-theme="contrast"]{color-scheme:dark;--bg:#000000;--card:#000000;--card2:#1a1a1a;--ink:#ffffff;--mute:#e8e8e8;--line:#ffffff;--edge:#ffffff;--accent:#ffe600;--accent-soft:rgba(255,230,0,.18);--on-accent:#000000;--focus:#00ffff;--bar:#000000;--shadow:rgba(255,255,255,.3);
+--c-news:#ffb066;--c-trial:#66d9ff;--c-pub:#d2b8ff;--c-fund:#ffe066}
+:root.easyfont{--sans:Verdana,Tahoma,"Trebuchet MS",sans-serif;--mono:Verdana,Tahoma,"Trebuchet MS",sans-serif}
+:root.easyfont body{letter-spacing:.02em;word-spacing:.08em}
+:root.spaced body{line-height:1.9;letter-spacing:.05em;word-spacing:.12em}
+:root.spaced p,:root.spaced li{margin-bottom:1em}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.sticky{scroll-padding-top:calc(var(--navh,0px) + var(--toolsh,0px) + 1rem)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 var(--sans);overflow-wrap:break-word}
+h1,h2,h3,h4{font-family:var(--sans);line-height:1.25;margin:0}
+p{margin:0 0 .75rem}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:.08em}
+a:hover{text-decoration-thickness:.16em}
+a[target=_blank]::after{content:" \2197" / "";font-size:.85em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.wrap{max-width:74rem;margin:0 auto;padding:0 1.25rem}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:.5rem;top:-6rem;z-index:100;background:var(--accent);color:var(--on-accent);padding:.75rem 1rem;font-weight:700;border-radius:.25rem}
+.skip:focus{top:.5rem}
+.mono,.tag,.meta,.src,.kpi,.topbar,.tkbar,.panel h3,.year,.grp,.rel,.newtag,.aibtn,.stat span,.note,.role,.btn,.mainnav a,.chipl,.fsmall,.railbox summary,.lbl{font-family:var(--mono)}
+.upper{text-transform:uppercase;letter-spacing:.08em}
+noscript .ns{margin:0;padding:1rem 1.25rem;background:var(--accent);color:var(--on-accent);font-weight:600}
+
+/* ---------- Status bar, display options, ticker ---------- */
+.topbar{border-bottom:1px solid var(--line);background:var(--bar);font-size:.8125rem}
+.topin{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 1rem;padding-top:.5rem;padding-bottom:.5rem}
+.live{display:flex;align-items:center;gap:.5rem;color:var(--accent);font-weight:700;letter-spacing:.06em}
+.live .dim{color:var(--mute);font-weight:400}
+.pulse{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--accent-soft)}70%{box-shadow:0 0 0 .6rem transparent}100%{box-shadow:0 0 0 0 transparent}}
+.sys{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.tools2{display:flex;flex-wrap:wrap;gap:.5rem}
+.tbtn{background:transparent;border:1px solid var(--edge);border-radius:.375rem;padding:.4rem .8rem;min-height:2.5rem;font-size:.8125rem;letter-spacing:.04em;color:var(--ink)}
+.tbtn:hover{border-color:var(--accent)}
+.tbtn[aria-expanded=true]{background:var(--accent-soft);border-color:var(--accent)}
+.optpanel{border-bottom:1px solid var(--line);background:var(--card);padding:1rem 0 1.25rem}
+.optpanel h2{font-size:1.125rem;margin-bottom:.75rem}
+.optgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem}
+.optpanel fieldset{border:1px solid var(--edge);border-radius:.5rem;margin:0;padding:.5rem .875rem .75rem;min-width:0}
+.optpanel legend{font-weight:700;padding:0 .4rem}
+.opt{display:flex;align-items:center;gap:.6rem;min-height:2.5rem;cursor:pointer}
+.opt input{width:1.25rem;height:1.25rem;accent-color:var(--accent);flex:none;margin:0}
+.optactions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.ticker{border-bottom:1px solid var(--line);background:var(--card);font-size:.875rem}
+.tkbar{display:flex;align-items:stretch;gap:.75rem}
+.tkbtn{flex:none;background:transparent;border:0;border-right:1px solid var(--line);padding:.4rem .9rem;min-height:2.75rem;font-size:.8125rem;letter-spacing:.04em;color:var(--ink)}
+.tkbtn{white-space:normal;max-width:9rem;line-height:1.25}
+@media (max-width:480px){.tkbar{flex-direction:column;gap:0}.tkbtn{max-width:none;text-align:left;border-right:0;border-bottom:1px solid var(--line)}}
+.item,.person,.rcard,.src{overflow-wrap:anywhere;min-width:0}
+.tkbtn:hover{background:var(--accent-soft)}
+.tkview{flex:1;overflow:hidden;min-width:0;contain:paint}
+.tkmove{display:flex;width:max-content;animation:tk 120s linear infinite}
+.ticker:hover .tkmove,.ticker:focus-within .tkmove{animation-play-state:paused}
+.tklist{display:flex;list-style:none;margin:0;padding:0;flex:none}
+.tklist li{margin:0;white-space:nowrap}
+.tklist a{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:0 1.5rem 0 0;color:var(--ink)}
+.tklist a:hover{color:var(--accent)}
+.tt{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+@keyframes tk{to{transform:translateX(-50%)}}
+.ticker.paused .tkmove,.still .tkmove{animation:none;width:auto}
+.ticker.paused .tkview,.still .tkview{overflow:visible}
+.ticker.paused .tklist,.still .tklist{flex-wrap:wrap}
+.ticker.paused .tklist a,.still .tklist a{white-space:normal;padding:0 1rem 0 0}
+.ticker.paused .tklist li,.still .tklist li{white-space:normal}
+.ticker.paused #tk2,.still #tk2{display:none}
+.still .pulse{animation:none}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .tkmove{width:auto}.tkview{overflow:visible}.tklist{flex-wrap:wrap}.tklist a{white-space:normal;padding:0 1rem 0 0}#tk2{display:none}
+}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
+
+/* ---------- Header hero and main navigation ---------- */
+.hero{padding:1.75rem 0 1.25rem}
+h1{font-size:clamp(1.75rem,5vw,2.5rem);letter-spacing:-.02em;font-weight:700;margin:0 0 .5rem}
+.sub{color:var(--mute);max-width:70ch;margin:0}
+.mainnav{border-bottom:1px solid var(--line);border-top:1px solid var(--line);background:var(--bg)}
+.mainnav ul{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0;gap:.25rem}
+.mainnav a{display:flex;align-items:center;min-height:2.75rem;padding:.5rem 1rem;color:var(--mute);text-decoration:none;font-size:.8125rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-bottom:4px solid transparent}
+.mainnav a:hover{color:var(--ink);background:var(--accent-soft)}
+.mainnav a[aria-current=page]{color:var(--accent);border-bottom-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.sticky .mainnav{position:sticky;top:0;z-index:20}
+.view>.wrap{padding-top:1.5rem;padding-bottom:3.5rem}
+.view h2[tabindex="-1"]:focus{outline:none}
+.view>.wrap>h2,.view>.wrap>.lede{max-width:70ch}
+.view h2{font-size:1.5rem;margin-bottom:.5rem}
+.lede{color:var(--mute);margin:0 0 1rem}
+
+/* ---------- Cards, grids, buttons ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:.5rem}
+.summary{max-width:60rem;padding:1.25rem 1.5rem;border-left:4px solid var(--accent)}
+.summary p:last-child{margin:0}
+.note{font-size:.8125rem;color:var(--mute)}
+.grp{font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:.75rem;margin:2rem 0 .75rem;font-weight:700}
+.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+.rgrid,.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));gap:.75rem}
+.rcard,.person{background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:1rem 1.125rem;display:flex;flex-direction:column;min-width:0}
+.rcard h4,.person h4{font-size:1.1875rem;margin:0 0 .4rem;font-weight:600}
+.rcard p{flex:1;font-size:.95rem}
+.btn{display:inline-flex;align-items:center;align-self:flex-start;min-height:2.75rem;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;font-size:.875rem;letter-spacing:.03em;padding:.5rem 1rem;border-radius:.375rem;border:2px solid var(--accent)}
+.btn{max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.btn:hover{filter:brightness(1.12);text-decoration:underline}
+.btn.alt{background:transparent;color:var(--accent)}
+.tips{max-width:60rem;padding:1rem 1.25rem 1rem 1.5rem;margin:0 0 .5rem}
+.tips li{margin:0 0 .5rem}
+.navcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.75rem}
+.navcard{display:flex;flex-direction:column;gap:.35rem;height:100%;padding:1rem 1.125rem;background:var(--card);border:1px solid var(--edge);border-radius:.5rem;color:var(--ink);text-decoration:none}
+.navcard:hover{border-color:var(--accent);background:var(--card2)}
+.navcard .nt{font-size:1.1875rem;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+.navcard .nd{color:var(--mute);font-size:.95rem}
+.navcard .go{margin-top:auto;font-family:var(--mono);font-size:.8125rem;color:var(--accent)}
+.stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.5rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:.375rem;padding:.75rem .875rem}
+.stat b{display:block;font:600 1.5rem var(--mono)}
+.stat span{font-size:.8125rem;color:var(--mute)}
+h3.sect{font-size:1.125rem;margin:2rem 0 .75rem}
+
+/* ---------- Live feed ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.5rem;margin:1rem 0 .5rem}
+.kpi{display:block;text-align:left;background:var(--card);border:1px solid var(--edge);border-radius:.375rem;padding:.6rem .75rem;min-height:2.75rem;font-size:.8125rem;color:var(--mute)}
+.kpi .kl{display:block;letter-spacing:.06em;text-transform:uppercase}
+.kpi .kn{display:block;font-size:1.625rem;line-height:1.2;color:var(--ink);font-weight:600}
+div.kpi{border-color:var(--line)}
+button.kpi:hover{border-color:var(--accent)}
+.kpi[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.kpi[aria-pressed=true] .kn{color:var(--accent)}
+.dash{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"tools" "rail" "list";gap:0 1.5rem;align-items:start}
+.tools{grid-area:tools;background:var(--bg);padding:.75rem 0;border-bottom:1px solid var(--line);margin-top:.25rem}
+.sticky .tools{position:sticky;top:var(--navh,0);z-index:10}
+.rowf{display:flex;flex-wrap:wrap;gap:.5rem .75rem;align-items:flex-end}
+.fld{flex:1 1 15rem;display:flex;flex-direction:column;gap:.25rem}
+.lbl{font-size:.8125rem;font-weight:700;letter-spacing:.04em}
+input[type=search]{width:100%;min-height:2.75rem;padding:.5rem .75rem;border:2px solid var(--edge);border-radius:.375rem;background:var(--card);color:var(--ink)}
+input[type=search]::placeholder{color:var(--mute);opacity:1}
+.sortbtn{min-height:2.75rem;border:2px solid var(--edge);background:var(--card);color:var(--ink);padding:.4rem .9rem;border-radius:.375rem;font-size:.875rem}
+.sortbtn:hover{border-color:var(--accent)}
+.countline{margin:.5rem 0 0;min-height:1.5rem}
+.timeline{grid-area:list;min-width:0;padding-bottom:2rem}
+.rail{grid-area:rail;padding-top:.75rem}
+.railbox summary{cursor:pointer;min-height:2.75rem;display:flex;align-items:center;font-size:.8125rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .25rem}
+.railin{display:flex;flex-direction:column;gap:.75rem}
+@media (min-width:1001px){.dash{grid-template-columns:minmax(0,1fr) 19rem;grid-template-areas:"tools rail" "list rail"}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:.375rem;padding:.875rem}
+.panel h3{margin:0 0 .75rem;font-size:.8125rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:.5rem}
+.panel h3::before{content:"";width:.5rem;height:.5rem;background:var(--accent);flex:none}
+.pnote{margin:.6rem 0 0;font-size:.8125rem;color:var(--mute);line-height:1.4}
+.bar{position:relative;display:flex;justify-content:space-between;align-items:center;gap:.5rem;font:.8125rem var(--mono);margin:0 0 .375rem;padding:.25rem .5rem;border-radius:.2rem;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent-soft);border-right:2px solid var(--accent)}
+.bar span,.bar b{position:relative;font-weight:400}
+.spark{display:flex;align-items:flex-end;gap:3px;height:4.5rem}
+.spark span{flex:1;background:var(--accent);border-radius:2px 2px 0 0;min-height:3px}
+.sparklab{display:flex;justify-content:space-between;font:.75rem var(--mono);color:var(--mute);margin-top:.4rem}
+.srcs{list-style:none;margin:0;padding:0;font:.8125rem var(--mono)}
+.srcs li{display:flex;align-items:center;gap:.5rem;padding:.3rem 0;flex-wrap:wrap}
+.srcs em{margin-left:auto;font-style:normal;color:var(--mute)}
+.dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--mute);flex:none}.dot.ok{background:var(--accent)}
+.year{font-size:.875rem;letter-spacing:.14em;color:var(--mute);display:flex;align-items:center;gap:.75rem;margin:1.5rem 0 .4rem;font-weight:700}
+.year::after{content:"";flex:1;height:1px;background:var(--line)}
+.item{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--edge);border-radius:.375rem;padding:.875rem 1rem;margin:.625rem 0}
+.item:hover{background:var(--card2)}
+.item:focus{outline:3px solid var(--focus);outline-offset:2px}
+.it-news{border-left-color:var(--c-news)}.it-trial{border-left-color:var(--c-trial)}.it-pub{border-left-color:var(--c-pub)}.it-fund{border-left-color:var(--c-fund)}
+.item.flash{box-shadow:0 0 0 3px var(--accent)}
+.meta{display:flex;flex-wrap:wrap;gap:.25rem .75rem;align-items:center;font-size:.8125rem;color:var(--mute)}
+.tag{font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:.1rem .5rem;border-radius:.2rem;border:1px solid currentColor}
+.t-news{color:var(--c-news)}.t-trial{color:var(--c-trial)}.t-pub{color:var(--c-pub)}.t-fund{color:var(--c-fund)}
+.rel{color:var(--mute)}
+.newtag{background:var(--accent);color:var(--on-accent);font-weight:700;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;padding:.1rem .5rem;border-radius:.2rem}
+.item h4{font-size:1.0625rem;font-weight:600;line-height:1.35;margin:.5rem 0 .35rem}
+.item p{color:var(--mute);font-size:.95rem;margin:0 0 .5rem}
+.itemfoot{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between}
+.src{font-size:.8125rem;color:var(--mute)}
+.ai{position:relative}
+.aibtn{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-size:.8125rem;font-weight:700;letter-spacing:.04em;padding:.35rem .8rem;min-height:2.5rem;border-radius:.375rem}
+.aibtn:hover,.aibtn[aria-expanded=true]{background:var(--accent);color:var(--on-accent)}
+.aipop{display:none;position:absolute;right:0;top:100%;z-index:15;width:min(22rem,80vw);margin-top:.15rem;background:var(--card);border:2px solid var(--accent);border-radius:.5rem;padding:.75rem .9rem;box-shadow:0 .5rem 1.5rem var(--shadow);font-size:.9375rem;line-height:1.5;color:var(--ink);text-align:left;font-family:var(--sans)}
+.ai.open .aipop{display:block}
+.aipop b{display:block;font:700 .75rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:.25rem}
+.aipop small{display:block;margin-top:.5rem;color:var(--mute);font:.8125rem var(--mono)}
+.empty{color:var(--mute);padding:2rem 0;text-align:center}
+@media (max-width:700px),(pointer:coarse){
+ .ai{flex-basis:100%}.aipop{position:static;width:auto;margin-top:.5rem;box-shadow:none}
+}
+
+/* ---------- People ---------- */
+.role{font-size:.8125rem;color:var(--accent);font-weight:700;margin:0 0 .5rem}
+.person p{font-size:.95rem;margin:0 0 .6rem}
+.facts{margin:0 0 .75rem;padding-left:1.25rem;font-size:.9rem}
+.facts li{margin:0 0 .35rem}
+.links{display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:.9rem;margin-top:auto}
+.links a{display:inline-flex;align-items:center;min-height:2.25rem}
+
+/* ---------- Footer and accessibility statement ---------- */
+.site-footer{border-top:1px solid var(--line);padding:1.25rem 0 2.5rem;font-size:.8125rem;color:var(--mute);line-height:1.7}
+.fsmall{margin:0 0 .75rem;max-width:80ch}
+.site-footer summary{cursor:pointer;display:inline-flex;align-items:center;min-height:2.75rem;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:.18em}
+.statement{margin-top:.75rem;padding:1.25rem 1.5rem;max-width:56rem;color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.65}
+.statement h3{font-size:1.25rem;margin:1.5rem 0 .5rem}
+.statement h3:first-child{margin-top:0}
+.statement h4{font-size:1.0625rem;margin:1rem 0 .25rem}
+.statement ul{margin:.25rem 0 .75rem;padding-left:1.25rem}
+.statement li{margin:0 0 .4rem}
+
+
+.still .tkbtn{display:none}
+@media (prefers-reduced-motion:reduce){.tkbtn{display:none}}
+@media (pointer:coarse){.tbtn,.sortbtn,.aibtn,.links a,.tkbtn{min-height:2.75rem}.opt{min-height:2.75rem}.statement a,.site-footer a{padding:.15rem 0}}
+/* ---------- Layout switches ---------- */
+@media (max-width:700px){
+ .hero{padding:1rem 0 .75rem}
+ .view>.wrap{padding-top:1rem}
+ .mainnav a{padding:.5rem .75rem}
+ .live .dim{display:none}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (forced-colors:active){
+ .card,.item,.panel,.kpi,.rcard,.person,.navcard,.stat{border:1px solid CanvasText}
+ .kpi[aria-pressed=true],.mainnav a[aria-current=page]{outline:2px solid Highlight}
+ .bar i,.spark span,.pulse,.dot.ok{background:Highlight;forced-color-adjust:none}
+ .btn,.newtag{border:1px solid ButtonText}
+}
 </style>
 </head>
 <body>
-<style>
-header{border-bottom:1px solid var(--line);padding:36px 0 24px}
-.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
-h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,6vw,44px);line-height:1.1;margin:8px 0 10px;font-weight:700}
-.sub{color:var(--mute);margin:0;max-width:60ch}
-.stamp{font-size:13px;color:var(--mute);margin-top:12px}
-</style>
-<div class="topbar"><div class="wrap topin">
-<div class="live"><i class="pulse" aria-hidden="true"></i><span>LIVE</span><span class="dim">/ RESEARCH MONITOR</span></div>
-<div class="sys" aria-hidden="true"><span id="clock">--:--:-- UTC</span><span id="sync">SYNC --</span><span id="next" class="hide-sm">NEXT --</span></div>
-</div></div>
-<div class="ticker" aria-hidden="true"><div id="tk"></div></div>
-<header class="hero"><div class="wrap">
-<h1>The USH Report</h1>
-<p class="sub">Usher Syndrome News, Research and Trials. One live feed of studies, trials and news, plus where to learn more, take part and give.</p>
-</div></header>
+<a class="skip" href="#main" id="skip">Skip to main content</a>
+<noscript><p class="ns">The USH Report needs JavaScript to show the live feed. Without it you can still search PubMed at pubmed.ncbi.nlm.nih.gov and ClinicalTrials.gov for Usher syndrome.</p></noscript>
 
-<style>
-.summary{margin:28px 0 8px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:22px 24px}
-.summary h2{font-family:Georgia,serif;font-size:22px;margin:0 0 10px}
-.summary p{margin:0 0 10px}
-.summary p:last-child{margin:0}
-.note{font-size:13px;color:var(--mute)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 4px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.stat b{display:block;font-size:20px;font-family:Georgia,serif}
-.stat span{font-size:13px;color:var(--mute)}
-</style>
-<style>
-.tabs{border-bottom:1px solid var(--line);background:var(--bg)}
-.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
-.tab{background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font:inherit;font-weight:600;padding:14px 16px;cursor:pointer;white-space:nowrap}
-.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
-.tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-[hidden]{display:none!important}
-</style>
-<nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
-<button class="tab" role="tab" id="t-feed" aria-controls="p-feed" data-tab="feed">Live feed</button>
-<button class="tab" role="tab" id="t-resources" aria-controls="p-resources" data-tab="resources">Resources</button>
-<button class="tab" role="tab" id="t-summary" aria-controls="p-summary" data-tab="summary">Summary</button>
-<button class="tab" role="tab" id="t-people" aria-controls="p-people" data-tab="people">Notable people</button>
-</div></nav>
-<div id="p-summary" role="tabpanel" aria-labelledby="t-summary" hidden><main class="wrap">
-<section class="summary" aria-labelledby="sumh">
-<h2 id="sumh">Where things stand</h2>
-<p>Usher syndrome is an inherited condition that combines hearing loss with a progressive eye disease, retinitis pigmentosa, and in some types balance problems. The National Eye Institute says there is still no cure, and care today means hearing devices such as cochlear implants, low-vision aids and rehabilitation. Research has nonetheless picked up speed, especially for vision. AAVantgarde Bio's dual-AAV gene therapy AAVB-081 for type 1B (MYO7A) has dosed 15 people in a phase 1/2 trial, with some participants holding visual gains for up to two years, though the study is small and open-label. Sepul Bio's RNA therapy ultevursen for USH2A-related disease finished enrolling its phase 2b LUNA trial in July 2026. Nacuity's oral antioxidant NPI-001 dosed its first patient in a phase 3 trial in October 2026 after a phase 1/2 study in 49 people. Earlier-stage work continues for type 1F (PCDH15 gene therapy in mice), type 1C (a new $249,719 grant to Odylia) and type 3 (the oral drug BF844, which has completed a phase I safety trial). Nothing here is approved, and most results are early, so these should be read as promising signals rather than proven treatments.</p>
-<p class="note">Summary written from the sources listed below. This is not medical advice; talk to a clinician or genetic counselor about options and trial eligibility.</p>
-</section>
-<div class="stats" id="stats"></div>
-</main></div>
+<header>
+ <div class="topbar"><div class="wrap topin">
+  <div class="live"><span class="pulse" aria-hidden="true"></span><span class="upper">Live</span><span class="dim upper">/ Research monitor</span></div>
+  <div class="sys">
+   <span id="sync" class="upper">Last sync: checking</span>
+   <span id="next" class="upper" aria-hidden="true"></span>
+   <span id="clock" class="upper" aria-hidden="true"></span>
+   <span class="sr-only">The feed syncs every day at about 12:05 am and 12:05 pm Eastern time.</span>
+  </div>
+  <div class="tools2">
+   <button type="button" class="tbtn upper" id="optBtn" aria-expanded="false" aria-controls="optPanel">Display options</button>
+   <button type="button" class="tbtn upper" id="statBtn">Accessibility statement</button>
+  </div>
+ </div></div>
 
-<style>
-.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 12px;border-bottom:1px solid var(--line);margin-top:18px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-input[type=search]{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
-.chip,.sortbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-.chip:focus-visible,.sortbtn:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-</style>
-<div id="p-feed" role="tabpanel" aria-labelledby="t-feed" hidden>
-<div class="wrap"><div class="kpis" id="kpis"></div><div class="dash"><div class="col">
-<div class="tools"><div>
-<div class="row"><input id="q" type="search" placeholder="Search the feed (e.g. USH2A, gene therapy, Phase 3)" aria-label="Search the feed">
-<button class="sortbtn" id="sort" type="button">Newest first</button><span class="note" id="count"></span></div>
-<div class="row" id="chips" style="margin-top:10px" role="group" aria-label="Filter by type"></div>
-</div></div>
+ <div class="optpanel" id="optPanel" hidden>
+  <div class="wrap">
+   <h2 id="optTitle">Display options</h2>
+   <p class="note" style="margin-bottom:.75rem">Your choices are saved on this device only.</p>
+   <div class="optgrid">
+    <fieldset><legend>Text size</legend>
+     <label class="opt"><input type="radio" name="size" value="100"> Default</label>
+     <label class="opt"><input type="radio" name="size" value="125"> Large (125%)</label>
+     <label class="opt"><input type="radio" name="size" value="150"> Larger (150%)</label>
+     <label class="opt"><input type="radio" name="size" value="200"> Largest (200%)</label>
+    </fieldset>
+    <fieldset><legend>Color theme</legend>
+     <label class="opt"><input type="radio" name="theme" value="auto"> Match my device</label>
+     <label class="opt"><input type="radio" name="theme" value="dark"> Dark</label>
+     <label class="opt"><input type="radio" name="theme" value="light"> Light</label>
+     <label class="opt"><input type="radio" name="theme" value="contrast"> High contrast</label>
+    </fieldset>
+    <fieldset><legend>Reading</legend>
+     <label class="opt"><input type="checkbox" id="optEasy"> Easy-read font</label>
+     <label class="opt"><input type="checkbox" id="optSpaced"> Extra line and letter spacing</label>
+    </fieldset>
+    <fieldset><legend>Motion</legend>
+     <label class="opt"><input type="checkbox" id="optStill"> Stop moving headlines and animation</label>
+    </fieldset>
+   </div>
+   <div class="optactions">
+    <button type="button" class="tbtn" id="optReset">Reset to defaults</button>
+    <button type="button" class="tbtn" id="optClose">Close</button>
+   </div>
+  </div>
+ </div>
 
-<style>
-.ai{position:relative;display:inline-block;margin-left:auto}
-.aibtn{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent);font:inherit;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;cursor:pointer}
-.aibtn:hover,.aibtn[aria-expanded=true]{border-color:var(--accent)}
-.aibtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.aipop{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:4;width:min(340px,78vw);background:var(--card);border:1px solid var(--accent);border-radius:10px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:14px;line-height:1.5;color:var(--ink);text-align:left}
-.ai.open .aipop{display:block}
-.aipop b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
-.aipop small{display:block;margin-top:8px;color:var(--mute);font-size:12px}
-.upd{font-style:normal}
-</style>
-<style>
-.timeline{padding:12px 0 60px}
-.year{font-family:Georgia,serif;font-size:26px;margin:28px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
-.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
-.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;color:var(--mute)}
-.tag{font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
-.t-news{color:var(--c-news)}.t-trial{color:var(--c-trial)}.t-pub{color:var(--c-pub)}.t-fund{color:var(--c-fund)}
-.item h3{font-family:Georgia,serif;font-size:19px;line-height:1.3;margin:8px 0 6px}
-.item p{margin:0 0 8px}
-.src{font-size:14px}
-.empty{color:var(--mute);padding:30px 0;text-align:center}
-</style>
-<div class="timeline" id="tl" aria-live="polite"></div>
-</div><aside class="rail" id="rail" aria-label="Dashboard panels"></aside></div></div>
-</div>
+ <section class="ticker" id="ticker" aria-label="Latest headlines">
+  <div class="wrap"><div class="tkbar">
+   <button type="button" class="tkbtn upper" id="tkToggle" aria-pressed="false">Pause headlines</button>
+   <div class="tkview"><div class="tkmove">
+    <ul class="tklist" id="tk1"></ul>
+    <ul class="tklist" id="tk2" aria-hidden="true"></ul>
+   </div></div>
+  </div></div>
+ </section>
 
-<style>
-.people{padding:12px 0 60px}
-.people .intro{color:var(--mute);margin:20px 0 0;font-size:15px}
-.grp{font-family:Georgia,serif;font-size:22px;margin:28px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.person{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
-.person h3{font-family:Georgia,serif;font-size:19px;margin:0 0 2px}
-.person .role{font-size:13px;color:var(--accent);font-weight:600;margin:0 0 8px}
-.person p{margin:0 0 10px;font-size:15px}
-.facts{margin:0 0 12px;padding-left:18px;font-size:14px;color:var(--ink)}
-.facts li{margin:0 0 5px}
-.links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
-</style>
-<style>
-.res{padding:12px 0 60px}
-.res .intro{color:var(--mute);margin:20px 0 0;font-size:15px}
-.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.rcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column}
-.rcard h3{font-family:Georgia,serif;font-size:19px;margin:0 0 6px}
-.rcard p{margin:0 0 12px;font-size:15px;flex:1}
-.btn{display:inline-block;align-self:flex-start;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:8px}
-.btn:hover{filter:brightness(1.1)}
-.btn.alt{background:none;color:var(--accent);border:1px solid var(--accent)}
-</style>
-<div id="p-resources" role="tabpanel" aria-labelledby="t-resources" hidden><div class="wrap res">
-<p class="intro">Starting points for people who want to research Usher syndrome, take part in studies, give to research, or learn the basics. Links go to the organizations' own sites. This page is not medical advice; a clinician or genetic counselor can speak to your situation.</p>
-<h2 class="grp">Research and take part</h2>
-<div class="rgrid">
-<div class="rcard"><h3>Find clinical trials</h3><p>Search ClinicalTrials.gov, the US registry of studies, for Usher syndrome trials and natural-history studies. Check each listing's status and eligibility.</p><a class="btn" href="https://clinicaltrials.gov/search?cond=Usher%20syndrome" target="_blank" rel="noopener">Search trials</a></div>
-<div class="rcard"><h3>Search the scientific papers</h3><p>PubMed lists published Usher syndrome studies, newest first, with free abstracts.</p><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/?term=%22Usher+syndrome%22%5BTitle%2FAbstract%5D&amp;sort=date" target="_blank" rel="noopener">Search PubMed</a></div>
-<div class="rcard"><h3>Join the Usher syndrome registry</h3><p>The Usher Syndrome Coalition runs a confidential registry, the USH Trust, so researchers and trial teams can reach people with Usher syndrome. NIDCD describes it as the largest international contact database for the condition.</p><a class="btn" href="https://www.usher-registry.org/" target="_blank" rel="noopener">Visit the registry</a></div>
-<div class="rcard"><h3>My Retina Tracker registry</h3><p>The Foundation Fighting Blindness runs a patient-initiated registry for inherited retinal diseases, where people record their history and genetic results and can say they are open to research studies.</p><a class="btn" href="https://www.myretinatracker.org" target="_blank" rel="noopener">Visit My Retina Tracker</a></div>
-<div class="rcard"><h3>Clinician genetics guide</h3><p>GeneReviews, from the US National Library of Medicine, is a detailed expert overview of Usher syndrome type I, including how diagnosis and genetic testing work.</p><a class="btn alt" href="https://www.ncbi.nlm.nih.gov/books/NBK1265/" target="_blank" rel="noopener">Read GeneReviews</a></div>
-</div>
-<h2 class="grp">Donate</h2>
-<p class="note" style="margin:0 0 10px">Check any charity's financial reports and how it uses gifts before you give.</p>
-<div class="rgrid">
-<div class="rcard"><h3>Usher Syndrome Society</h3><p>A registered 501(c)(3) nonprofit that describes itself as the only research charity raising funds to find treatments for all types of Usher syndrome. Its page covers giving online, by check, by donor-advised fund and by stock.</p><a class="btn" href="https://www.ushersyndromesociety.org/?p=4786" target="_blank" rel="noopener">Ways to give</a></div>
-<div class="rcard"><h3>Foundation Fighting Blindness</h3><p>Funds research into Usher syndrome and other inherited retinal diseases. Gifts made on its Usher syndrome page are unrestricted, so they support all of the Foundation's research, not Usher syndrome alone.</p><a class="btn" href="https://give.fightingblindness.org/campaign/825528/donate" target="_blank" rel="noopener">Donate</a></div>
-<div class="rcard"><h3>Usher Syndrome Coalition</h3><p>A nonprofit that says its mission is to raise awareness of Usher syndrome and speed up research. It also runs the registry listed above.</p><a class="btn alt" href="https://www.usher-syndrome.org/" target="_blank" rel="noopener">Visit the Coalition</a></div>
-</div>
-<h2 class="grp">Learn more</h2>
-<div class="rgrid">
-<div class="rcard"><h3>NIDCD: Usher syndrome</h3><p>A plain-language fact sheet from the US National Institute on Deafness and Other Communication Disorders on types, symptoms, diagnosis and genetic testing.</p><a class="btn alt" href="https://www.nidcd.nih.gov/health/usher-syndrome" target="_blank" rel="noopener">Read the fact sheet</a></div>
-<div class="rcard"><h3>MedlinePlus Genetics</h3><p>An overview of the condition, how common it is, and how it is inherited, with links to genetic testing information.</p><a class="btn alt" href="https://medlineplus.gov/genetics/condition/usher-syndrome" target="_blank" rel="noopener">Read the overview</a></div>
-</div>
-</div></div>
+ <div class="hero"><div class="wrap">
+  <h1>The USH Report</h1>
+  <p class="sub">Usher Syndrome News, Research and Trials. One live feed of studies, trials and news, plus where to learn more, take part and give.</p>
+ </div></div>
+</header>
 
-<div id="p-people" role="tabpanel" aria-labelledby="t-people" hidden><div class="wrap people">
-<p class="intro">Scientists, clinicians, company leaders and advocates who show up repeatedly in Usher syndrome research news. This is a selection drawn from public sources, not a complete directory. Roles and affiliations are as reported at the time of each source; links go to institutional pages, company sites or articles.</p>
-<div class="row" style="margin-top:14px"><input id="pq" type="search" placeholder="Search people (e.g. Harvard, gene therapy, advocate)" aria-label="Search people"><span class="note" id="pcount"></span></div>
-<div id="ppl"></div>
-</div></div>
+<nav class="mainnav" aria-label="Main"><div class="wrap"><ul>
+ <li><a href="#home" id="n-home">Home</a></li>
+ <li><a href="#feed" id="n-feed">Live feed</a></li>
+ <li><a href="#resources" id="n-resources">Resources</a></li>
+ <li><a href="#donate" id="n-donate">Donate</a></li>
+ <li><a href="#people" id="n-people">Notable people</a></li>
+</ul></div></nav>
 
-<style>
-footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--mute)}
-</style>
-<footer><div class="wrap">The feed checks PubMed and ClinicalTrials.gov every day at 12 am and 12 pm Eastern; news, funding and people entries are added by hand. Summaries marked AI are machine-written from the source text and can contain errors. Items are paraphrased from the linked sources; open the source for full details. Dates shown as month or year only are approximate where the source gave no exact day. Usher syndrome research moves quickly, so check the linked organizations (Foundation Fighting Blindness, Usher Syndrome Coalition, Usher Syndrome Society) for the latest.</div></footer>
+<main id="main" tabindex="-1">
 
-<style id="skin">
-h1,h2,h3,h4,.year,.grp,.stat b,.summary h2,.item h3,.person h3,.rcard h3{font-family:var(--sans)!important}
-.mono,.tag,.meta,.src,.tab,.chip,.sortbtn,.kpi,.topbar,.ticker,.panel h4,.year,.grp,.rel,.newtag,.aibtn,.stat span,footer,.note,.person .role,.btn{font-family:var(--mono)}
-.topbar{border-bottom:1px solid var(--line);background:#070a0a;font-size:12px;letter-spacing:.06em}
-.topin{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:9px;padding-bottom:9px}
-.live{display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:700}
-.live .dim,.sys{color:var(--mute);font-weight:400}
-.sys{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}
-.pulse{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
-.ticker{overflow:hidden;border-bottom:1px solid var(--line);background:var(--card);font-size:12px;color:var(--mute);white-space:nowrap}
-.tkin{display:inline-block;padding:7px 0;animation:tk 120s linear infinite}
-.ticker:hover .tkin{animation-play-state:paused}
-.tkin span{margin-right:48px}.tkin b{font-weight:700;margin-right:6px}
-@keyframes tk{to{transform:translateX(-50%)}}
-.hero{border-bottom:0;padding:30px 0 20px}
-h1{font-size:clamp(28px,5vw,40px);letter-spacing:-.02em;font-weight:700;margin:0 0 8px}
-.sub{color:var(--mute);max-width:70ch}
-.tabs{background:var(--bg);position:sticky;top:0;z-index:20}
-.tab{font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:13px 16px}
-.tab[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent);background:linear-gradient(to top,var(--accent-soft),transparent)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:20px 0 6px}
-.kpi{display:block;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;color:var(--ink);cursor:pointer;font-size:11px;letter-spacing:.08em;color:var(--mute)}
-.kpi b{display:block;font-size:26px;line-height:1.2;color:var(--ink);letter-spacing:0;font-weight:600}
-.kpi.static{cursor:default}
-button.kpi:hover{border-color:var(--accent)}
-.kpi[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
-.kpi[aria-pressed=true] b{color:var(--accent)}
-.kpi:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.dash{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
-.rail{position:sticky;top:60px;display:flex;flex-direction:column;gap:12px;padding-top:14px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px}
-.panel h4{margin:0 0 12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:8px}
-.panel h4::before{content:"";width:7px;height:7px;background:var(--accent)}
-.pnote{margin:10px 0 0;font-size:12px;color:var(--mute);line-height:1.4}
-.bar{position:relative;display:flex;justify-content:space-between;align-items:center;font:12px var(--mono);margin:0 0 6px;padding:4px 8px;border-radius:3px;overflow:hidden}
-.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent-soft);border-right:2px solid var(--accent);z-index:0}
-.bar span,.bar b{position:relative;z-index:1;font-weight:400}
-.spark{display:flex;align-items:flex-end;gap:3px;height:70px}
-.spark span{flex:1;background:var(--accent);opacity:.75;border-radius:2px 2px 0 0;min-height:3px}
-.spark span:hover{opacity:1}
-.sparklab{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--mute);margin-top:6px}
-.srcs{list-style:none;margin:0;padding:0;font:12px var(--mono)}
-.srcs li{display:flex;align-items:center;gap:8px;padding:5px 0}
-.srcs em{margin-left:auto;font-style:normal;color:var(--mute)}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--mute);flex:none}.dot.ok{background:var(--accent)}
-.tools{top:46px;padding:12px 0 10px;margin-top:6px}
-input[type=search]{border-radius:6px;font-family:var(--mono);font-size:14px}
-.chip,.sortbtn{border-radius:6px;font-size:12px;letter-spacing:.04em;padding:6px 11px}
-.chip[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
-.year{font-size:13px;letter-spacing:.14em;color:var(--mute);border:0;display:flex;align-items:center;gap:12px;margin:26px 0 6px;padding:0}
-.year::after{content:"";flex:1;height:1px;background:var(--line)}
-.item{border-radius:6px;border-left:3px solid var(--line);padding:14px 16px;margin:10px 0;background:var(--card)}
-.item:hover{background:var(--card2)}
-.it-news{border-left-color:var(--c-news)}.it-trial{border-left-color:var(--c-trial)}.it-pub{border-left-color:var(--c-pub)}.it-fund{border-left-color:var(--c-fund)}
-.tag{border-radius:3px;border-width:1px;font-size:10px;padding:2px 7px}
-.meta{font-size:12px}
-.rel{color:var(--mute)}
-.newtag{background:var(--accent);color:#04120a;font-weight:700;font-size:10px;letter-spacing:.08em;padding:2px 6px;border-radius:3px}
-.item h3{font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.005em}
-.item p{color:var(--mute);font-size:15px}
-.src{font-size:12px;color:var(--mute)}
-.aibtn{border-radius:4px;font-size:11px;letter-spacing:.06em;border-color:rgba(74,222,128,.35)}
-.aipop{border-radius:6px;font-family:var(--sans)}
-.aipop b,.aipop small{font-family:var(--mono)}
-.summary,.person,.rcard,.stat{border-radius:6px}
-#p-summary .wrap>.summary{max-width:860px}
-.summary{border-left-color:var(--accent)}
-.stat b{font-family:var(--mono)!important;font-weight:600}
-.grp{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);border:0;display:flex;align-items:center;gap:12px;padding:0}
-.grp::after{content:"";flex:1;height:1px;background:var(--line)}
-.rcard h3,.person h3{font-weight:600}
-.btn{border-radius:4px;letter-spacing:.04em;font-size:13px}
-.empty{font-family:var(--mono)}
-footer{font-size:11px;line-height:1.7}
-@media (max-width:1000px){.dash{grid-template-columns:minmax(0,1fr)}.rail{display:none}}
-@media (max-width:600px){.hide-sm,.live .dim{display:none}.sys{font-size:11px;gap:10px}.sys{gap:12px}.kpis{grid-template-columns:repeat(3,1fr)}.kpi b{font-size:22px}}
-</style>
+<section class="view" id="v-home" aria-labelledby="h-home" hidden><div class="wrap">
+ <h2 id="h-home" tabindex="-1">Where things stand</h2>
+ <div class="card summary">
+  <p>Usher syndrome is an inherited condition that combines hearing loss with a progressive eye disease, retinitis pigmentosa, and in some types balance problems. The National Eye Institute says there is still no cure, and care today means hearing devices such as cochlear implants, low-vision aids and rehabilitation. Research has nonetheless picked up speed, especially for vision. AAVantgarde Bio's dual-AAV gene therapy AAVB-081 for type 1B (MYO7A) has dosed 15 people in a phase 1/2 trial, with some participants holding visual gains for up to two years, though the study is small and open-label. Sepul Bio's RNA therapy ultevursen for USH2A-related disease finished enrolling its phase 2b LUNA trial in July 2026. Nacuity's oral antioxidant NPI-001 dosed its first patient in a phase 3 trial in October 2026 after a phase 1/2 study in 49 people. Earlier-stage work continues for type 1F (PCDH15 gene therapy in mice), type 1C (a new $249,719 grant to Odylia) and type 3 (the oral drug BF844, which has completed a phase I safety trial). Nothing here is approved, and most results are early, so these should be read as promising signals rather than proven treatments.</p>
+  <p class="note">Summary written from the sources listed below. This is not medical advice; talk to a clinician or genetic counselor about options and trial eligibility.</p>
+ </div>
+ <h3 class="sect">Explore the site</h3>
+ <ul class="navcards">
+  <li><a class="navcard" href="#feed"><span class="nt">Live feed</span><span class="nd">The newest papers, clinical trials and news in one searchable list, each with a short AI summary.</span><span class="go" aria-hidden="true">Open the live feed &rarr;</span></a></li>
+  <li><a class="navcard" href="#resources"><span class="nt">Resources</span><span class="nd">Find trials and registries, read trusted fact sheets, and see ways to give.</span><span class="go" aria-hidden="true">Open resources &rarr;</span></a></li>
+  <li><a class="navcard" href="#donate"><span class="nt">Donate</span><span class="nd">Organizations that fund Usher syndrome research, and what to check before you give.</span><span class="go" aria-hidden="true">Open donate &rarr;</span></a></li>
+  <li><a class="navcard" href="#people"><span class="nt">Notable people</span><span class="nd">Advocates, researchers and clinicians in the Usher syndrome community.</span><span class="go" aria-hidden="true">Meet the people &rarr;</span></a></li>
+ </ul>
+ <h3 class="sect">At a glance</h3>
+ <ul class="stats" id="stats"></ul>
+</div></section>
+
+<section class="view" id="v-feed" aria-labelledby="h-feed" hidden><div class="wrap">
+ <h2 id="h-feed" tabindex="-1">Live feed</h2>
+ <p class="lede">The newest studies, trials and news. Choose a headline's source link to read more, or "AI summary" for a short plain-language version. Papers and trials update every day at 12 am and 12 pm Eastern.</p>
+ <div class="kpis" id="kpis" role="group" aria-label="Filter the feed by type"></div>
+ <div class="dash">
+  <div class="tools"><div class="rowf">
+   <div class="fld"><label class="lbl" for="q">Search the feed</label><input id="q" type="search" placeholder="For example: USH2A, gene therapy, Phase 3" autocomplete="off"></div>
+   <button class="sortbtn" id="sort" type="button">Sort: newest first</button>
+  </div><p class="note countline" id="count" role="status"></p></div>
+  <aside class="rail" aria-label="Feed statistics"><details class="railbox" id="railbox" open><summary>Feed statistics</summary><div class="railin" id="rail"></div></details></aside>
+  <div class="timeline" id="tl"></div>
+ </div>
+</div></section>
+
+<section class="view" id="v-resources" aria-labelledby="h-resources" hidden><div class="wrap">
+ <h2 id="h-resources" tabindex="-1">Resources</h2>
+ <p class="lede">Starting points to research Usher syndrome, take part in studies, learn the basics, or give to research. Links go to each organization's own site. This is not medical advice; a clinician or genetic counselor can speak to your situation.</p>
+ <h3 class="grp">Research and take part</h3>
+ <div class="rgrid" id="res-research"></div>
+ <h3 class="grp">Learn more</h3>
+ <div class="rgrid" id="res-learn"></div>
+ <h3 class="grp">Donate</h3>
+ <p class="note" style="margin:0 0 .75rem">Check any charity's financial reports and how it uses gifts before you give. <a href="#donate">More on the Donate page</a>.</p>
+ <div class="rgrid" id="res-donate"></div>
+</div></section>
+
+<section class="view" id="v-donate" aria-labelledby="h-donate" hidden><div class="wrap">
+ <h2 id="h-donate" tabindex="-1">Donate</h2>
+ <p class="lede">These organizations fund or support Usher syndrome research and awareness. The USH Report is not affiliated with any of them and does not receive donations.</p>
+ <h3 class="grp">Organizations</h3>
+ <div class="rgrid" id="don-cards"></div>
+ <h3 class="grp">Before you give</h3>
+ <div class="card tips"><ul>
+  <li><strong>Restricted or general gift.</strong> Ask whether your gift goes only to Usher syndrome research or to a wider fund. For example, the Foundation Fighting Blindness says gifts on its Usher syndrome page are unrestricted and support all of its research.</li>
+  <li><strong>Read the reports.</strong> The Usher Syndrome Society publishes a <a href="https://www.ushersyndromesociety.org/financials/" target="_blank" rel="noopener noreferrer">financials page<span class="sr-only"> (opens in a new tab)</span></a>. Look for similar reports from any charity you consider.</li>
+  <li><strong>Check who is asking.</strong> Individual crowdfunding pages are run by the people who create them, not necessarily by the charity they name. A donation page on the charity's own site goes straight to the charity.</li>
+  <li><strong>Other ways to help.</strong> Joining a registry or a study, or sharing accurate information, also supports research. See <a href="#resources">Resources</a>.</li>
+ </ul></div>
+</div></section>
+
+<section class="view" id="v-people" aria-labelledby="h-people" hidden><div class="wrap">
+ <h2 id="h-people" tabindex="-1">Notable people</h2>
+ <p class="lede">Advocates first, then the scientists, clinicians and company leaders who show up repeatedly in Usher syndrome research news. This is a selection drawn from public sources, not a complete directory. Roles are as reported when each item was written.</p>
+ <div class="rowf"><div class="fld"><label class="lbl" for="pq">Search people</label><input id="pq" type="search" placeholder="For example: Harvard, gene therapy, advocate" autocomplete="off"></div></div>
+ <p class="note countline" id="pcount" role="status"></p>
+ <div id="ppl"></div>
+</div></section>
+
+</main>
+
+<footer class="site-footer"><div class="wrap">
+ <p class="fsmall">The feed checks PubMed and ClinicalTrials.gov every day at about 12 am and 12 pm Eastern. News, funding and people entries are added by hand. Items are paraphrased from the linked sources, so open the source for full details. Dates shown as month or year only are approximate. Summaries marked AI are machine-written from the source text and can contain errors. This site gives general information, not medical advice.</p>
+ <details id="statement">
+  <summary>Accessibility statement</summary>
+  <div class="card statement" id="statement-body">
+    <h3>Accessibility statement</h3>
+    <p>Last updated: December 13, 2026.</p>
+    <p>The USH Report is a news and research feed about Usher syndrome. Many people with Usher syndrome have both hearing and vision loss, and many read with screen readers, braille displays, magnification or high-contrast settings, so this site is built with them first in mind. We want everyone to be able to find and read what is here.</p>
+
+    <h3>Our target</h3>
+    <p>We aim to meet the <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">Web Content Accessibility Guidelines (WCAG) 2.2<span class="sr-only"> (opens in a new tab)</span></a> at level AA. We believe the site is close to that goal, but we have not had an independent audit and we do not claim full conformance. Please read "How we tested" and "Known limitations" below to see what that means in practice.</p>
+
+    <h3>What we did</h3>
+    <h4>Structure and navigation</h4>
+    <ul>
+     <li>Every page area is marked up as a landmark: header, main navigation, main content and footer. A "Skip to main content" link is the first item you reach with the Tab key.</li>
+     <li>Headings follow a logical order: one main heading for the site, one heading for each section (Home, Live feed, Resources, Donate, Notable people), then smaller headings inside.</li>
+     <li>The main navigation is a list of ordinary links. The current section is marked as the current page. Each section has its own page title, and when you move to a section the focus goes to its heading so a screen reader starts reading there.</li>
+     <li>Links in the headline strip and the Home page go straight to the section or item they name, and the item you land on is highlighted.</li>
+     <li>Links that open another website in a new tab say so in their accessible name.</li>
+    </ul>
+    <h4>Keyboard and touch</h4>
+    <ul>
+     <li>Everything can be used with a keyboard alone. Nothing needs a mouse, hover or a gesture. We do not use custom keyboard shortcuts that could clash with your assistive technology.</li>
+     <li>The keyboard focus outline is thick and high in contrast, and it is not hidden behind the sticky bars.</li>
+     <li>On touch screens, buttons and links are at least 44 by 44 pixels where we could, with a 40 pixel minimum for text links inside paragraphs.</li>
+     <li>AI summaries open with a button, not only on hover. Press Escape to close one.</li>
+    </ul>
+    <h4>Seeing the page your way</h4>
+    <ul>
+     <li>"Display options" at the top of every page lets you change the text size (up to 200%), the color theme (dark, light, high contrast, or match your device), the font (a wide, easy-read font), line and letter spacing, and stop all moving text. Your choices are saved only in your own browser.</li>
+     <li>If your device asks for high contrast, dark or light mode, or reduced motion, the site follows it.</li>
+     <li>Text uses relative sizes, so your browser's text size and zoom settings work. The page reflows to a single column down to a 320 pixel width (equal to 400% zoom on a standard desktop screen) with no sideways scrolling.</li>
+     <li>All three color themes were checked by calculation: normal text meets a 4.5 to 1 contrast ratio, and borders, focus outlines and other interface parts meet 3 to 1. Information is never shown by color alone; item types are written out in words.</li>
+     <li>The site works in Windows forced-colors mode.</li>
+    </ul>
+    <h4>Moving content and timing</h4>
+    <ul>
+     <li>The scrolling headline strip pauses when you hover over it or tab into it, has a visible "Pause headlines" button, and is still when you choose "Stop moving headlines" or your device is set to reduce motion. When it is still, the headlines are a plain list of links.</li>
+     <li>The page does not refresh by itself, nothing has a time limit, and nothing flashes. The countdown to the next update and the clock are decoration and are hidden from screen readers; the update times (about 12:05 am and 12:05 pm Eastern) are written out in text.</li>
+    </ul>
+    <h4>Charts and forms</h4>
+    <ul>
+     <li>The activity chart has an equivalent data table for screen readers. The trial status bars show their numbers as text.</li>
+     <li>The search boxes have visible labels. When the number of shown items changes, a status message says so.</li>
+    </ul>
+
+    <h3>How we tested</h3>
+    <ul>
+     <li>Automated checks with the axe-core testing engine on every section, in all three color themes, at desktop and phone widths.</li>
+     <li>Keyboard-only walk-throughs in a Chromium-based browser, including the headline links, the filters, the AI summary buttons and the display options.</li>
+     <li>Checks at 320, 390, 768 and wide desktop widths for sideways scrolling, and at larger text sizes.</li>
+     <li>Contrast ratios worked out by calculation for every text and interface color pair in each theme.</li>
+    </ul>
+    <p><strong>What we have not done:</strong> we have not tested with real screen readers (such as JAWS, NVDA, VoiceOver or TalkBack), with refreshable braille displays, with voice control, or with deaf-blind users. Automated tools find only part of the problems that people meet. If something does not work with your setup, please tell us.</p>
+
+    <h3>Known limitations</h3>
+    <ul>
+     <li>The site is in English only.</li>
+     <li>The linked sources (journals, PubMed, ClinicalTrials.gov, company and charity sites, news sites) belong to other organizations. We do not control their accessibility. Some papers are PDFs or are behind a paywall, and some may not work well with a screen reader.</li>
+     <li>The paper and trial entries come from PubMed and ClinicalTrials.gov by computer, so their titles can contain symbols, gene names and medical terms that screen readers pronounce poorly. Titles are shown as published.</li>
+     <li>AI summaries are written by a computer and can contain mistakes. They are labeled as AI summaries and every item links to its source.</li>
+     <li>The scrolling headline strip, while it moves, is a visual extra. The same headlines are in the Live feed and can be read there.</li>
+     <li>Wording on the site tries to be plain, but Usher syndrome research uses many technical terms that we cannot always avoid.</li>
+    </ul>
+
+    <h3>Tell us about a problem</h3>
+    <p>If you find a barrier, or you need information from this site in another form, please report it on the project's <a href="https://github.com/pathdesignco/the-ush-report/issues" target="_blank" rel="noopener noreferrer">GitHub issues page<span class="sr-only"> (opens in a new tab)</span></a>. A free GitHub account is needed to post there, and we know that is a barrier of its own. We do not have another contact route yet. Please say which page you were on, what you were trying to do, and which browser and assistive technology you use. We will review each report and fix what we can.</p>
+  </div>
+ </details>
+</div></footer>
+
+<div class="sr-only" id="announce" role="status" aria-live="polite"></div>
+
 <script>
-var TYPES={news:"News",trial:"Clinical trial",pub:"Publication",fund:"Funding / regulatory"};
+var TYPES_UNUSED=0;
 var D=[
 ["2016-04-26", "d", "pub", "Small molecule BF844 mitigates hearing loss in a type 3 mouse model", "Nature Chemical Biology study from Case Western Reserve University reported the first small-molecule targeted therapy for progressive hearing loss in a mouse model of Usher syndrome type 3 (CLRN1 N48K). BF844 later became the basis for human trials.", "Case Western Reserve University", "https://case.edu/news/first-small-molecule-targeted-therapy-mitigate-hearing-loss-usher-syndrome-type-3", "In mice with a form of Usher type 3, a small-molecule drug called BF844 reduced hearing loss. It was the first such targeted drug result and later led to human trials."],
 ["2021-10-08", "d", "news", "Workshop summary on Usher 1B challenges", "Foundation Fighting Blindness summarized a workshop on USH1B, the form behind roughly 40 percent of Usher cases, with profound hearing loss at birth plus progressive vision loss and balance problems.", "Foundation Fighting Blindness", "https://www.fightingblindness.org/news/ush1b-workshop-summary-584", "A foundation workshop summary on Usher 1B, which accounts for roughly 40 percent of Usher cases. It is marked by profound deafness at birth, then progressive vision loss and balance problems."],
@@ -280,90 +508,6 @@ var D=[
 ["2026-10-28", "d", "trial", "First patient dosed in phase 3 SLO-RP Preserve (NPI-001)", "Phase 3 trial of oral NPI-001 in adults with retinitis pigmentosa associated with Usher syndrome. The article notes limits, including a restriction to people with relatively preserved central retinal structure.", "Ophthalmology Times", "https://www.ophthalmologytimes.com/view/first-patient-dosed-in-phase-3-npi-001-trial-for-usher-syndrome-rp", "The first patient was dosed in the Phase 3 trial of oral NPI-001 for Usher syndrome retinitis pigmentosa. The report notes limits, including that it is for people whose central retina is relatively preserved."],
 ["2026-11", "m", "trial", "AAVB-081 gains persist up to 2 years in LUCE-1", "At FLORetina-ICOOR 2026, investigators reported some participants kept visual acuity gains up to two years (data through Nov 3, 2026). A separate AAO scorecard noted 15 treated participants with no serious adverse events or dose-limiting toxicities.", "Retinal Physician", "https://retinalphysician.com/news/2026/visual-acuity-gains-persist-in-usher-syndrome-trial/", "Some people given AAVB-081 kept visual acuity gains for up to two years, and a separate report listed no serious adverse events among 15 treated participants. It is still an early-stage trial."]
 ];
-var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-var items=D.map(function(r){var p=r[0].split("-");return{key:r[0]+(r[0].length<8?"-15":""),y:+p[0],m:p[1]?+p[1]:0,d:p[2]?+p[2]:0,type:r[2],title:r[3],body:r[4],src:r[5],url:r[6],prec:r[1],sum:r[7]||""}});
-function fmt(i){var t=i.d?MON[i.m-1]+" "+i.d+", "+i.y:(i.m?MON[i.m-1]+" "+i.y+" (approx.)":""+i.y);return i.upd?"Updated "+t:t}
-function normUrl(u){return String(u||"").replace(/^https?:\/\/(www\.)?/,"").replace(/\/+$/,"").toLowerCase()}
-function feedItem(f,type){
- var raw=type==="pub"?(f.sortdate||""):(f.updated||"");var p=raw.split("-");
- if(!p[0])return null;
- return{key:raw+(p.length<3?"-15":""),y:+p[0],m:p[1]?+p[1]:0,d:p[2]?+p[2]:0,type:type,title:f.title,
-  body:type==="pub"?[f.authors,f.journal].filter(Boolean).join(" \u00b7 "):[f.status,f.phase,f.sponsor].filter(Boolean).join(" \u00b7 "),
-  src:type==="pub"?"PubMed":"ClinicalTrials.gov "+f.id,url:f.url,prec:"d",sum:f.summary||"",upd:type==="trial"}}
-function mergeFeed(d){
- var seen={};items.forEach(function(i){seen[normUrl(i.url)]=1});
- (d.pubs||[]).forEach(function(f){var i=feedItem(f,"pub");if(i&&!seen[normUrl(i.url)]){items.push(i);seen[normUrl(i.url)]=1}});
- (d.trials||[]).forEach(function(f){var i=feedItem(f,"trial");if(i&&!seen[normUrl(i.url)]){items.push(i);seen[normUrl(i.url)]=1}});
-}
-var st={q:"",type:"all",desc:true};
-var chips=document.getElementById("chips");
-function mkChip(k,l){var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=l;b.setAttribute("aria-pressed",k===st.type);b.onclick=function(){st.type=k;[].forEach.call(chips.children,function(c){c.setAttribute("aria-pressed",c===b)});render()};chips.appendChild(b)}
-mkChip("all","All");Object.keys(TYPES).forEach(function(k){mkChip(k,TYPES[k])});
-document.getElementById("q").oninput=function(e){st.q=e.target.value.toLowerCase();render()};
-var sb=document.getElementById("sort");sb.onclick=function(){st.desc=!st.desc;sb.textContent=st.desc?"Newest first":"Oldest first";render()};
-function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
-function age(i){return(Date.now()-new Date(i.y,(i.m||1)-1,i.d||15).getTime())/864e5}
-function relTag(i){if(!i.d)return"";var a=age(i);if(a<0||a>60)return"";var n=Math.floor(a);
- return'<span class="rel">'+(n<1?"today":n+"d ago")+'</span>'+(a<=7?'<span class="newtag">NEW</span>':"")}
-function syncKpis(){[].forEach.call(document.querySelectorAll(".kpi[data-k]"),function(t){t.setAttribute("aria-pressed",t.dataset.k===st.type)})}
-function aiBtn(i){if(!i.sum)return"";
- return'<span class="ai"><button class="aibtn" type="button" aria-expanded="false" aria-label="AI summary of: '+esc(i.title).replace(/"/g,"&quot;")+'">\u2726 AI SUMMARY</button><span class="aipop" role="region"><b>AI summary</b>'+esc(i.sum)+'<small>AI-generated from the source text and may contain errors. Check the source before relying on it.</small></span></span>'}
-function render(){
- syncKpis();
- var list=items.filter(function(i){return(st.type==="all"||i.type===st.type)&&(!st.q||(i.title+" "+i.body+" "+i.src+" "+i.sum).toLowerCase().indexOf(st.q)>-1)});
- list.sort(function(a,b){return st.desc?(a.key<b.key?1:-1):(a.key<b.key?-1:1)});
- var out="",cy=null;
- list.forEach(function(i){if(i.y!==cy){cy=i.y;out+='<h2 class="year">'+cy+'</h2>'}
-  out+='<article class="item it-'+i.type+'"><div class="meta"><span class="tag t-'+i.type+'">'+TYPES[i.type]+'</span><time>'+fmt(i)+'</time>'+relTag(i)+aiBtn(i)+'</div><h3>'+esc(i.title)+'</h3><p>'+esc(i.body)+'</p><div class="src">Source: <a href="'+i.url+'" target="_blank" rel="noopener">'+esc(i.src)+'</a></div></article>'});
- document.getElementById("tl").innerHTML=out||'<div class="empty">No items match your search.</div>';
- document.getElementById("count").textContent=list.length+" of "+items.length+" items shown";
-}
-function stats(){var c={},recent=0;items.forEach(function(i){c[i.type]=(c[i.type]||0)+1;if(i.d&&age(i)<=30&&age(i)>=0)recent++});
- var h="",k="";Object.keys(TYPES).forEach(function(t){h+='<div class="stat"><b>'+(c[t]||0)+'</b><span>'+TYPES[t]+'</span></div>'});
- document.getElementById("stats").innerHTML=h;
- k+='<button class="kpi" type="button" data-k="all"><span>ALL ITEMS</span><b>'+items.length+'</b></button>';
- Object.keys(TYPES).forEach(function(t){k+='<button class="kpi k-'+t+'" type="button" data-k="'+t+'"><span>'+TYPES[t].toUpperCase()+'</span><b>'+(c[t]||0)+'</b></button>'});
- k+='<div class="kpi static"><span>LAST 30 DAYS</span><b>'+recent+'</b></div>';
- document.getElementById("kpis").innerHTML=k;
- [].forEach.call(document.querySelectorAll(".kpi[data-k]"),function(b){b.onclick=function(){var i=b.dataset.k==="all"?0:1+Object.keys(TYPES).indexOf(b.dataset.k);chips.children[i].click()}});
- syncKpis();renderRail();renderTicker()}
-function renderRail(){var el=document.getElementById("rail"),d=window.FEED,h="";
- if(d&&d.trials&&d.trials.length){var c={};d.trials.forEach(function(t){var k=t.status||"Unknown";c[k]=(c[k]||0)+1});
-  var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a]}),mx=c[ks[0]];
-  h+='<section class="panel"><h4>Trial status</h4>'+ks.map(function(k){return'<div class="bar"><span>'+esc(k)+'</span><i style="width:'+Math.max(6,c[k]/mx*100)+'%"></i><b>'+c[k]+'</b></div>'}).join("")+'<p class="pnote">Most recently updated Usher-related studies on ClinicalTrials.gov.</p></section>'}
- var now=new Date(),mm=[];for(var k=11;k>=0;k--){var dt=new Date(now.getFullYear(),now.getMonth()-k,1);mm.push({y:dt.getFullYear(),m:dt.getMonth()+1,n:0})}
- items.forEach(function(i){if(!i.m)return;mm.forEach(function(x){if(x.y===i.y&&x.m===i.m)x.n++})});
- var mx2=Math.max.apply(null,mm.map(function(x){return x.n}).concat([1]));
- h+='<section class="panel"><h4>Activity, 12 months</h4><div class="spark" role="img" aria-label="Items per month over the last 12 months">'+mm.map(function(x){return'<span title="'+MON[x.m-1]+" "+x.y+": "+x.n+' items" style="height:'+Math.max(4,x.n/mx2*100)+'%"></span>'}).join("")+'</div><div class="sparklab"><span>'+MON[mm[0].m-1]+" "+mm[0].y+'</span><span>'+MON[mm[11].m-1]+" "+mm[11].y+'</span></div></section>';
- h+='<section class="panel"><h4>Sources</h4><ul class="srcs"><li><i class="dot ok"></i>PubMed<em>12 am, 12 pm ET</em></li><li><i class="dot ok"></i>ClinicalTrials.gov<em>12 am, 12 pm ET</em></li><li><i class="dot"></i>News, funding, people<em>curated</em></li></ul></section>';
- el.innerHTML=h}
-function renderTicker(){var l=items.slice().sort(function(a,b){return a.key<b.key?1:-1}).slice(0,10);
- var h=l.map(function(i){return'<span><b class="t-'+i.type+'">'+TYPES[i.type].toUpperCase()+'</b> '+esc(i.title)+'</span>'}).join("");
- document.getElementById("tk").innerHTML='<div class="tkin">'+h+h+'</div>'}
-function nextET(){var t=new Date();t.setMinutes(5,0,0);if(t<new Date())t=new Date(t.getTime()+36e5);
- for(var k=0;k<30;k++){var h=+new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",hour12:false}).format(t)%24;if(h===0||h===12)return t;t=new Date(t.getTime()+36e5)}return null}
-function tick(){var n=new Date(),p=function(x){return(x<10?"0":"")+x};
- document.getElementById("clock").textContent=p(n.getUTCHours())+":"+p(n.getUTCMinutes())+":"+p(n.getUTCSeconds())+" UTC";
- var nx=nextET();if(nx){var m=Math.max(0,Math.round((nx-n)/6e4));document.getElementById("next").textContent="NEXT SYNC IN "+Math.floor(m/60)+"H "+p(m%60)+"M"}}
-tick();setInterval(tick,1000);
-stats();render();
-(function(){var tl=document.getElementById("tl");
- function setOpen(w,on){w.classList.toggle("open",on);w.querySelector(".aibtn").setAttribute("aria-expanded",on)}
- function closeAll(except){[].forEach.call(tl.querySelectorAll(".ai.open"),function(w){if(w!==except)setOpen(w,false)})}
- tl.addEventListener("mouseover",function(e){var w=e.target.closest&&e.target.closest(".ai");if(w&&!w.dataset.pin){closeAll(w);setOpen(w,true)}});
- tl.addEventListener("mouseout",function(e){var w=e.target.closest&&e.target.closest(".ai");if(w&&!w.dataset.pin&&!w.contains(e.relatedTarget))setOpen(w,false)});
- tl.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".aibtn");if(!b)return;var w=b.parentNode;
-  if(w.dataset.pin){delete w.dataset.pin;setOpen(w,false)}else{closeAll(w);w.dataset.pin=1;setOpen(w,true)}});
- tl.addEventListener("focusin",function(e){var w=e.target.closest&&e.target.closest(".ai");if(w)closeAll(w)});
- document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest(".ai")){[].forEach.call(tl.querySelectorAll(".ai"),function(w){delete w.dataset.pin;setOpen(w,false)})}});
- document.addEventListener("keydown",function(e){if(e.key==="Escape"){[].forEach.call(tl.querySelectorAll(".ai"),function(w){delete w.dataset.pin;setOpen(w,false)})}});
-})();
-function etTime(iso){try{return new Date(iso).toLocaleString("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})+" ET"}catch(e){return iso}}
-fetch("feed.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
- window.FEED=d;mergeFeed(d);stats();render();
- var t=d.checked||d.updated;
- if(t)document.getElementById("sync").textContent="LAST SYNC "+etTime(t).toUpperCase();
-}).catch(function(){document.getElementById("sync").textContent="SYNC OFFLINE";document.getElementById("rail").insertAdjacentHTML("afterbegin",'<section class="panel"><h4>Feed</h4><p class="pnote">Latest papers and trials could not be loaded. Showing curated items only.</p></section>')});
 var PEOPLE=[
 ["Researchers and scientists",[
 ["David P. Corey, PhD","Bertarelli Professor of Translational Medical Science, Harvard Medical School","Leads the Harvard lab that has developed several gene therapy candidates for Usher 1F, the form that causes deafness from birth and progressive blindness.",[
@@ -520,37 +664,238 @@ var PEOPLE=[
 [["FFB Beacon story","https://www.fightingblindness.org/resources/biologist-and-father-dedicated-to-daughter-s-cure-186"]]]
 ]]
 ];
-function renderPeople(){
- var q=(document.getElementById("pq")||{}).value||"";q=q.toLowerCase();
- var h="",n=0;
- PEOPLE.forEach(function(g){
-  var cards="";
-  g[1].forEach(function(p){
-   var hay=(p[0]+" "+p[1]+" "+p[2]+" "+p[3].join(" ")).toLowerCase();
-   if(q&&hay.indexOf(q)<0)return;n++;
-   cards+='<article class="person"><h3>'+esc(p[0])+'</h3><p class="role">'+esc(p[1])+'</p><p>'+esc(p[2])+'</p><ul class="facts">'+p[3].map(function(f){return '<li>'+esc(f)+'</li>'}).join("")+'</ul><div class="links">'+p[4].map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a>'}).join("")+'</div></article>'});
-  if(cards)h+='<h2 class="grp">'+esc(g[0])+'</h2><div class="grid">'+cards+'</div>'});
- document.getElementById("ppl").innerHTML=h||'<div class="empty">No one matches that search.</div>';
- document.getElementById("pcount").textContent=n+" people"}
-renderPeople();
-document.getElementById("pq").oninput=renderPeople;
 
-var TABS=["feed","resources","summary","people"];
-function showTab(t,push){
- if(t==="timeline"||t==="latest")t="feed";
- if(TABS.indexOf(t)<0)t="feed";
- TABS.forEach(function(k){
-  var on=k===t;
-  document.getElementById("p-"+k).hidden=!on;
-  var b=document.getElementById("t-"+k);b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
- if(push){try{history.replaceState(null,"","#"+t)}catch(e){location.hash=t}}
- window.scrollTo(0,0)}
-[].forEach.call(document.querySelectorAll(".tab"),function(b){
- b.onclick=function(){showTab(b.dataset.tab,true)};
- b.onkeydown=function(e){var i=TABS.indexOf(b.dataset.tab);
-  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=TABS[(i+(e.key==="ArrowRight"?1:TABS.length-1))%TABS.length];showTab(n,true);document.getElementById("t-"+n).focus()}}});
-window.addEventListener("hashchange",function(){showTab(location.hash.slice(1),false)});
-showTab(location.hash.slice(1),false);
+</script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var SITE="The USH Report: Usher Syndrome News, Research and Trials";
+var VIEWS=["home","feed","resources","donate","people"];
+var TITLES={home:"Home",feed:"Live feed",resources:"Resources",donate:"Donate",people:"Notable people"};
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var ESCMAP={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return ESCMAP[c]})}
+function ext(u,t,cls){return'<a'+(cls?' class="'+cls+'"':"")+' href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+'<span class="sr-only"> (opens in a new tab)</span></a>'}
+function hid(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)}
+function announce(t){var a=$("announce");a.textContent="";setTimeout(function(){a.textContent=t},60)}
+
+/* ---------------- Data ---------------- */
+var seenIds={};
+var items=D.map(function(r){
+ var p=r[0].split("-"),id="c"+hid(r[3]);while(seenIds[id])id+="x";seenIds[id]=1;
+ return{id:id,key:r[0]+(r[0].length<8?"-15":""),raw:r[0],y:+p[0],m:p[1]?+p[1]:0,d:p[2]?+p[2]:0,type:r[2],title:r[3],body:r[4],src:r[5],url:r[6],sum:r[7]||""}});
+function fmt(i){var t=i.d?MON[i.m-1]+" "+i.d+", "+i.y:(i.m?MON[i.m-1]+" "+i.y+" (approximate)":""+i.y);return i.upd?"Updated "+t:t}
+function normUrl(u){return String(u||"").replace(/^https?:\/\/(www\.)?/,"").replace(/\/+$/,"").toLowerCase()}
+function feedItem(f,type){
+ var raw=type==="pub"?(f.sortdate||""):(f.updated||"");var p=raw.split("-");if(!p[0])return null;
+ return{id:(type==="pub"?"p":"t")+f.id,key:raw+(p.length<3?"-15":""),raw:raw,y:+p[0],m:p[1]?+p[1]:0,d:p[2]?+p[2]:0,type:type,title:f.title,
+  body:type==="pub"?[f.authors,f.journal].filter(Boolean).join(" · "):[f.status,f.phase,f.sponsor].filter(Boolean).join(" · "),
+  src:type==="pub"?"PubMed":"ClinicalTrials.gov "+f.id,url:f.url,sum:f.summary||"",upd:type==="trial"}}
+function mergeFeed(d){
+ var seen={};items.forEach(function(i){seen[normUrl(i.url)]=1});
+ (d.pubs||[]).concat([]).forEach(function(f){var i=feedItem(f,"pub");if(i&&!seen[normUrl(i.url)]){items.push(i);seen[normUrl(i.url)]=1}});
+ (d.trials||[]).forEach(function(f){var i=feedItem(f,"trial");if(i&&!seen[normUrl(i.url)]){items.push(i);seen[normUrl(i.url)]=1}});
+}
+function findItem(id){for(var k=0;k<items.length;k++)if(items[k].id===id)return items[k];return null}
+
+/* Resources: one data set feeds both the Resources and Donate views */
+var RES={
+ research:[
+  ["Find clinical trials","Search ClinicalTrials.gov, the US registry of studies, for Usher syndrome trials and natural-history studies. Check each listing's status and eligibility.","https://clinicaltrials.gov/search?cond=Usher%20syndrome","Search trials on ClinicalTrials.gov",0],
+  ["Search the scientific papers","PubMed lists published Usher syndrome studies, newest first, with free abstracts.","https://pubmed.ncbi.nlm.nih.gov/?term=%22Usher+syndrome%22%5BTitle%2FAbstract%5D&sort=date","Search Usher syndrome papers on PubMed",0],
+  ["Join the Usher syndrome registry","The Usher Syndrome Coalition runs a confidential registry, the USH Trust, so researchers and trial teams can reach people with Usher syndrome. NIDCD describes it as the largest international contact database for the condition.","https://www.usher-registry.org/","Visit the USH Trust registry",0],
+  ["My Retina Tracker registry","The Foundation Fighting Blindness runs a patient-initiated registry for inherited retinal diseases, where people record their history and genetic results and can say they are open to research studies.","https://www.myretinatracker.org","Visit My Retina Tracker",0],
+  ["Clinician genetics guide","GeneReviews, from the US National Library of Medicine, is a detailed expert overview of Usher syndrome type I, including how diagnosis and genetic testing work.","https://www.ncbi.nlm.nih.gov/books/NBK1265/","Read the GeneReviews overview",1]],
+ learn:[
+  ["NIDCD: Usher syndrome","A plain-language fact sheet from the US National Institute on Deafness and Other Communication Disorders on types, symptoms, diagnosis and genetic testing.","https://www.nidcd.nih.gov/health/usher-syndrome","Read the NIDCD fact sheet",1],
+  ["MedlinePlus Genetics","An overview of the condition, how common it is, and how it is inherited, with links to genetic testing information.","https://medlineplus.gov/genetics/condition/usher-syndrome","Read the MedlinePlus overview",1]],
+ donate:[
+  ["Usher Syndrome Society","A registered 501(c)(3) nonprofit that describes itself as the only research charity raising funds to find treatments for all types of Usher syndrome. Its page covers giving online, by check, by donor-advised fund and by stock.","https://www.ushersyndromesociety.org/?p=4786","Ways to give to the Usher Syndrome Society",0],
+  ["Foundation Fighting Blindness","Funds research into Usher syndrome and other inherited retinal diseases. Gifts made on its Usher syndrome page are unrestricted, so they support all of the Foundation's research, not Usher syndrome alone.","https://give.fightingblindness.org/campaign/825528/donate","Give to the Foundation Fighting Blindness",0],
+  ["Usher Syndrome Coalition","A nonprofit that says its mission is to raise awareness of Usher syndrome and speed up research. It also runs the registry listed on the Resources page.","https://www.usher-syndrome.org/","Visit the Usher Syndrome Coalition",1]]};
+function cards(list){return list.map(function(c){return'<div class="rcard"><h4>'+esc(c[0])+'</h4><p>'+esc(c[1])+'</p>'+ext(c[2],c[3],"btn"+(c[4]?" alt":""))+'</div>'}).join("")}
+$("res-research").innerHTML=cards(RES.research);
+$("res-learn").innerHTML=cards(RES.learn);
+$("res-donate").innerHTML=cards(RES.donate);
+$("don-cards").innerHTML=cards(RES.donate);
+
+/* ---------------- Feed ---------------- */
+var TYPES={news:"News",trial:"Clinical trial",pub:"Publication",fund:"Funding or regulatory"};
+var st={q:"",type:"all",desc:true};
+var feedLoaded=false,pending=null,cntTimer=null;
+function age(i){return(Date.now()-new Date(i.y,(i.m||1)-1,i.d||15).getTime())/864e5}
+function relTag(i){if(!i.d)return"";var a=age(i);if(a<0||a>60)return"";var n=Math.floor(a);
+ return'<span class="rel">'+(n<1?"today":n+" days ago")+'</span>'+(a<=7?'<span class="newtag">New</span>':"")}
+function aiBlock(i){if(!i.sum)return"";
+ return'<div class="ai"><button class="aibtn" type="button" aria-expanded="false" aria-controls="ai-'+i.id+'" aria-label="AI summary of: '+esc(i.title)+'">✦ AI summary</button><div class="aipop" id="ai-'+i.id+'"><b>AI summary</b>'+esc(i.sum)+'<small>AI-generated from the source text and may contain errors. Check the source before relying on it.</small></div></div>'}
+function dt(i){return i.d?i.raw:(i.m?i.raw.slice(0,7):""+i.y)}
+function visible(){
+ var list=items.filter(function(i){return(st.type==="all"||i.type===st.type)&&(!st.q||(i.title+" "+i.body+" "+i.src+" "+i.sum).toLowerCase().indexOf(st.q)>-1)});
+ list.sort(function(a,b){return st.desc?(a.key<b.key?1:-1):(a.key<b.key?-1:1)});return list}
+function syncKpis(){[].forEach.call(document.querySelectorAll("#kpis button[data-k]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-k")===st.type)})}
+function setCount(n,now){
+ var t=n+" of "+items.length+" items shown, "+(st.desc?"newest first":"oldest first")+(st.type!=="all"?", type: "+TYPES[st.type]:"")+(st.q?', matching "'+st.q+'"':"")+".";
+ clearTimeout(cntTimer);
+ if(now)$("count").textContent=t;else cntTimer=setTimeout(function(){$("count").textContent=t},700)}
+function render(){
+ syncKpis();var list=visible(),out="",cy=null;
+ list.forEach(function(i){
+  if(i.y!==cy){cy=i.y;out+='<h3 class="year">'+cy+'</h3>'}
+  out+='<article class="item it-'+i.type+'" id="i-'+i.id+'" tabindex="-1" aria-labelledby="h-'+i.id+'"><div class="meta"><span class="tag t-'+i.type+'">'+TYPES[i.type]+'</span><time datetime="'+dt(i)+'">'+esc(fmt(i))+'</time>'+relTag(i)+'</div><h4 id="h-'+i.id+'">'+esc(i.title)+'</h4><p>'+esc(i.body)+'</p><div class="itemfoot"><div class="src">Source: '+ext(i.url,i.src)+'</div>'+aiBlock(i)+'</div></article>'});
+ $("tl").innerHTML=out||'<p class="empty">No items match your search. Clear the search box or choose another type.</p>';
+ setCount(list.length,false);
+}
+function stats(){
+ var c={},recent=0;items.forEach(function(i){c[i.type]=(c[i.type]||0)+1;if(i.d&&age(i)<=30&&age(i)>=0)recent++});
+ var h="",k="";
+ Object.keys(TYPES).forEach(function(t){h+='<li class="stat"><b>'+(c[t]||0)+'</b><span>'+TYPES[t]+'</span></li>'});
+ $("stats").innerHTML=h;
+ k+='<button class="kpi" type="button" data-k="all" aria-pressed="false"><span class="kl">All items</span><span class="kn">'+items.length+'</span></button>';
+ Object.keys(TYPES).forEach(function(t){k+='<button class="kpi" type="button" data-k="'+t+'" aria-pressed="false"><span class="kl">'+TYPES[t]+'</span><span class="kn">'+(c[t]||0)+'</span></button>'});
+ k+='<div class="kpi"><span class="kl">Last 30 days</span><span class="kn">'+recent+'</span></div>';
+ $("kpis").innerHTML=k;syncKpis();renderRail();renderTicker()}
+$("kpis").addEventListener("click",function(e){var b=e.target.closest("button[data-k]");if(!b)return;
+ var k=b.getAttribute("data-k");st.type=(st.type===k&&k!=="all")?"all":k;render();setCount(visible().length,true)});
+$("q").addEventListener("input",function(e){st.q=e.target.value.toLowerCase().trim();render()});
+$("sort").addEventListener("click",function(){st.desc=!st.desc;this.textContent="Sort: "+(st.desc?"newest first":"oldest first");render();setCount(visible().length,true)});
+
+function renderRail(){
+ var d=window.FEED,h="";
+ if(d&&d.trials&&d.trials.length){var c={};d.trials.forEach(function(t){var k=t.status||"Unknown";c[k]=(c[k]||0)+1});
+  var ks=Object.keys(c).sort(function(a,b){return c[b]-c[a]}),mx=c[ks[0]];
+  h+='<section class="panel" aria-labelledby="rl1"><h3 id="rl1">Trial status</h3>'+ks.map(function(k){return'<div class="bar"><span>'+esc(k)+'</span><i style="width:'+Math.max(6,c[k]/mx*100)+'%"></i><b>'+c[k]+'</b></div>'}).join("")+'<p class="pnote">Most recently updated Usher-related studies on ClinicalTrials.gov.</p></section>'}
+ var now=new Date(),mm=[];for(var k=11;k>=0;k--){var x=new Date(now.getFullYear(),now.getMonth()-k,1);mm.push({y:x.getFullYear(),m:x.getMonth()+1,n:0})}
+ items.forEach(function(i){if(!i.m)return;mm.forEach(function(x){if(x.y===i.y&&x.m===i.m)x.n++})});
+ var mx2=Math.max.apply(null,mm.map(function(x){return x.n}).concat([1]));
+ h+='<section class="panel" aria-labelledby="rl2"><h3 id="rl2">Activity, last 12 months</h3><div class="spark" aria-hidden="true">'+mm.map(function(x){return'<span style="height:'+Math.max(4,x.n/mx2*100)+'%"></span>'}).join("")+'</div><div class="sparklab" aria-hidden="true"><span>'+MON[mm[0].m-1]+" "+mm[0].y+'</span><span>'+MON[mm[11].m-1]+" "+mm[11].y+'</span></div><table class="sr-only"><caption>Items added per month, last 12 months</caption><thead><tr><th scope="col">Month</th><th scope="col">Items</th></tr></thead><tbody>'+mm.map(function(x){return'<tr><th scope="row">'+MON[x.m-1]+" "+x.y+'</th><td>'+x.n+'</td></tr>'}).join("")+'</tbody></table></section>';
+ h+='<section class="panel" aria-labelledby="rl3"><h3 id="rl3">Sources</h3><ul class="srcs"><li><span class="dot ok" aria-hidden="true"></span>PubMed<em>12 am and 12 pm ET</em></li><li><span class="dot ok" aria-hidden="true"></span>ClinicalTrials.gov<em>12 am and 12 pm ET</em></li><li><span class="dot" aria-hidden="true"></span>News, funding, people<em>added by hand</em></li></ul></section>';
+ $("rail").innerHTML=h}
+
+/* Ticker: a real list of links; the second copy is hidden from everything but the eyes */
+function renderTicker(){
+ var l=items.slice().sort(function(a,b){return a.key<b.key?1:-1}).slice(0,10);
+ var h=l.map(function(i){return'<li><a href="#feed/'+i.id+'"><span class="tt t-'+i.type+'">'+TYPES[i.type]+':</span> <span>'+esc(i.title)+'</span></a></li>'}).join("");
+ $("tk1").innerHTML=h;$("tk2").innerHTML=h;
+ [].forEach.call($("tk2").querySelectorAll("a"),function(a){a.tabIndex=-1});
+ try{$("tk2").inert=true}catch(e){}
+}
+$("tkToggle").removeAttribute("aria-pressed");
+$("tkToggle").addEventListener("click",function(){var p=$("ticker").classList.toggle("paused");this.textContent=p?"Play headlines":"Pause headlines"});
+$("ticker").addEventListener("click",function(e){
+ var a=e.target.closest("a[href^='#feed/']");if(!a)return;
+ var h=a.getAttribute("href");
+ if(location.hash===h){e.preventDefault();route(true)}});
+
+/* AI summary disclosure: hover (mouse only), click, keyboard, Escape */
+(function(){var tl=$("tl"),hoverOK=matchMedia("(hover:hover) and (pointer:fine)");
+ function setOpen(w,on){w.classList.toggle("open",on);w.querySelector(".aibtn").setAttribute("aria-expanded",on?"true":"false")}
+ function closeAll(except){[].forEach.call(tl.querySelectorAll(".ai.open"),function(w){if(w!==except){delete w.dataset.pin;setOpen(w,false)}})}
+ tl.addEventListener("mouseover",function(e){if(!hoverOK.matches)return;var w=e.target.closest(".ai");if(w&&!w.dataset.pin){closeAll(w);setOpen(w,true)}});
+ tl.addEventListener("mouseout",function(e){if(!hoverOK.matches)return;var w=e.target.closest(".ai");if(w&&!w.dataset.pin&&!w.contains(e.relatedTarget))setOpen(w,false)});
+ tl.addEventListener("click",function(e){var b=e.target.closest(".aibtn");if(!b)return;var w=b.parentNode;
+  if(w.dataset.pin||(w.classList.contains("open")&&!hoverOK.matches)){delete w.dataset.pin;setOpen(w,false)}else{closeAll(w);w.dataset.pin="1";setOpen(w,true)}});
+ document.addEventListener("click",function(e){if(!e.target.closest(".ai"))closeAll(null)});
+ document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;
+  var open=tl.querySelector(".ai.open");if(!open)return;var inside=open.contains(document.activeElement);closeAll(null);if(inside)open.querySelector(".aibtn").focus()});
+})();
+
+/* ---------------- People ---------------- */
+(function(){/* Advocates first, Rebecca Alexander first among them */
+ PEOPLE.sort(function(a,b){return(/^Advocates/.test(b[0])?1:0)-(/^Advocates/.test(a[0])?1:0)});
+ var g=PEOPLE[0][1];g.sort(function(a,b){return(/^Rebecca Alexander/.test(b[0])?1:0)-(/^Rebecca Alexander/.test(a[0])?1:0)});
+})();
+function renderPeople(){
+ var q=($("pq").value||"").toLowerCase().trim(),h="",n=0;
+ PEOPLE.forEach(function(g){var c="";
+  g[1].forEach(function(p){var hay=(p[0]+" "+p[1]+" "+p[2]+" "+p[3].join(" ")).toLowerCase();if(q&&hay.indexOf(q)<0)return;n++;
+   c+='<article class="person"><h4>'+esc(p[0])+'</h4><p class="role">'+esc(p[1])+'</p><p>'+esc(p[2])+'</p><ul class="facts">'+p[3].map(function(f){return'<li>'+esc(f)+'</li>'}).join("")+'</ul><div class="links">'+p[4].map(function(l){return ext(l[1],l[0])}).join("")+'</div></article>'});
+  if(c)h+='<h3 class="grp">'+esc(g[0])+'</h3><div class="grid">'+c+'</div>'});
+ $("ppl").innerHTML=h||'<p class="empty">No one matches that search.</p>';
+ $("pcount").textContent=n+(n===1?" person shown":" people shown")}
+$("pq").addEventListener("input",renderPeople);
+
+/* ---------------- Clock and countdown (visual only, hidden from screen readers) ---------------- */
+function nextET(){var t=new Date();t.setMinutes(5,0,0);if(t<new Date())t=new Date(t.getTime()+36e5);
+ var f=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"numeric",hour12:false});
+ for(var k=0;k<30;k++){var h=+f.format(t)%24;if(h===0||h===12)return t;t=new Date(t.getTime()+36e5)}return null}
+function p2(x){return(x<10?"0":"")+x}
+function tick(){var n=new Date();
+ $("clock").textContent=p2(n.getUTCHours())+":"+p2(n.getUTCMinutes())+":"+p2(n.getUTCSeconds())+" UTC";
+ var nx=nextET();if(nx){var s=Math.max(0,Math.floor((nx-n)/1000));$("next").textContent="Next sync in "+Math.floor(s/3600)+"h "+p2(Math.floor(s%3600/60))+"m "+p2(s%60)+"s"}}
+function etTime(iso){try{return new Date(iso).toLocaleString("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})+" ET"}catch(e){return iso}}
+
+/* ---------------- Display options ---------------- */
+var P=USH.load();
+function syncOpts(){
+ [].forEach.call(document.querySelectorAll("input[name=size]"),function(r){r.checked=r.value===String(P.size||100)});
+ [].forEach.call(document.querySelectorAll("input[name=theme]"),function(r){r.checked=r.value===(P.theme||"auto")});
+ $("optEasy").checked=!!P.easy;$("optSpaced").checked=!!P.spaced;$("optStill").checked=!!P.still}
+function changed(){USH.save(P);USH.apply(P);setTimeout(layout,60)}
+[].forEach.call(document.querySelectorAll("input[name=size]"),function(r){r.addEventListener("change",function(){P.size=+r.value;changed()})});
+[].forEach.call(document.querySelectorAll("input[name=theme]"),function(r){r.addEventListener("change",function(){P.theme=r.value;changed()})});
+$("optEasy").addEventListener("change",function(){P.easy=this.checked;changed()});
+$("optSpaced").addEventListener("change",function(){P.spaced=this.checked;changed()});
+$("optStill").addEventListener("change",function(){P.still=this.checked;changed()});
+$("optReset").addEventListener("click",function(){P={};changed();syncOpts();announce("Display options reset to defaults.")});
+function toggleOpts(on){$("optPanel").hidden=!on;$("optBtn").setAttribute("aria-expanded",on?"true":"false");if(on){var h=$("optTitle");h.tabIndex=-1;h.focus()}else $("optBtn").focus();setTimeout(layout,30)}
+$("optBtn").addEventListener("click",function(){toggleOpts($("optPanel").hidden)});
+$("optClose").addEventListener("click",function(){toggleOpts(false)});
+$("optPanel").addEventListener("keydown",function(e){if(e.key==="Escape")toggleOpts(false)});
+try{matchMedia("(prefers-color-scheme: light)").addEventListener("change",function(){USH.apply(P)});matchMedia("(prefers-contrast: more)").addEventListener("change",function(){USH.apply(P)})}catch(e){}
+
+/* ---------------- Layout: sticky bars only when there is room ---------------- */
+function layout(){
+ var h=document.documentElement,nav=document.querySelector(".mainnav"),ok=innerWidth>=700&&innerHeight>=560;
+ if(ok){var nh=nav.offsetHeight,tools=document.querySelector("#v-feed .tools"),th=(!$("v-feed").hidden&&tools)?tools.offsetHeight:0;
+  if(nh+th>innerHeight*.4)ok=false;else{h.style.setProperty("--navh",nh+"px");h.style.setProperty("--toolsh",th+"px")}}
+ h.classList.toggle("sticky",ok)}
+addEventListener("resize",layout);
+
+/* ---------------- Router ---------------- */
+var current=null;
+function parse(){var p=location.hash.replace(/^#\/?/,"").split("/"),v=p[0];
+ if(v==="summary"||v==="")v="home";if(v==="timeline"||v==="latest")v="feed";return{raw:p[0],view:v,id:p[1]||""}}
+function showView(v,user,focusHeading){
+ VIEWS.forEach(function(k){$("v-"+k).hidden=k!==v;var a=$("n-"+k);if(k===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ document.title=TITLES[v]+" | "+SITE;
+ var changedView=v!==current;current=v;layout();
+ if(user&&changedView){
+  var top=document.querySelector(".mainnav").getBoundingClientRect().top+scrollY;scrollTo(0,top);
+  if(focusHeading){var h=$("h-"+v);h.focus({preventScroll:true})}}}
+function openStatement(user){
+ var d=$("statement");d.open=true;var s=d.querySelector("summary");
+ s.scrollIntoView({block:"start"});s.focus({preventScroll:true})}
+function goItem(id){
+ var el=$("i-"+id);
+ if(!el&&findItem(id)){st.type="all";st.q="";$("q").value="";render();setCount(visible().length,true);el=$("i-"+id)}
+ if(!el){if(!feedLoaded&&/^[pt]/.test(id)){pending=id;return}announce("That item is no longer in the feed.");return}
+ el.focus({preventScroll:true});el.scrollIntoView({block:"start"});
+ el.classList.add("flash");setTimeout(function(){el.classList.remove("flash")},3500)}
+function route(user){
+ var r=parse();
+ if(r.raw==="accessibility"){if(!current)showView("home",false);openStatement(user);return}
+ var v=VIEWS.indexOf(r.view)<0?"home":r.view;
+ showView(v,user,!r.id);
+ if(v==="feed"&&r.id)goItem(r.id)}
+addEventListener("hashchange",function(){route(true)});
+$("statBtn").addEventListener("click",function(){if(location.hash==="#accessibility")route(true);else location.hash="accessibility"});
+$("skip").addEventListener("click",function(e){e.preventDefault();var m=$("main");m.focus({preventScroll:true});m.scrollIntoView()});
+
+/* ---------------- Boot ---------------- */
+$("railbox").open=innerWidth>1000;
+stats();render();renderPeople();tick();setInterval(tick,1000);
+route(false);
+fetch("feed.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+ window.FEED=d;feedLoaded=true;mergeFeed(d);stats();render();
+ var t=d.checked||d.updated;if(t)$("sync").textContent="Last sync: "+etTime(t);
+ if(pending){var p=pending;pending=null;goItem(p)}
+}).catch(function(){feedLoaded=true;$("sync").textContent="Last sync: unavailable";
+ $("rail").insertAdjacentHTML("afterbegin",'<section class="panel"><h3>Feed</h3><p class="pnote">The latest papers and trials could not be loaded. Showing hand-picked items only.</p></section>');
+ if(pending){pending=null;announce("That item could not be loaded.")}});
+syncOpts();
+})();
+
 </script>
 </body>
 </html>
