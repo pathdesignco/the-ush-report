@@ -2,8 +2,9 @@
 """Refresh feed.json with Usher syndrome papers (PubMed) and trials
 (ClinicalTrials.gov). Standard library only.
 
-- Papers are kept as a growing archive (newest first, capped).
-- Trials are the most recently updated studies.
+- Papers: every PubMed result for Usher syndrome is kept (newest first). Only ids not
+  seen before are downloaded each run; ids rejected by the relevance filter are remembered.
+- Trials: every ClinicalTrials.gov study for Usher syndrome.
 - Each item may carry a short plain-language "summary". Existing summaries are
   never overwritten. If the ANTHROPIC_API_KEY environment variable is set, new
   items get an AI-written summary; otherwise they simply have none and the
@@ -17,7 +18,7 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "feed.json")
 UA = {"User-Agent": "the-ush-report-feed/1.1 (github.com/pathdesignco/the-ush-report)"}
-N_FETCH_PUBS, N_TRIALS, PUB_CAP = 40, 30, 200
+N_TRIALS, PUB_CAP = 500, 20000
 MAX_NEW_SUMMARIES = 25
 MODEL = os.environ.get("SUMMARY_MODEL", "claude-haiku-5-5")
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
@@ -44,10 +45,12 @@ def fetch_abstracts(ids):
     """PMID -> abstract text (may be empty)."""
     if not ids:
         return {}
-    q = urllib.parse.urlencode({"db": "pubmed", "id": ",".join(ids), "retmode": "xml", "tool": "the-ush-report"})
-    root = ET.fromstring(http(EUTILS + "efetch.fcgi?" + q))
     out = {}
-    for art in root.findall(".//PubmedArticle"):
+    for k in range(0, len(ids), 100):
+      q = urllib.parse.urlencode({"db": "pubmed", "id": ",".join(ids[k:k + 100]), "retmode": "xml", "tool": "the-ush-report"})
+      root = ET.fromstring(http(EUTILS + "efetch.fcgi?" + q))
+      time.sleep(0.4)
+      for art in root.findall(".//PubmedArticle"):
         pid = art.findtext(".//MedlineCitation/PMID")
         parts = []
         for t in art.findall(".//Abstract/AbstractText"):
@@ -71,30 +74,38 @@ def relevant(title, abstract):
     return abstract.lower().count("usher") >= 2
 
 
-def pubs():
+def all_pub_ids():
     q = urllib.parse.urlencode({
         "db": "pubmed", "term": '"Usher syndrome"[Title/Abstract]',
-        "retmax": N_FETCH_PUBS, "sort": "pub_date", "retmode": "json", "tool": "the-ush-report"})
+        "retmax": 10000, "sort": "pub_date", "retmode": "json", "tool": "the-ush-report"})
     ids = get_json(EUTILS + "esearch.fcgi?" + q)["esearchresult"]["idlist"]
     if not ids:
         raise RuntimeError("PubMed returned no ids")
-    q = urllib.parse.urlencode({"db": "pubmed", "id": ",".join(ids), "retmode": "json", "tool": "the-ush-report"})
-    res = get_json(EUTILS + "esummary.fcgi?" + q)["result"]
+    return ids
+
+
+def pubs(ids):
+    """Summaries for the given PMIDs, fetched in batches."""
     out = []
-    for pid in ids:
-        r = res.get(pid)
-        if not r:
-            continue
-        au = [a.get("name", "") for a in r.get("authors", []) if a.get("name")]
-        out.append({
-            "id": pid,
-            "title": (r.get("title") or "").rstrip(".").strip(),
-            "journal": r.get("fulljournalname") or r.get("source") or "",
-            "date": r.get("pubdate") or "",
-            "sortdate": r.get("sortpubdate", "")[:10].replace("/", "-"),
-            "authors": ", ".join(au[:3]) + (" et al." if len(au) > 3 else ""),
-            "url": "https://pubmed.ncbi.nlm.nih.gov/%s/" % pid,
-        })
+    for k in range(0, len(ids), 150):
+        batch = ids[k:k + 150]
+        q = urllib.parse.urlencode({"db": "pubmed", "id": ",".join(batch), "retmode": "json", "tool": "the-ush-report"})
+        res = get_json(EUTILS + "esummary.fcgi?" + q)["result"]
+        time.sleep(0.4)
+        for pid in batch:
+            r = res.get(pid)
+            if not r:
+                continue
+            au = [a.get("name", "") for a in r.get("authors", []) if a.get("name")]
+            out.append({
+                "id": pid,
+                "title": (r.get("title") or "").rstrip(".").strip(),
+                "journal": r.get("fulljournalname") or r.get("source") or "",
+                "date": r.get("pubdate") or "",
+                "sortdate": r.get("sortpubdate", "")[:10].replace("/", "-"),
+                "authors": ", ".join(au[:3]) + (" et al." if len(au) > 3 else ""),
+                "url": "https://pubmed.ncbi.nlm.nih.gov/%s/" % pid,
+            })
     return out
 
 
@@ -157,20 +168,26 @@ def main():
     src_text = {}
     new_pubs, new_trials, ok = old_pubs, old_trials, 0
 
+    skipped = set(old.get("skipped", []))
+    new_skipped = skipped
     try:
-        fresh = pubs()
+        ids = all_pub_ids()
+        known = {p["id"] for p in old_pubs}
+        todo = [i for i in ids if i not in known and i not in skipped]
+        print("PubMed ids=%d new=%d" % (len(ids), len(todo)))
+        fresh = pubs(todo)
         abstracts = {}
         try:
             abstracts = fetch_abstracts([p["id"] for p in fresh])
         except Exception as e:
             print("WARNING: abstracts failed: %s" % e, file=sys.stderr)
-        known = {p["id"] for p in old_pubs}
-        # Only filter papers we have not seen; if abstracts failed, keep everything.
-        fresh = [p for p in fresh if p["id"] in known or not abstracts
-                 or relevant(p["title"], abstracts.get(p["id"], ""))]
-        src_text.update({k: v for k, v in abstracts.items() if k not in cache})
+        keep = [p for p in fresh if not abstracts or relevant(p["title"], abstracts.get(p["id"], ""))]
+        kept = {p["id"] for p in keep}
+        if abstracts:
+            new_skipped = skipped | {p["id"] for p in fresh if p["id"] not in kept}
+        src_text.update({k: v for k, v in abstracts.items() if k in kept and k not in cache})
         merged = {p["id"]: p for p in old_pubs}
-        for p in fresh:
+        for p in keep:
             merged[p["id"]] = dict(merged.get(p["id"], {}), **p)
         new_pubs = sorted(merged.values(), key=lambda p: (p.get("sortdate", ""), p["id"]), reverse=True)[:PUB_CAP]
         ok += 1
@@ -206,8 +223,8 @@ def main():
             except Exception as e:
                 print("WARNING: summary failed for %s: %s" % (item["id"], e), file=sys.stderr)
 
-    new = {"pubs": new_pubs, "trials": new_trials}
-    if new != {"pubs": old_pubs, "trials": old_trials}:
+    new = {"pubs": new_pubs, "trials": new_trials, "skipped": sorted(new_skipped)}
+    if new != {"pubs": old_pubs, "trials": old_trials, "skipped": old.get("skipped", [])}:
         new["updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     else:
         new["updated"] = old.get("updated") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
