@@ -257,7 +257,8 @@
    "date": "2026 Jul 1",
    "sortdate": "2026-07-01",
    "authors": "Lee Y, Gao Y, Nguyen VP et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42390169/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42390169/",
+   "summary": "Researchers made rabbits that lack the CLRN1 gene, which causes Usher syndrome type 3A, and followed them for up to 3 years. The rabbits slowly lost retinal tissue, much as people do. The gene is active only in a small group of support cells called Müller glia, and its loss appeared to harm the light-sensing cells indirectly. This is animal research."
   },
   {
    "id": "42271300",
@@ -266,7 +267,8 @@
    "date": "2026 Jun 10",
    "sortdate": "2026-06-10",
    "authors": "Kim J, Choi J, Kim K et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42271300/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42271300/",
+   "summary": "This case report describes a 63-year-old man with genetically confirmed Usher syndrome type 2 who developed an abnormal eye-vessel condition called polypoidal choroidal vasculopathy. After five injections of the drug faricimab, his vision improved from 20/80 to 20/30 and the fluid under his retina cleared. The authors say it is the first reported case of this combination, so it is a single patient and not proof of a treatment."
   },
   {
    "id": "20301442",
@@ -284,7 +286,8 @@
    "date": "2026 Jun",
    "sortdate": "2026-06-08",
    "authors": "Cepeda Terrasa EA, Ramirez A, Izquierdo N",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42422607/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42422607/",
+   "summary": "A case report of a 63-year-old woman with Usher syndrome type 2D, which is caused by changes in the WHRN gene. Eye tests showed advanced retinitis pigmentosa, and genetic testing found a change in WHRN that the authors say had not been reported before in affected people. It adds to the limited literature on this rare type."
   },
   {
    "id": "42236700",
@@ -293,7 +296,8 @@
    "date": "2026 Jun 3",
    "sortdate": "2026-06-03",
    "authors": "Li S, Park J, Phan TM et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42236700/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42236700/",
+   "summary": "Researchers found a previously unknown form (isoform) of MYO7A, a gene linked to Usher syndrome type 1B, in the hearing cells of the inner ear. Using mouse models, they showed that the two forms are present in different amounts along the length of the cochlea and that losing the new form leads to outer hair cell loss and gradual hearing loss. The work is basic laboratory research on how hearing works."
   },
   {
    "id": "41852313",
@@ -302,7 +306,8 @@
    "date": "2026 Jun",
    "sortdate": "2026-06-01",
    "authors": "Shi T, Huang Y, Su X et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/41852313/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41852313/",
+   "summary": "MYO7A causes Usher syndrome type 1B and some other forms of hearing loss, and many of its gene changes near splice sites are hard to interpret. The team tested twelve such changes found in a large Chinese group of people with hearing loss, and eight could be reclassified as disease-causing. This can help give some families a firmer genetic diagnosis."
   },
   {
    "id": "41745631",
@@ -311,7 +316,8 @@
    "date": "2026 Jun 1",
    "sortdate": "2026-06-01",
    "authors": "Shimura T, Lobo GP, da Costa Monsanto R",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/41745631/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41745631/",
+   "summary": "A report on the inner-ear tissue of a 23-year-old woman who had both Usher syndrome and cystic fibrosis and had long taken the antibiotic tobramycin. The authors found that much of the cochlea was surprisingly well preserved, with damage mainly in part of the organ of Corti and some loss of balance cells. It describes one rare case."
   },
   {
    "id": "41709431",
@@ -320,7 +326,8 @@
    "date": "2026 Jun",
    "sortdate": "2026-06-01",
    "authors": "de Guimaraes TAC, Espinosa M, Carlos Romo-Aguas J et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/41709431/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41709431/",
+   "summary": "This study compared eye findings in people with Usher syndrome type 1D (CDH23 gene) grouped by the kind of gene changes they carry. People with two severe changes tended to have earlier onset, but none of the differences measured were statistically significant. The authors note a trend toward a milder picture when at least one change is less severe."
   },
   {
    "id": "40892044",
@@ -329,7 +336,8 @@
    "date": "2026 Jun",
    "sortdate": "2026-06-01",
    "authors": "El Khair K, Toure M, Redouane S et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/40892044/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40892044/",
+   "summary": "A computer-based study of changes in the USH1G gene, which makes the protein SANS. Of 499 possible single-letter changes screened, five were predicted to be the most damaging and were tested further in simulations of how the protein behaves. These are predictions and would need laboratory testing."
   },
   {
    "id": "40389825",
@@ -338,7 +346,8 @@
    "date": "2026 Jun",
    "sortdate": "2026-06-01",
    "authors": "Chentoufi FE, Redouane S, Barakat A et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/40389825/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40389825/",
+   "summary": "A computer-based study of how changes in the WHRN protein might affect its partnership with MYO15A, two proteins linked to Usher syndrome. Out of 18 changes predicted to be harmful, six were flagged as the most damaging, and simulations suggested they weaken how the two proteins bind. These are predictions that still need laboratory confirmation."
   },
   {
    "id": "42216666",
@@ -347,7 +356,8 @@
    "date": "2026 May 30",
    "sortdate": "2026-05-30",
    "authors": "Si N, Jin L, Chang W et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42216666/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42216666/",
+   "summary": "This review looks at mouse models used to study inherited balance (vestibular) disorders, including those seen in Usher syndrome, and what they have taught researchers about causes, diagnosis and possible treatments. It covers studies published from 2000 to April 2026. The text we have does not give detailed findings."
   },
   {
    "id": "42253508",
@@ -356,7 +366,8 @@
    "date": "2026",
    "sortdate": "2026-05-28",
    "authors": "Chen C, Xu B, Dang J et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42253508/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42253508/",
+   "summary": "Mice lacking the USH2A gene had moderate-to-severe hearing loss that did not worsen over time. Their inner ear hair cells survived but the tiny hair-like bundles on the outer hair cells collapsed, and many genes involved in nerve signaling were altered. The authors conclude that USH2A is needed to keep these structures stable. This is animal research."
   },
   {
    "id": "42151386",
@@ -365,7 +376,8 @@
    "date": "2026 May 18",
    "sortdate": "2026-05-18",
    "authors": "Chrystal PW, Kuzmanova L, Liu J et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42151386/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42151386/",
+   "summary": "Zebrafish have two copies of the PCDH15 gene, which is mutated in Usher syndrome type 1F. This study found that both copies are used in the ear and the eye, and fish missing both showed the most severe ear and retina damage. The authors suggest zebrafish are a useful model for studying the disease."
   },
   {
    "id": "42002803",
@@ -374,7 +386,8 @@
    "date": "2026 Apr 19",
    "sortdate": "2026-04-19",
    "authors": "Güler BE, Zorin M, Linnert J et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42002803/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42002803/",
+   "summary": "ADGRV1 is a gene linked to Usher syndrome type 2C and, more recently, to epilepsy. In mice and patient-derived cells, the study showed that brain support cells called astrocytes lacking ADGRV1 take up less of the chemical glutamate and support neurons less well. This may help explain the epilepsy link. It is laboratory research."
   },
   {
    "id": "41945437",
@@ -383,7 +396,8 @@
    "date": "2026 Apr 14",
    "sortdate": "2026-04-14",
    "authors": "Li S, Jun S, Kim YR et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/41945437/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41945437/",
+   "summary": "MYO7A is a gene mutated in Usher syndrome and in some forms of deafness. Researchers identified a piece of DNA, called EnhancerA, that controls how much MYO7A is made along the length of the cochlea in mice. Removing it caused hair cell damage and hearing loss. This is basic research on how the gene is regulated."
   },
   {
    "id": "41763034",
@@ -392,7 +406,8 @@
    "date": "2026 Apr",
    "sortdate": "2026-04-01",
    "authors": "Xia XX, Pan D, Jin ZB",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/41763034/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41763034/",
+   "summary": "Scientists describe a new stem cell line made from the blood of a person with Usher syndrome type 2 who has two specific changes in the USH2A gene. The cells were checked for genetic stability and shown to be able to develop into the three main tissue types. Such cell lines are a tool for studying the disease in the lab."
   },
   {
    "id": "41729786",
@@ -401,7 +416,8 @@
    "date": "2026 Apr 1",
    "sortdate": "2026-04-01",
    "authors": "Wijn DH, Fehrmann MLA, Robijn SMM et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/41729786/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41729786/",
+   "summary": "Part of the CRUSH natural-history study followed 35 people with USH2A-related disease. Over 4 years, average hearing declined slightly but measurably beyond normal aging, while the ability to understand speech stayed relatively stable. Balance-organ tests were mostly normal, and patients reported few balance problems."
   },
   {
    "id": "40833306",
@@ -419,7 +435,8 @@
    "date": "2026",
    "sortdate": "2026-03-31",
    "authors": "Milheiro J, Pinto R, Veiga C et al.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/41940113/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41940113/",
+   "summary": "A case report of a 51-year-old woman who had been diagnosed with Usher syndrome without genetic testing and later developed kidney disease. Genetic testing found a change in the SDCCAG8 gene, linked to Bardet-Biedl and related syndromes, which gave her a different diagnosis. The authors say genetic testing is important when symptoms overlap."
   },
   {
    "id": "42074478",
@@ -428,7 +445,8 @@
    "date": "2026 Mar 24",
    "sortdate": "2026-03-24",
    "authors": "AlMoallem B",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/42074478/"
+   "url": "https://pubmed.ncbi.nlm.nih.gov/42074478/",
+   "summary": "Two Saudi families were first thought to have Usher syndrome because of hearing loss and retinal disease. Genetic testing found a new change in the PEX6 gene and a diagnosis of Heimler syndrome, a different rare condition. The authors say Heimler syndrome should be considered when someone seems to have Usher-like symptoms."
   },
   {
    "id": "41907450",
