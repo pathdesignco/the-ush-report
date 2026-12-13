@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "feed.json")
 UA = {"User-Agent": "the-ush-report-feed/1.1 (github.com/pathdesignco/the-ush-report)"}
 N_TRIALS, PUB_CAP = 500, 20000
-MAX_NEW_SUMMARIES = 25
+MAX_NEW_SUMMARIES = 60
 MODEL = os.environ.get("SUMMARY_MODEL", "claude-haiku-5-5")
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 

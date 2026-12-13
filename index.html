@@ -163,13 +163,15 @@ button.kpi:hover{border-color:var(--accent)}
 .kpi[aria-pressed=true] .kn{color:var(--accent)}
 .dash{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"tools" "rail" "list";gap:0 1.5rem;align-items:start}
 .tools{grid-area:tools;background:var(--bg);padding:.75rem 0;border-bottom:1px solid var(--line);margin-top:.25rem}
-.sticky .tools{position:sticky;top:var(--navh,0);z-index:10}
 .rowf{display:flex;flex-wrap:wrap;gap:.5rem .75rem;align-items:flex-end}
 .fld{flex:1 1 15rem;display:flex;flex-direction:column;gap:.25rem}
 .lbl{font-size:.8125rem;font-weight:700;letter-spacing:.04em}
 input[type=search]{width:100%;min-height:2.75rem;padding:.5rem .75rem;border:2px solid var(--edge);border-radius:.375rem;background:var(--card);color:var(--ink)}
 input[type=search]::placeholder{color:var(--mute);opacity:1}
 .sortbtn{min-height:2.75rem;border:2px solid var(--edge);background:var(--card);color:var(--ink);padding:.4rem .9rem;border-radius:.375rem;font-size:.875rem}
+select{width:100%;min-height:2.75rem;padding:.5rem .6rem;border:2px solid var(--edge);border-radius:.375rem;background:var(--card);color:var(--ink)}
+.fld.wide{flex:2 1 18rem}.fld.chk{flex:1 1 14rem;justify-content:flex-end}
+.filters{display:flex;flex-direction:column;gap:.75rem}
 .sortbtn:hover{border-color:var(--accent)}
 .countline{margin:.5rem 0 0;min-height:1.5rem}
 .timeline{grid-area:list;min-width:0;padding-bottom:2rem}
@@ -362,10 +364,19 @@ input[type=search]::placeholder{color:var(--mute);opacity:1}
  <p class="lede">The newest studies, trials and news. Choose a headline's source link to read more, or "AI summary" for a short plain-language version. Papers and trials update every day at 12 am and 12 pm Eastern.</p>
  <div class="kpis" id="kpis" role="group" aria-label="Filter the feed by type"></div>
  <div class="dash">
-  <div class="tools"><div class="rowf">
-   <div class="fld"><label class="lbl" for="q">Search the feed</label><input id="q" type="search" placeholder="For example: USH2A, gene therapy, Phase 3" autocomplete="off"></div>
-   <button class="sortbtn" id="sort" type="button">Sort: newest first</button>
-  </div><p class="note countline" id="count" role="status"></p></div>
+  <div class="tools"><form class="filters" id="filters" role="search" aria-label="Search and filter the feed" onsubmit="return false">
+   <div class="rowf">
+    <div class="fld wide"><label class="lbl" for="q">Search the feed</label><input id="q" type="search" placeholder="For example: USH2A, gene therapy, Phase 3" autocomplete="off"></div>
+    <div class="fld"><label class="lbl" for="scope">Search in</label><select id="scope"><option value="all">Everything</option><option value="title">Title only</option><option value="who">Authors, journal or sponsor</option><option value="sum">AI summary text</option></select></div>
+    <div class="fld"><label class="lbl" for="sortsel">Sort by</label><select id="sortsel"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Title, A to Z</option><option value="za">Title, Z to A</option><option value="rel" disabled>Best match (type a search first)</option></select></div>
+   </div>
+   <div class="rowf">
+    <div class="fld"><label class="lbl" for="yearsel">Year</label><select id="yearsel"><option value="">All years</option></select></div>
+    <div class="fld"><label class="lbl" for="statsel">Trial status</label><select id="statsel"><option value="">Any status</option></select></div>
+    <div class="fld chk"><label class="opt"><input type="checkbox" id="hassum"> Only items with an AI summary</label></div>
+    <button type="button" class="sortbtn" id="clearf">Clear search and filters</button>
+   </div>
+  </form><p class="note countline" id="count" role="status"></p></div>
   <aside class="rail" aria-label="Feed statistics"><details class="railbox" id="railbox" open><summary>Feed statistics</summary><div class="railin" id="rail"></div></details></aside>
   <div class="timeline" id="tl"></div>
  </div>
@@ -696,7 +707,7 @@ function normUrl(u){return String(u||"").replace(/^https?:\/\/(www\.)?/,"").repl
 function feedItem(f,type){
  var raw=type==="pub"?(f.sortdate||""):(f.updated||"");var p=raw.split("-");if(!p[0])return null;
  return{id:(type==="pub"?"p":"t")+f.id,key:raw+(p.length<3?"-15":""),raw:raw,y:+p[0],m:p[1]?+p[1]:0,d:p[2]?+p[2]:0,type:type,title:f.title,
-  body:type==="pub"?[f.authors,f.journal].filter(Boolean).join(" · "):[f.status,f.phase,f.sponsor].filter(Boolean).join(" · "),
+  status:type==="trial"?(f.status||""):"",body:type==="pub"?[f.authors,f.journal].filter(Boolean).join(" · "):[f.status,f.phase,f.sponsor].filter(Boolean).join(" · "),
   src:type==="pub"?"PubMed":"ClinicalTrials.gov "+f.id,url:f.url,sum:f.summary||"",upd:type==="trial"}}
 function mergeFeed(d){
  var seen={};items.forEach(function(i){seen[normUrl(i.url)]=1});
@@ -728,7 +739,7 @@ $("don-cards").innerHTML=cards(RES.donate);
 
 /* ---------------- Feed ---------------- */
 var TYPES={news:"News",trial:"Clinical trial",pub:"Publication",fund:"Funding or regulatory"};
-var PAGE=20,st={q:"",type:"all",desc:true,shown:PAGE};
+var PAGE=10,st={q:"",type:"all",scope:"all",sort:"new",year:"",status:"",hasSum:false,shown:PAGE};
 var feedLoaded=false,pending=null,cntTimer=null;
 function age(i){return(Date.now()-new Date(i.y,(i.m||1)-1,i.d||15).getTime())/864e5}
 function relTag(i){if(!i.d)return"";var a=age(i);if(a<0||a>60)return"";var n=Math.floor(a);
@@ -736,12 +747,34 @@ function relTag(i){if(!i.d)return"";var a=age(i);if(a<0||a>60)return"";var n=Mat
 function aiBlock(i){if(!i.sum)return"";
  return'<div class="ai"><button class="aibtn" type="button" aria-expanded="false" aria-controls="ai-'+i.id+'" aria-label="AI summary of: '+esc(i.title)+'">✦ AI summary</button><div class="aipop" id="ai-'+i.id+'"><b>AI summary</b>'+esc(i.sum)+'<small>AI-generated from the source text and may contain errors. Check the source before relying on it.</small></div></div>'}
 function dt(i){return i.d?i.raw:(i.m?i.raw.slice(0,7):""+i.y)}
+function hay(i,scope){
+ if(scope==="title")return i.title;if(scope==="who")return i.body+" "+i.src;if(scope==="sum")return i.sum;
+ return i.title+" "+i.body+" "+i.src+" "+i.sum}
 function visible(){
- var list=items.filter(function(i){return(st.type==="all"||i.type===st.type)&&(!st.q||(i.title+" "+i.body+" "+i.src+" "+i.sum).toLowerCase().indexOf(st.q)>-1)});
- list.sort(function(a,b){return st.desc?(a.key<b.key?1:-1):(a.key<b.key?-1:1)});return list}
+ var terms=st.q?st.q.split(/\s+/):[];
+ var list=[];
+ items.forEach(function(i){
+  if(st.type!=="all"&&i.type!==st.type)return;
+  if(st.year&&String(i.y)!==st.year)return;
+  if(st.status&&i.status!==st.status)return;
+  if(st.hasSum&&!i.sum)return;
+  var score=0;
+  if(terms.length){var h=hay(i,st.scope).toLowerCase(),tl=i.title.toLowerCase();
+   for(var k=0;k<terms.length;k++){if(h.indexOf(terms[k])<0)return;score+=tl.indexOf(terms[k])>-1?3:1}
+   if(terms.length>1&&h.indexOf(st.q)>-1)score+=4}
+  i._s=score;list.push(i)});
+ var s=st.sort;
+ if(s==="rel"&&terms.length)list.sort(function(a,b){return b._s-a._s||(a.key<b.key?1:-1)});
+ else if(s==="old")list.sort(function(a,b){return a.key<b.key?-1:1});
+ else if(s==="az")list.sort(function(a,b){return a.title.localeCompare(b.title)});
+ else if(s==="za")list.sort(function(a,b){return b.title.localeCompare(a.title)});
+ else list.sort(function(a,b){return a.key<b.key?1:-1});
+ return list}
+var SORTS={new:"newest first",old:"oldest first",az:"title A to Z",za:"title Z to A",rel:"best match"};
+function filtersOn(){return st.q||st.type!=="all"||st.year||st.status||st.hasSum}
 function syncKpis(){[].forEach.call(document.querySelectorAll("#kpis button[data-k]"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-k")===st.type)})}
 function setCount(n,now){
- var t="Showing "+Math.min(n,st.shown)+" of "+n+(n===items.length?"":" matching")+" items, "+(st.desc?"newest first":"oldest first")+(st.type!=="all"?", type: "+TYPES[st.type]:"")+(st.q?', matching "'+st.q+'"':"")+".";
+ var t="Showing "+Math.min(n,st.shown)+" of "+n+(filtersOn()?" matching":"")+" items, sorted "+SORTS[st.sort]+(st.type!=="all"?", type: "+TYPES[st.type]:"")+(st.year?", year "+st.year:"")+(st.status?", trial status "+st.status:"")+(st.hasSum?", with AI summary":"")+(st.q?', matching "'+st.q+'"':"")+".";
  clearTimeout(cntTimer);
  if(now)$("count").textContent=t;else cntTimer=setTimeout(function(){$("count").textContent=t},700)}
 function render(){
@@ -761,14 +794,32 @@ function stats(){
  k+='<button class="kpi" type="button" data-k="all" aria-pressed="false"><span class="kl">All items</span><span class="kn">'+items.length+'</span></button>';
  Object.keys(TYPES).forEach(function(t){k+='<button class="kpi" type="button" data-k="'+t+'" aria-pressed="false"><span class="kl">'+TYPES[t]+'</span><span class="kn">'+(c[t]||0)+'</span></button>'});
  k+='<div class="kpi"><span class="kl">Last 30 days</span><span class="kn">'+recent+'</span></div>';
- $("kpis").innerHTML=k;syncKpis();renderRail();renderTicker()}
+ $("kpis").innerHTML=k;fillSelects();syncKpis();renderRail();renderTicker()}
 $("tl").addEventListener("click",function(e){if(!e.target.closest("#more"))return;
  var from=st.shown;st.shown+=PAGE;render();setCount(visible().length,true);
  var l=visible();if(l[from]){var el=$("i-"+l[from].id);if(el)el.focus({preventScroll:false})}});
 $("kpis").addEventListener("click",function(e){var b=e.target.closest("button[data-k]");if(!b)return;st.shown=PAGE;
  var k=b.getAttribute("data-k");st.type=(st.type===k&&k!=="all")?"all":k;render();setCount(visible().length,true)});
-$("q").addEventListener("input",function(e){st.shown=PAGE;st.q=e.target.value.toLowerCase().trim();render()});
-$("sort").addEventListener("click",function(){st.shown=PAGE;st.desc=!st.desc;this.textContent="Sort: "+(st.desc?"newest first":"oldest first");render();setCount(visible().length,true)});
+function refresh(now){st.shown=PAGE;render();setCount(visible().length,now)}
+function relOpt(){var o=$("sortsel").querySelector("option[value=rel]");o.disabled=!st.q;o.textContent=st.q?"Best match":"Best match (type a search first)"}
+$("q").addEventListener("input",function(e){st.q=e.target.value.toLowerCase().trim().replace(/\s+/g," ");relOpt();
+ if(st.q&&!st.userSorted){st.sort="rel";$("sortsel").value="rel"}
+ if(!st.q&&st.sort==="rel"){st.sort="new";$("sortsel").value="new"}
+ refresh(false)});
+$("scope").addEventListener("change",function(){st.scope=this.value;refresh(true)});
+$("sortsel").addEventListener("change",function(){st.sort=this.value;st.userSorted=true;refresh(true)});
+$("yearsel").addEventListener("change",function(){st.year=this.value;refresh(true)});
+$("statsel").addEventListener("change",function(){st.status=this.value;if(st.status&&st.type!=="trial"&&st.type!=="all")st.type="all";refresh(true)});
+$("hassum").addEventListener("change",function(){st.hasSum=this.checked;refresh(true)});
+function clearFilters(){st.q="";st.type="all";st.year="";st.status="";st.hasSum=false;st.scope="all";st.sort="new";st.userSorted=false;
+ $("q").value="";$("scope").value="all";$("sortsel").value="new";$("yearsel").value="";$("statsel").value="";$("hassum").checked=false;relOpt()}
+$("clearf").addEventListener("click",function(){clearFilters();refresh(true);$("q").focus()});
+function fillSelects(){
+ var ys={},ss={};items.forEach(function(i){ys[i.y]=1;if(i.status)ss[i.status]=(ss[i.status]||0)+1});
+ var ycur=st.year,scur=st.status;
+ $("yearsel").innerHTML='<option value="">All years</option>'+Object.keys(ys).sort(function(a,b){return b-a}).map(function(y){return'<option value="'+y+'">'+y+'</option>'}).join("");
+ $("statsel").innerHTML='<option value="">Any status</option>'+Object.keys(ss).sort().map(function(s){return'<option value="'+esc(s)+'">'+esc(s)+' ('+ss[s]+')</option>'}).join("");
+ $("yearsel").value=ycur;$("statsel").value=scur}
 
 function renderRail(){
  var d=window.FEED,h="";
@@ -857,7 +908,7 @@ try{matchMedia("(prefers-color-scheme: light)").addEventListener("change",functi
 /* ---------------- Layout: sticky bars only when there is room ---------------- */
 function layout(){
  var h=document.documentElement,nav=document.querySelector(".mainnav"),ok=innerWidth>=700&&innerHeight>=560;
- if(ok){var nh=nav.offsetHeight,tools=document.querySelector("#v-feed .tools"),th=(!$("v-feed").hidden&&tools)?tools.offsetHeight:0;
+ if(ok){var nh=nav.offsetHeight,tools=document.querySelector("#v-feed .tools"),th=0;
   if(nh+th>innerHeight*.4)ok=false;else{h.style.setProperty("--navh",nh+"px");h.style.setProperty("--toolsh",th+"px")}}
  h.classList.toggle("sticky",ok)}
 addEventListener("resize",layout);
@@ -878,7 +929,7 @@ function openStatement(user){
  s.scrollIntoView({block:"start"});s.focus({preventScroll:true})}
 function goItem(id){
  var el=$("i-"+id);
- if(!el&&findItem(id)){st.type="all";st.q="";$("q").value="";var ix=visible().map(function(x){return x.id}).indexOf(id);st.shown=Math.max(st.shown,ix+1);render();setCount(visible().length,true);el=$("i-"+id)}
+ if(!el&&findItem(id)){clearFilters();var ix=visible().map(function(x){return x.id}).indexOf(id);st.shown=Math.max(st.shown,ix+1);render();setCount(visible().length,true);el=$("i-"+id)}
  if(!el){if(!feedLoaded&&/^[pt]/.test(id)){pending=id;return}announce("That item is no longer in the feed.");return}
  el.focus({preventScroll:true});el.scrollIntoView({block:"start"});
  el.classList.add("flash");setTimeout(function(){el.classList.remove("flash")},3500)}
