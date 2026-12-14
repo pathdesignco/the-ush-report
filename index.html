@@ -678,7 +678,12 @@ var PEOPLE=[
 ["Jeff Libby","Molecular biologist and parent advocate","Father of Allison, who was diagnosed with Usher 3 at age 13, who turned his biology training toward informing other families.",[
 "Allison's Usher 3 is caused by CLRN1 mutations.",
 "His story is part of the Foundation Fighting Blindness Beacon Stories series."],
-[["FFB Beacon story","https://www.fightingblindness.org/resources/biologist-and-father-dedicated-to-daughter-s-cure-186"]]]
+[["FFB Beacon story","https://www.fightingblindness.org/resources/biologist-and-father-dedicated-to-daughter-s-cure-186"]]],
+["Carly Fredericks","Founder of Ava's Voice; family engagement coordinator, New Jersey deaf-blind project","Parent of a daughter with Usher syndrome type 1B and the founder of Ava's Voice, a New Jersey nonprofit for youth and families affected by Usher syndrome.",[
+"Ava's Voice runs the USHthis Summer Youth Camp for young people with Usher syndrome, first piloted in 2019, and is an official partner of the Usher Syndrome Coalition.",
+"Works with families as a family engagement coordinator for the New Jersey deaf-blind project; the National Center on Deaf-Blindness lists her as a family specialist with the New Jersey Consortium on Deafblindness.",
+"Co-presented the 2017 national webinar on educational considerations for students with Usher syndrome, with Patti McGowan and Nancy O'Donnell."],
+[["Ava's Voice","https://avasvoice.org/"],["USHthis camp","https://avasvoice.org/ushthis/"]]]
 ]]
 ];
 
@@ -726,10 +731,12 @@ var RES={
   ["Clinician genetics guide","GeneReviews, from the US National Library of Medicine, is a detailed expert overview of Usher syndrome type I, including how diagnosis and genetic testing work.","https://www.ncbi.nlm.nih.gov/books/NBK1265/","Read the GeneReviews overview",1]],
  learn:[
   ["NIDCD: Usher syndrome","A plain-language fact sheet from the US National Institute on Deafness and Other Communication Disorders on types, symptoms, diagnosis and genetic testing.","https://www.nidcd.nih.gov/health/usher-syndrome","Read the NIDCD fact sheet",1],
+  ["Ava's Voice","A New Jersey nonprofit that runs the USHthis Summer Youth Camp and family programs for young people with Usher syndrome. It is an official partner of the Usher Syndrome Coalition.","https://avasvoice.org/","Visit Ava's Voice",1],
   ["MedlinePlus Genetics","An overview of the condition, how common it is, and how it is inherited, with links to genetic testing information.","https://medlineplus.gov/genetics/condition/usher-syndrome","Read the MedlinePlus overview",1]],
  donate:[
   ["Usher Syndrome Society","A registered 501(c)(3) nonprofit that describes itself as the only research charity raising funds to find treatments for all types of Usher syndrome. Its page covers giving online, by check, by donor-advised fund and by stock.","https://www.ushersyndromesociety.org/?p=4786","Ways to give to the Usher Syndrome Society",0],
   ["Foundation Fighting Blindness","Funds research into Usher syndrome and other inherited retinal diseases. Gifts made on its Usher syndrome page are unrestricted, so they support all of the Foundation's research, not Usher syndrome alone.","https://give.fightingblindness.org/campaign/825528/donate","Give to the Foundation Fighting Blindness",0],
+  ["Ava's Voice","Supports the USHthis Summer Youth Camp and other programs for young people with Usher syndrome and their families. Its Support USH page lists ways to give, including PayPal, Venmo and Facebook fundraisers.","https://avasvoice.org/supportush/","Support Ava's Voice",0],
   ["Usher Syndrome Coalition","A nonprofit that says its mission is to raise awareness of Usher syndrome and speed up research. It also runs the registry listed on the Resources page.","https://www.usher-syndrome.org/","Visit the Usher Syndrome Coalition",1]]};
 function cards(list){return list.map(function(c){return'<div class="rcard"><h4>'+esc(c[0])+'</h4><p>'+esc(c[1])+'</p>'+ext(c[2],c[3],"btn"+(c[4]?" alt":""))+'</div>'}).join("")}
 $("res-research").innerHTML=cards(RES.research);
