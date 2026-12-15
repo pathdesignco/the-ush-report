@@ -187,7 +187,10 @@ def main():
             new_skipped = skipped | {p["id"] for p in fresh if p["id"] not in kept}
         src_text.update({k: v for k, v in abstracts.items() if k in kept and k not in cache})
         merged = {p["id"]: p for p in old_pubs}
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         for p in keep:
+            if p["id"] not in known:
+                p["added"] = today  # first day we saw it; the weekly newsletter uses this
             merged[p["id"]] = dict(merged.get(p["id"], {}), **p)
         new_pubs = sorted(merged.values(), key=lambda p: (p.get("sortdate", ""), p["id"]), reverse=True)[:PUB_CAP]
         ok += 1

@@ -220,6 +220,10 @@ select{width:100%;min-height:2.75rem;padding:.5rem .6rem;border:2px solid var(--
 .totop:hover{filter:brightness(1.12)}
 .totop svg{width:1.5rem;height:1.5rem}
 @media (forced-colors:active){.totop{border:2px solid ButtonText;background:ButtonFace;color:ButtonText}}
+.news{max-width:60rem;padding:1.25rem 1.5rem;margin:2rem 0 0}
+.news h3{font-size:1.25rem;margin:0 0 .5rem}
+.nlform{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;margin:.75rem 0}
+.nlform .fld{flex:1 1 16rem}
 .more{text-align:center;margin:1.5rem 0}
 .empty{color:var(--mute);padding:2rem 0;text-align:center}
 @media (max-width:700px),(pointer:coarse){
@@ -355,6 +359,16 @@ select{width:100%;min-height:2.75rem;padding:.5rem .6rem;border:2px solid var(--
   <li><a class="navcard" href="#donate"><span class="nt">Donate</span><span class="nd">Organizations that fund Usher syndrome research, and what to check before you give.</span><span class="go" aria-hidden="true">Open donate &rarr;</span></a></li>
   <li><a class="navcard" href="#people"><span class="nt">Notable people</span><span class="nd">Advocates, researchers and clinicians in the Usher syndrome community.</span><span class="go" aria-hidden="true">Meet the people &rarr;</span></a></li>
  </ul>
+ <section class="card news" id="newsbox" aria-labelledby="newsh" hidden>
+  <h3 id="newsh">Get the weekly email</h3>
+  <p>Every Sunday: what is new in Usher syndrome news, research and trials. In a quiet week, we share a person or an organization worth knowing instead. You can unsubscribe at any time.</p>
+  <form id="nlForm" method="post" target="_blank" class="nlform">
+   <div class="fld"><label class="lbl" for="nlEmail">Email address</label><input id="nlEmail" type="email" name="email" required autocomplete="email" aria-describedby="nlNote"></div>
+   <input type="hidden" value="1" name="embed">
+   <button type="submit" class="btn">Subscribe to the weekly email</button>
+  </form>
+  <p class="note" id="nlNote">The sign-up opens in a new tab and is handled by Buttondown, our email service.</p>
+ </section>
  <h3 class="sect">At a glance</h3>
  <ul class="stats" id="stats"></ul>
 </div></section>
@@ -955,6 +969,10 @@ $("skip").addEventListener("click",function(e){e.preventDefault();var m=$("main"
  function chk(){b.hidden=scrollY<300}
  addEventListener("scroll",chk,{passive:true});chk();
  b.addEventListener("click",function(){scrollTo(0,0);var h=document.querySelector("h1");h.tabIndex=-1;h.focus({preventScroll:true});b.hidden=true})})();
+
+/* ---------------- Newsletter sign-up (shown only once an account name is set) ---------------- */
+var NEWS_USER="";
+if(NEWS_USER){$("nlForm").action="https://buttondown.com/api/emails/embed-subscribe/"+encodeURIComponent(NEWS_USER);$("newsbox").hidden=false}
 
 /* ---------------- Boot ---------------- */
 $("railbox").open=innerWidth>1000;
