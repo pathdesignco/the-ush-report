@@ -21,8 +21,6 @@ MAX_PER_SECTION = 12
 CHARITIES = [
     ("Usher Syndrome Society", "https://www.ushersyndromesociety.org/?p=4786",
      "A registered 501(c)(3) nonprofit that describes itself as the only research charity raising funds to find treatments for all types of Usher syndrome. Its page covers giving online, by check, by donor-advised fund and by stock."),
-    ("Foundation Fighting Blindness", "https://give.fightingblindness.org/campaign/825528/donate",
-     "Funds research into Usher syndrome and other inherited retinal diseases. Gifts made on its Usher syndrome page are unrestricted, so they support all of the Foundation's research, not Usher syndrome alone."),
     ("Ava's Voice", "https://avasvoice.org/supportush/",
      "A New Jersey nonprofit that runs the USHthis Summer Youth Camp and other programs for young people with Usher syndrome and their families. It is an official partner of the Usher Syndrome Coalition."),
     ("Usher Syndrome Coalition", "https://www.usher-syndrome.org/",
