@@ -130,6 +130,14 @@ h1{font-size:clamp(1.75rem,5vw,2.5rem);letter-spacing:-.02em;font-weight:700;mar
 .note{font-size:.8125rem;color:var(--mute)}
 .grp{font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:.75rem;margin:2rem 0 .75rem;font-weight:700}
 .grp::after{content:"";flex:1;height:1px;background:var(--line)}
+.pgrp{background:var(--card);border:1px solid var(--line);border-radius:.5rem;margin:.75rem 0}
+.pgrp>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.75rem;min-height:2.75rem;padding:.75rem 1.125rem;font-family:var(--mono);font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ink)}
+.pgrp>summary::-webkit-details-marker{display:none}
+.pgrp>summary::before{content:"";width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s;flex:none}
+.pgrp[open]>summary::before{transform:rotate(45deg)}
+.pgrp>summary .pn{margin-left:auto;color:var(--mute);font-weight:400;letter-spacing:.04em;text-transform:none}
+.pgrp>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pgrp>.grid{padding:0 .75rem .75rem}
 .rgrid,.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));gap:.75rem}
 .rcard,.person{background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:1rem 1.125rem;display:flex;flex-direction:column;min-width:0}
 .rcard h4,.person h4{font-size:1.1875rem;margin:0 0 .4rem;font-weight:600}
@@ -885,12 +893,14 @@ $("ticker").addEventListener("click",function(e){
  PEOPLE.sort(function(a,b){return(/^Advocates/.test(b[0])?1:0)-(/^Advocates/.test(a[0])?1:0)});
  var g=PEOPLE[0][1];g.sort(function(a,b){return(/^Rebecca Alexander/.test(b[0])?1:0)-(/^Rebecca Alexander/.test(a[0])?1:0)});
 })();
+var POPEN={};
 function renderPeople(){
  var q=($("pq").value||"").toLowerCase().trim(),h="",n=0;
- PEOPLE.forEach(function(g){var c="";
+ [].forEach.call($("ppl").querySelectorAll("details.pgrp"),function(d){if(!d.dataset.auto)POPEN[d.dataset.g]=d.open});
+ PEOPLE.forEach(function(g){var c="",k=0;
   g[1].forEach(function(p){var hay=(p[0]+" "+p[1]+" "+p[2]+" "+p[3].join(" ")).toLowerCase();if(q&&hay.indexOf(q)<0)return;n++;
-   c+='<article class="person"><h4>'+esc(p[0])+'</h4><p class="role">'+esc(p[1])+'</p><p>'+esc(p[2])+'</p><ul class="facts">'+p[3].map(function(f){return'<li>'+esc(f)+'</li>'}).join("")+'</ul><div class="links">'+p[4].map(function(l){return ext(l[1],l[0])}).join("")+'</div></article>'});
-  if(c)h+='<h3 class="grp">'+esc(g[0])+'</h3><div class="grid">'+c+'</div>'});
+   k++;c+='<article class="person"><h4>'+esc(p[0])+'</h4><p class="role">'+esc(p[1])+'</p><p>'+esc(p[2])+'</p><ul class="facts">'+p[3].map(function(f){return'<li>'+esc(f)+'</li>'}).join("")+'</ul><div class="links">'+p[4].map(function(l){return ext(l[1],l[0])}).join("")+'</div></article>'});
+  if(c)h+='<details class="pgrp" data-g="'+esc(g[0])+'"'+(q?' data-auto="1" open':(POPEN[g[0]]?' open':''))+'><summary><h3 style="margin:0;font:inherit;letter-spacing:inherit;color:inherit">'+esc(g[0])+'</h3><span class="pn">'+k+(k===1?' person':' people')+'</span></summary><div class="grid">'+c+'</div></details>'});
  $("ppl").innerHTML=h||'<p class="empty">No one matches that search.</p>';
  $("pcount").textContent=n+(n===1?" person shown":" people shown")}
 $("pq").addEventListener("input",renderPeople);
